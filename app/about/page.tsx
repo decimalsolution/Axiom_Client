@@ -130,8 +130,8 @@ driving innovation."
           Meet Our Team
         </h2>
         <p className="text-center text-lg">
-          "Individually, we can accomplish so little; together, we can achieve
-          so much."
+          &quot;Individually, we can accomplish so little; together, we can achieve
+          so much.&quot;
         </p>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-[30px] mt-[50px] mb-16">
           {teamMember ? (
