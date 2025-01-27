@@ -122,7 +122,8 @@ const Page = () => {
                 </div>
 
                 <div className="calendly-inline-widget-container">
-                    <div className="calendly-inline-widget flex flex-row" data-url="https://calendly.com/annibaba009/start-your-project-with-axiom" style={{ minWidth: "320px", height: "700px" }}></div>
+                    {/* <div className="calendly-inline-widget flex flex-row" data-url="https://calendly.com/annibaba009/start-your-project-with-axiom" style={{ minWidth: "320px", height: "700px" }}></div> */}
+                    <div className="calendly-inline-widget flex flex-row" data-url="https://calendly.com/connect-axiomsolinc/30min" style={{ minWidth: "320px", height: "700px" }}></div>
                 </div>
             </section>
         </>
