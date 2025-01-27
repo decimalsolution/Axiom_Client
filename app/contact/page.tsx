@@ -6,6 +6,9 @@ import Link from "next/link";
 import Form from "./form";
 import { socialMedia } from "../constants/constants";
 import Thanks from "@/public/Thanks.svg";
+import Email from "@/public/contact/Email.svg";
+import Phone from "@/public/contact/phone.svg";
+import Location from "@/public/contact/location.svg";
 
 const Page = () => {
     const [isSubmitted, setIsSubmitted] = useState(false);
@@ -32,13 +35,13 @@ const Page = () => {
                 <div className="custom-container mx-auto grid lg:grid-cols-2 gap-x-12 xl:gap-x-[100px] gap-y-10">
                     {isSubmitted ? (
                         <div className="custom-container flex flex-col items-center text-center col-span-2 mb-10">
-                         <Image src={Thanks} alt="Thanks" className="w-1/2 xl:w-auto"></Image>
+                            <Image src={Thanks} alt="Thanks" className="w-1/2 xl:w-auto"></Image>
                             <h2 className="text-6xl md:text-8xl xl:text-[150px] leading-none font-bold">
                                 Thank You<span className="text-[var(--Blue-Color)]">.</span>
                             </h2>
                             <h3 className="text-2xl md:text-3xl xl:text-[44px] xl:leading-[58px] font-semibold">We&apos;ve got your request.</h3>
                             <p className="text-base md:text-lg mb-4">Thanks for contacting us. Our team will reach out to you as soon as possible.</p>
-                            <Link  href="/" className="bg-blue-500 text-white font-semibold py-4 px-8 rounded-md hover:bg-black hover:text-white transition-colors duration-300">
+                            <Link href="/" className="bg-blue-500 text-white font-semibold py-4 px-8 rounded-md hover:bg-black hover:text-white transition-colors duration-300">
                                 Back to Homepage
                             </Link>
                         </div>
@@ -51,15 +54,15 @@ const Page = () => {
                                     <p className="text-[#7B8CA3] text-xl font-semibold mb-5">Meanwhile you can contact us at:</p>
                                     <div className="space-y-10">
                                         <a href="mailto:connect@axiomsolic.com" className="flex items-center gap-x-[20px] text-2xl font-medium text-white hover:text-blue-300 transition-colors">
-                                            <Image src="https://res.cloudinary.com/ddmanxpsb/image/upload/v1730818630/Email_xqv6jt.svg" width={24} height={24} alt="Email Icon" />
+                                            <Image src={Email} width={24} height={24} alt="Email Icon" />
                                             connect@axiomsolic.com
                                         </a>
                                         <a href="tel:+19095598113" className="flex items-center gap-x-[20px] text-2xl font-medium text-white hover:text-blue-300 transition-colors">
-                                            <Image src="https://res.cloudinary.com/ddmanxpsb/image/upload/v1730818630/Phone_gvqxiq.svg" width={24} height={24} alt="Phone Icon" />
+                                            <Image src={Phone} width={24} height={24} alt="Phone Icon" />
                                             +1 (909) 559-8113
                                         </a>
                                         <div className="flex items-center gap-x-[20px] text-2xl font-medium text-white hover:text-blue-300">
-                                            <Image src="https://res.cloudinary.com/ddmanxpsb/image/upload/v1730818630/Location_dnix0g.svg" width={24} height={24} alt="Location" />
+                                            <Image src={Location} width={24} height={24} alt="Location" />
                                             <span>
                                                 2372 Morse Ave#968
                                                 <br />
@@ -119,7 +122,8 @@ const Page = () => {
                 </div>
 
                 <div className="calendly-inline-widget-container">
-                    <div className="calendly-inline-widget flex flex-row" data-url="https://calendly.com/annibaba009/start-your-project-with-axiom" style={{ minWidth: "320px", height: "700px" }}></div>
+                    {/* <div className="calendly-inline-widget flex flex-row" data-url="https://calendly.com/annibaba009/start-your-project-with-axiom" style={{ minWidth: "320px", height: "700px" }}></div> */}
+                    <div className="calendly-inline-widget flex flex-row" data-url="https://calendly.com/connect-axiomsolinc/30min" style={{ minWidth: "320px", height: "700px" }}></div>
                 </div>
             </section>
         </>
