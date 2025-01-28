@@ -54,10 +54,10 @@ export const ServiesCategories = [
   {
     title: "Data Management System",
     links: [
-      { text: "Data Storage", href: "/services/web-development" },
-      { text: "Data Integration", href: "/services/_blank" },
-      { text: "Data Processing and Analytics", href: "/services/_blank" },
-      { text: "Data Backup and Recovery", href: "/services/_blank" },
+      { text: "Data Storage", href: "/services/web-development"},
+      { text: "Data Integration", href: "/services/web-development"},
+      { text: "Data Processing and Analytics", href: "/services/web-development"},
+      { text: "Data Backup and Recovery", href: "/services/web-development"},
     ],
   },
 

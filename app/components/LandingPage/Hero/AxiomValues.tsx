@@ -61,7 +61,7 @@ within our organization and with our valued clients.</p> */}
                 Axiom&apos;s Vision
               </h4>
               <p className="font-semibold text-[22px] leading-[34px] mt-5   translate-y-32 group-hover:translate-y-0 transition  duration-300">
-                Transforming businesses with digital solutions.
+                Transforming businesses with digital solutions
               </p>
               <p className="text-[#E7E7E7] text-[18px] leading-[30px] mt-[18px]  translate-y-32 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 transition  duration-300">
                 To be the foremost innovator, revolutionizing industries with

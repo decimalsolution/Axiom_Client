@@ -58,7 +58,7 @@ const page = async () => {
         // dangerouslySetInnerHTML={{ __html: post[0].tacData }}
       >
         <div>
-          <h6>Agreement between User and www.axiomsolinc.com</h6>
+          <h4>Agreement between User and www.axiomsolinc.com</h4>
           <p>
             Welcome to www.axiomsolinc.com. The www.axiomsolinc.com website (the
             &quot;Site&quot;) is comprised of various web pages operated by
@@ -76,7 +76,7 @@ const page = async () => {
           </p>
         </div>
         <div>
-          <h6>Privacy</h6>
+          <h4>Privacy</h4>
           <p>
             Your use of www.axiomsolinc.com is subject to Axiom
             Consulting&apos;s Privacy Policy. Please review our Privacy Policy,
@@ -85,7 +85,7 @@ const page = async () => {
           </p>
         </div>
         <div>
-          <h6>Electronic Communications</h6>
+          <h4>Electronic Communications</h4>
           <p>
             Visiting www.axiomsolinc.com or sending emails to Axiom Consulting
             constitutes electronic communications. You consent to receive
@@ -96,7 +96,7 @@ const page = async () => {
           </p>
         </div>
         <div>
-          <h6>Children Under Thirteen</h6>
+          <h4>Children Under Thirteen</h4>
           <p>
             Axiom Consulting does not knowingly collect, either online or
             offline, personal information from persons under the age of
@@ -105,7 +105,7 @@ const page = async () => {
           </p>
         </div>
         <div>
-          <h6>Links to Third Party Sites/Third Party Services</h6>
+          <h4>Links to Third Party Sites/Third Party Services</h4>
           <p>
             www.axiomsolinc.com may contain links to other websites
             (&quot;Linked Sites&quot;). The Linked Sites are not under the
@@ -129,7 +129,7 @@ const page = async () => {
           </p>
         </div>
         <div>
-          <h6>No Unlawful or Prohibited Use/Intellectual Property</h6>
+          <h4>No Unlawful or Prohibited Use/Intellectual Property</h4>
           <p>
             You are granted a non-exclusive, non-transferable, revocable license
             to access and use www.axiomsolinc.com strictly in accordance with
@@ -170,7 +170,7 @@ const page = async () => {
           </p>
         </div>
         <div>
-          <h6>International Users</h6>
+          <h4>International Users</h4>
           <p>
             The Service is controlled, operated and administered by Axiom
             Consulting from our offices within the USA. If you access the
@@ -182,7 +182,7 @@ const page = async () => {
           </p>
         </div>
         <div>
-          <h6>Indemnification</h6>
+          <h4>Indemnification</h4>
           <p>
             You agree to indemnify, defend and hold harmless Axiom Consulting,
             its officers, directors, employees, agents and third parties, for
@@ -199,7 +199,7 @@ const page = async () => {
           </p>
         </div>
         <div>
-          <h6>Arbitration</h6>
+          <h4>Arbitration</h4>
           <p>
             In the event the parties are not able to resolve any dispute between
             them arising out of or concerning these Terms and Conditions, or any
@@ -227,7 +227,7 @@ const page = async () => {
           </p>
         </div>
         <div>
-          <h6>Class Action Waiver</h6>
+          <h4>Class Action Waiver</h4>
           <p>
             Any arbitration under these Terms and Conditions will take place on
             an individual basis; class arbitrations and
@@ -243,7 +243,7 @@ const page = async () => {
           </p>
         </div>
         <div>
-          <h6>Liability Disclaimer</h6>
+          <h4>Liability Disclaimer</h4>
           <p>
             THE INFORMATION, SOFTWARE, PRODUCTS, AND SERVICES INCLUDED IN OR
             AVAILABLE THROUGH THE SITE MAY INCLUDE INACCURACIES OR TYPOGRAPHICAL
@@ -287,7 +287,7 @@ const page = async () => {
           </p>
         </div>
         <div>
-          <h6>Termination/Access Restriction</h6>
+          <h4>Termination/Access Restriction</h4>
           <p>
             Axiom Consulting reserves the right, in its sole discretion, to
             terminate your access to the Site and the related services or any
@@ -334,7 +334,7 @@ const page = async () => {
           </p>
         </div>
         <div>
-          <h6>Changes to Terms</h6>
+          <h4>Changes to Terms</h4>
           <p>
             Axiom Consulting reserves the right, in its sole discretion, to
             change the Terms under which www.axiomsolinc.com is offered. The
@@ -344,7 +344,7 @@ const page = async () => {
           </p>
         </div>
         <div>
-          <h6>Contact Us</h6>
+          <h4>Contact Us</h4>
           <p>
             Axiom Consulting welcomes your questions or comments regarding the
             Terms:
@@ -355,8 +355,10 @@ const page = async () => {
           </p>
           <br />
           <p>
-            Email Address: <br /> Info@axiomsolinc.com <br /> <br />
-            Telephone number: <br /> 3107073291 <br /> <br />
+            <span className="font-bold">Email Address: </span> <br />{" "}
+            Info@axiomsolinc.com <br /> <br />
+            <span className="font-bold"> Telephone number: </span> <br />{" "}
+            3107073291 <br /> <br />
             Effective as of April 01, 2023
           </p>
         </div>

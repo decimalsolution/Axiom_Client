@@ -63,7 +63,7 @@ const page = async () => {
         className="text-gray-500 mt-5 post-content"
         // dangerouslySetInnerHTML={{ __html: post[0]?.policyData }}
       >
-        <h6>Collection of your Personal Information</h6>
+        <h4>Collection of your Personal Information</h4>
         <p>
           In order to better provide you with products and services offered,
           Axiom Consulting may collect personally identifiable information, such
@@ -90,7 +90,7 @@ const page = async () => {
       </div>
 
       <div>
-        <h6>Use of your Personal Information</h6>
+        <h4>Use of your Personal Information</h4>
         <p>
           Axiom Consulting collects and uses your personal information to
           operate and deliver the services you have requested.
@@ -103,7 +103,7 @@ const page = async () => {
       </div>
 
       <div>
-        <h6>Sharing Information with Third Parties</h6>
+        <h4>Sharing Information with Third Parties</h4>
         <p>
           Axiom Consulting does not sell, rent or lease its customer lists to
           third parties.
@@ -128,7 +128,7 @@ const page = async () => {
       </div>
 
       <div>
-        <h6>Tracking User Behavior</h6>
+        <h4>Tracking User Behavior</h4>
         <p>
           Axiom Consulting may keep track of the websites and pages our users
           visit within Axiom Consulting, in order to determine what Axiom
@@ -137,7 +137,7 @@ const page = async () => {
           customers whose behavior indicates that they are interested in a
           particular subject area.
         </p>
-        <h6>Automatically Collected Information</h6>
+        <h4>Automatically Collected Information</h4>
         <p>
           Information about your computer hardware and software may be
           automatically collected by Axiom Consulting. This information can
@@ -147,7 +147,7 @@ const page = async () => {
           provide general statistics regarding use of the Axiom Consulting
           website.
         </p>
-        <h6>Links</h6>
+        <h4>Links</h4>
         <p>
           This website contains links to other sites. Please be aware that we
           are not responsible for the content or privacy practices of such other
@@ -157,7 +157,7 @@ const page = async () => {
         </p>
       </div>
       <div>
-        <h6>Right to Deletion</h6>
+        <h4>Right to Deletion</h4>
         <p>
           Subject to certain exceptions set out below, on receipt of a
           verifiable request from you, we will:
@@ -220,7 +220,7 @@ const page = async () => {
         </ul>
       </div>
       <div>
-        <h6>Children Under Thirteen</h6>
+        <h4>Children Under Thirteen</h4>
         <p>
           Axiom Consulting does not knowingly collect personally identifiable
           information from children under the age of thirteen. If you are under
@@ -229,7 +229,7 @@ const page = async () => {
         </p>
       </div>
       <div>
-        <h6>E-mail Communications</h6>
+        <h4>E-mail Communications</h4>
         <p>
           From time to time, Axiom Consulting may contact you via email for the
           purpose of providing announcements, promotional offers, alerts,
@@ -244,7 +244,7 @@ const page = async () => {
         </p>
       </div>
       <div>
-        <h6>Changes to this Statement</h6>
+        <h4>Changes to this Statement</h4>
         <p>
           Axiom Consulting reserves the right to change this Privacy Policy from
           time to time. We will notify you about significant changes in the way
@@ -259,7 +259,7 @@ const page = async () => {
       </div>
 
       <div>
-        <h6>Contact Information</h6>
+        <h4>Contact Information</h4>
         <p>
           Axiom Consulting welcomes your questions or comments regarding this
           Statement of Privacy. If you believe that Axiom Consulting has not
@@ -270,8 +270,10 @@ const page = async () => {
           California 90505
         </p>
         <p>
-          Email Address: <br /> Info@axiomsolinc.com <br /> <br />
-          Telephone number: <br /> 3107073291 <br /> <br />
+          <span className="font-bold"> Email Address:</span> <br />{" "}
+          Info@axiomsolinc.com <br /> <br />
+          <span className="font-bold"> Telephone number:</span> <br />{" "}
+          3107073291 <br /> <br />
           Effective as of April 01, 2023
         </p>
       </div>
