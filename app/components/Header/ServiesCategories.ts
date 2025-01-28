@@ -42,21 +42,25 @@ export const ServiesCategories = [
     ],
   },
   {
-      title: "Game Development",
-      links: [
-          { text: "Immersive Game Design", href: "/services/web-development" },
-          { text: "AR/VR Training Simulation", href: "/services/mobile-app-development" },
-      ],
+    title: "Game Development",
+    links: [
+      { text: "Immersive Game Design", href: "/services/web-development" },
+      {
+        text: "AR/VR Training Simulation",
+        href: "/services/mobile-app-development",
+      },
+    ],
   },
-  // {
-  //   title: "Data Management System",
-  //   links: [
-  //     { text: "Data Storage", href: "/services/web-development" },
-  //     { text: "Data Integration", href: "/services/#" },
-  //     { text: "Data Processing and Analytics", href: "/services/#" },
-  //     { text: "Data Backup and Recovery", href: "/services/#" },
-  //   ],
-  // },
+  {
+    title: "Data Management System",
+    links: [
+      { text: "Data Storage", href: "/services/web-development" },
+      { text: "Data Integration", href: "/services/_blank" },
+      { text: "Data Processing and Analytics", href: "/services/_blank" },
+      { text: "Data Backup and Recovery", href: "/services/_blank" },
+    ],
+  },
+
   {
     title: "Cybersecurity Service",
     links: [

@@ -27,9 +27,9 @@ export default async function Page() {
         "Cache-Control": "public, max-age=10", // 60*5=300 Second This sets a 5-minute cache time
       },
     });
+
     if (response.data.data) {
       teamMember = response.data.data;
-      console.log("team ====== ", teamMember);
     } else {
       console.error("Failed to fetch team Members data:", response.statusText);
     }
@@ -130,8 +130,8 @@ driving innovation."
           Meet Our Team
         </h2>
         <p className="text-center text-lg">
-          &quot;Individually, we can accomplish so little; together, we can achieve
-          so much.&quot;
+          &quot;Individually, we can accomplish so little; together, we can
+          achieve so much.&quot;
         </p>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-[30px] mt-[50px] mb-16">
           {teamMember ? (
@@ -146,7 +146,7 @@ driving innovation."
                     layout="fill"
                     className="rounded-3xl "
                   />
-                  
+
                   <Link
                     href={
                       member.teamMemberLinkedInLink.startsWith("https://")

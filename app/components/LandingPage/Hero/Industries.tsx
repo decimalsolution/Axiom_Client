@@ -10,7 +10,7 @@ const industries = [
   { name: "Ecommerce", icon: "/LandingPage/industries/Ecommerce.png" },
   { name: "Logistic", icon: "/LandingPage/industries/Logistic.png" },
 //   { name: "Game & Sport", icon: "/LandingPage/industries/Game.png" },
-  { name: "Data Management", icon: "/LandingPage/industries/Game.png" },
+  { name: "Data Management", icon: "/LandingPage/industries/data-management.png" },
   { name: "Travel", icon: "/LandingPage/industries/Travel.png" },
   { name: "Real Estate", icon: "/LandingPage/industries/Estate.png" },
   { name: "Education", icon: "/LandingPage/industries/Education.png" },

@@ -67,12 +67,13 @@ const page = async () => {
         <p>
           In order to better provide you with products and services offered,
           Axiom Consulting may collect personally identifiable information, such
-          as your: - First and Last Name <br />
+          as your: <br />
+          - First and Last Name <br />
           - Mailing Address <br />
           - E-mail Address <br />
           - Phone Number <br />
           - Employer <br />
-          - Job Title <br />
+          - Job Title <br /> <br />
           We do not collect any personal information about you unless you
           voluntarily provide it to us. However, you may be required to provide
           certain personal information to us when you elect to use certain
@@ -84,7 +85,7 @@ const page = async () => {
           products and services. To wit, we will use your information for, but
           not limited to, communicating with you in relation to services and/or
           products you have requested from us. We also may gather additional
-          personal or non- personal information in the future.{" "}
+          personal or non-personal information in the future.
         </p>
       </div>
 
@@ -256,7 +257,7 @@ const page = async () => {
           Policy.
         </p>
       </div>
-     
+
       <div>
         <h6>Contact Information</h6>
         <p>
@@ -266,8 +267,7 @@ const page = async () => {
         </p>
         <p>
           Axiom Consulting <br /> 2768 Sepulveda Blvd #1062 <br /> Torrance,
-          California 
-          90505
+          California 90505
         </p>
         <p>
           Email Address: <br /> Info@axiomsolinc.com <br /> <br />

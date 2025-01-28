@@ -44,13 +44,15 @@ const page = async () => {
 
   return (
     <div className="mt-[120px] mb-10 xl:mt-[168px] max-w-[950px] mx-auto px-4">
-      <h1 className="text-4xl xl:text-6xl font-semibold text-[#000915] text-center">
-        {/* {post[0].tacTitle} */}
-        Terms and Conditions
-      </h1>
-      <p className="font-bold xl:text-lg mt-10">
-        {/* Last Updated: <span className="">{formattedDate}</span> */}
-      </p>
+      <div>
+        <h1 className="text-4xl xl:text-6xl font-semibold text-[#000915] text-center">
+          {/* {post[0].tacTitle} */}
+          Terms and Conditions
+        </h1>
+        <p className="font-bold xl:text-lg mt-10">
+          {/* Last Updated: <span className="">{formattedDate}</span> */}
+        </p>
+      </div>
       <div
         className="text-gray-500 mt-5 post-content"
         // dangerouslySetInnerHTML={{ __html: post[0].tacData }}
@@ -59,23 +61,27 @@ const page = async () => {
           <h6>Agreement between User and www.axiomsolinc.com</h6>
           <p>
             Welcome to www.axiomsolinc.com. The www.axiomsolinc.com website (the
-            &quot;Site&quot;) is comprised of various web pages operated by Axiom
-            Consulting. www.axiomsolinc.com is offered to you conditioned on
-            your acceptance without modification of the terms, conditions, and
-            notices contained herein (the &quot;Terms&quot;). Your use of
+            &quot;Site&quot;) is comprised of various web pages operated by
+            Axiom Consulting. www.axiomsolinc.com is offered to you conditioned
+            on your acceptance without modification of the terms, conditions,
+            and notices contained herein (the &quot;Terms&quot;). Your use of
             www.axiomsolinc.com constitutes your agreement to all such Terms.
             Please read these terms carefully, and keep a copy of them for your
-            reference. www.axiomsolinc.com is an E-Commerce Site. Software
-            Development, Technology Consulting, Professional Staffing,
+            reference.
+          </p>
+          <p>www.axiomsolinc.com is an E-Commerce Site.</p>
+          <p>
+            Software Development, Technology Consulting, Professional Staffing,
             Offshoring
           </p>
         </div>
         <div>
           <h6>Privacy</h6>
           <p>
-            Your use of www.axiomsolinc.com is subject to Axiom Consulting&apos;s
-            Privacy Policy. Please review our Privacy Policy, which also governs
-            the Site and informs users of our data collection practices.
+            Your use of www.axiomsolinc.com is subject to Axiom
+            Consulting&apos;s Privacy Policy. Please review our Privacy Policy,
+            which also governs the Site and informs users of our data collection
+            practices.
           </p>
         </div>
         <div>
@@ -101,14 +107,15 @@ const page = async () => {
         <div>
           <h6>Links to Third Party Sites/Third Party Services</h6>
           <p>
-            www.axiomsolinc.com may contain links to other websites (&quot;Linked
-            Sites&quot;). The Linked Sites are not under the control of Axiom
-            Consulting and Axiom Consulting is not responsible for the contents
-            of any Linked Site, including without limitation any link contained
-            in a Linked Site, or any changes or updates to a Linked Site. Axiom
-            Consulting is providing these links to you only as a convenience,
-            and the inclusion of any link does not imply endorsement by Axiom
-            Consulting of the site or any association with its operators.
+            www.axiomsolinc.com may contain links to other websites
+            (&quot;Linked Sites&quot;). The Linked Sites are not under the
+            control of Axiom Consulting and Axiom Consulting is not responsible
+            for the contents of any Linked Site, including without limitation
+            any link contained in a Linked Site, or any changes or updates to a
+            Linked Site. Axiom Consulting is providing these links to you only
+            as a convenience, and the inclusion of any link does not imply
+            endorsement by Axiom Consulting of the site or any association with
+            its operators.
           </p>
           <p>
             Certain services made available via www.axiomsolinc.com are
@@ -202,21 +209,21 @@ const page = async () => {
             Federal Arbitration Act, conducted by a single neutral arbitrator
             and administered by the American Arbitration Association, or a
             similar arbitration service selected by the parties, in a location
-            mutually agreed upon by the parties. The arbitrator&apos;s award shall be
-            final, and judgment may be entered upon it in any court having
-            jurisdiction. In the event that any legal or equitable action,
-            proceeding or arbitration arises out of or concerns these Terms and
-            Conditions, the prevailing party shall be entitled to recover its
-            costs and reasonable attorney&apos;s fees. The parties agree to arbitrate
-            all disputes and claims in regards to these Terms and Conditions or
-            any disputes arising as a result of these Terms and Conditions,
-            whether directly or indirectly, including Tort claims that are a
-            result of these Terms and Conditions. The parties agree that the
-            Federal Arbitration Act governs the interpretation and enforcement
-            of this provision. The entire dispute, including the scope and
-            enforceability of this arbitration provision shall be determined by
-            the Arbitrator. This arbitration provision shall survive the
-            termination of these Terms and Conditions.
+            mutually agreed upon by the parties. The arbitrator&apos;s award
+            shall be final, and judgment may be entered upon it in any court
+            having jurisdiction. In the event that any legal or equitable
+            action, proceeding or arbitration arises out of or concerns these
+            Terms and Conditions, the prevailing party shall be entitled to
+            recover its costs and reasonable attorney&apos;s fees. The parties
+            agree to arbitrate all disputes and claims in regards to these Terms
+            and Conditions or any disputes arising as a result of these Terms
+            and Conditions, whether directly or indirectly, including Tort
+            claims that are a result of these Terms and Conditions. The parties
+            agree that the Federal Arbitration Act governs the interpretation
+            and enforcement of this provision. The entire dispute, including the
+            scope and enforceability of this arbitration provision shall be
+            determined by the Arbitrator. This arbitration provision shall
+            survive the termination of these Terms and Conditions.
           </p>
         </div>
         <div>
@@ -231,8 +238,8 @@ const page = async () => {
             PROCEEDING, SUCH AS IN THE FORM OF A PRIVATE ATTORNEY GENERAL ACTION
             AGAINST THE OTHER. Further, unless both you and Axiom Consulting
             agree otherwise, the arbitrator may not consolidate more than one
-            person&apos;s claims, and may not otherwise preside over any form of a
-            representative or class proceeding.
+            person&apos;s claims, and may not otherwise preside over any form of
+            a representative or class proceeding.
           </p>
         </div>
         <div>
@@ -242,7 +249,7 @@ const page = async () => {
             AVAILABLE THROUGH THE SITE MAY INCLUDE INACCURACIES OR TYPOGRAPHICAL
             ERRORS. CHANGES ARE PERIODICALLY ADDED TO THE INFORMATION HEREIN.
             AXIOM CONSULTING AND/OR ITS SUPPLIERS MAY MAKE IMPROVEMENTS AND/OR
-            CHANGES IN THE SITE AT ANY TIME.{" "}
+            CHANGES IN THE SITE AT ANY TIME.
           </p>
           <p>
             AXIOM CONSULTING AND/OR ITS SUPPLIERS MAKE NO REPRESENTATIONS ABOUT
@@ -250,11 +257,11 @@ const page = async () => {
             OF THE INFORMATION, SOFTWARE, PRODUCTS, SERVICES AND RELATED
             GRAPHICS CONTAINED ON THE SITE FOR ANY PURPOSE. TO THE MAXIMUM
             EXTENT PERMITTED BY APPLICABLE LAW, ALL SUCH INFORMATION, SOFTWARE,
-            PRODUCTS, SERVICES AND RELATED GRAPHICS ARE PROVIDED &quot;AS IS&quot; WITHOUT
-            WARRANTY OR CONDITION OF ANY KIND. AXIOM CONSULTING AND/OR ITS
-            SUPPLIERS HEREBY DISCLAIM ALL WARRANTIES AND CONDITIONS WITH REGARD
-            TO THIS INFORMATION, SOFTWARE, PRODUCTS, SERVICES AND RELATED
-            GRAPHICS, INCLUDING ALL IMPLIED WARRANTIES OR CONDITIONS OF
+            PRODUCTS, SERVICES AND RELATED GRAPHICS ARE PROVIDED &quot;AS
+            IS&quot; WITHOUT WARRANTY OR CONDITION OF ANY KIND. AXIOM CONSULTING
+            AND/OR ITS SUPPLIERS HEREBY DISCLAIM ALL WARRANTIES AND CONDITIONS
+            WITH REGARD TO THIS INFORMATION, SOFTWARE, PRODUCTS, SERVICES AND
+            RELATED GRAPHICS, INCLUDING ALL IMPLIED WARRANTIES OR CONDITIONS OF
             MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE AND NON-
             INFRINGEMENT.
           </p>
@@ -296,11 +303,11 @@ const page = async () => {
           <p>
             You agree that no joint venture, partnership, employment, or agency
             relationship exists between you and Axiom Consulting as a result of
-            this agreement or use of the Site. Axiom Consulting&apos;s performance of
-            this agreement is subject to existing laws and legal process, and
-            nothing contained in this agreement is in derogation of Axiom
-            Consulting&apos;s right to comply with governmental, court and law
-            enforcement requests or requirements relating to your use of the
+            this agreement or use of the Site. Axiom Consulting&apos;s
+            performance of this agreement is subject to existing laws and legal
+            process, and nothing contained in this agreement is in derogation of
+            Axiom Consulting&apos;s right to comply with governmental, court and
+            law enforcement requests or requirements relating to your use of the
             Site or information provided to or gathered by Axiom Consulting with
             respect to such use. If any part of this agreement is determined to
             be invalid or unenforceable pursuant to applicable law including,

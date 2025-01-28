@@ -51,7 +51,7 @@ const CompanyStats = () => {
           <div key={index} className="flex flex-col text-center justify-center items-center" >
             <p className="text-4xl md:text-5xl xl:text-[56px] font-bold text-black flex items-center py-5 lg:py-0">
               {inView ? (
-                <div className="">
+                <span className="">
                   <CountUp
                     start={0}
                     end={stat.value}
@@ -60,7 +60,7 @@ const CompanyStats = () => {
                   />
                   <span className="">{letters}</span>
                   <span className="text-[var(--Blue-Color)]">{symbols}</span>
-                </div>
+                </span>
               ) : (
                 <>
                   {stat.value}
