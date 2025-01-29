@@ -34,6 +34,7 @@ export default async function Page() {
         "Cache-Control": "public, max-age=60", // This sets a 5-minute cache time
       },
     });
+    console.log('services links ==== ', response.data)
     if (response.data.data) {
       services = response.data.data;
     } else {

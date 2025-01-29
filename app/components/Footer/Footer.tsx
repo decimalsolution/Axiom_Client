@@ -181,7 +181,7 @@ const Footer = () => {
             <div className="flex gap-4 mt-4 lg:mt-0">
               <p>Copyright© 2024 Axiom, All Rights Reserved.</p>
               {[
-                { label: "Terms", link: "/terms-and-conditions" },
+                { label: "Terms & Conditions", link: "/terms-and-conditions" },
                 { label: "Privacy Policy", link: "/privacy-policy" },
               ].map((item, index) => (
                 <Link

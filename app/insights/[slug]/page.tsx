@@ -222,12 +222,12 @@ const PostView = async ({ params }: Params) => {
                 <path
                   d="M2 17.0566H8.95787L11.0988 13.8453M11.0988 13.8453L14.3101 9.02832L20.4651 17.0566H13.7749L11.0988 13.8453Z"
                   stroke="url(#paint0_linear_450_1385)"
-                  stroke-width="2"
+                  strokeWidth="2"
                 />
                 <path
                   d="M21 1.00001L14.0421 1.00001L11.9012 4.21133M11.9012 4.21133L8.68992 9.02832L2.53488 1.00001L9.22514 1.00001L11.9012 4.21133Z"
                   stroke="url(#paint1_linear_450_1385)"
-                  stroke-width="2"
+                  strokeWidth="2"
                 />
                 <defs>
                   <linearGradient
@@ -238,8 +238,8 @@ const PostView = async ({ params }: Params) => {
                     y2="7.43811"
                     gradientUnits="userSpaceOnUse"
                   >
-                    <stop stop-color="#70A8EA" />
-                    <stop offset="1" stop-color="#32649F" />
+                    <stop stopColor="#70A8EA" />
+                    <stop offset="1" stopColor="#32649F" />
                   </linearGradient>
                   <linearGradient
                     id="paint1_linear_450_1385"
@@ -249,8 +249,8 @@ const PostView = async ({ params }: Params) => {
                     y2="-0.0992158"
                     gradientUnits="userSpaceOnUse"
                   >
-                    <stop stop-color="#70A8EA" />
-                    <stop offset="1" stop-color="#32649F" />
+                    <stop stopColor="#70A8EA" />
+                    <stop offset="1" stopColor="#32649F" />
                   </linearGradient>
                 </defs>
               </svg>

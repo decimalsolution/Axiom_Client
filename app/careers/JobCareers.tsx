@@ -24,6 +24,7 @@ const JobCareer = async () => {
         "Cache-Control": "public, max-age=10", // 60*5=300 Second This sets a 5-minute cache time
       },
     });
+    console.log('jobs ===== ', response.data)
     if (response.data.data) {
       jobs = response.data.data.reverse();
     } else {
@@ -87,7 +88,8 @@ const JobCareer = async () => {
                   {/* Apply Now Button */}
                   <Link
                     href={`/careers/${job._id}`}
-                    className=" order-2 md:order-3 flex items-center gap-1 text-[var(--Blue-Color)] font-semibold text-lg underline underline-offset-4 hover:text-blue-600 transition-colors justify-self-end"
+                    className=" order-2 md:order-3 flex items-center gap-1 text-[var(--Blue-Color)] font-semibold text-lg 
+                    underline underline-offset-4 hover:text-blue-600 transition-colors justify-self-end"
                   >
                     Apply Now
                     <Image
