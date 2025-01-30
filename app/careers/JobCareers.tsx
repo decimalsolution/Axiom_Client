@@ -24,7 +24,7 @@ const JobCareer = async () => {
         "Cache-Control": "public, max-age=10", // 60*5=300 Second This sets a 5-minute cache time
       },
     });
-    console.log('jobs ===== ', response.data)
+    // console.log('jobs ===== ', response.data)
     if (response.data.data) {
       jobs = response.data.data.reverse();
     } else {

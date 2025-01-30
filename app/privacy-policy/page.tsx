@@ -25,7 +25,7 @@ const page = async () => {
   } catch (error) {
     console.error("Error fetching policy data:", error);
   }
-  console.log("response from privscy policy", post);
+  // console.log("response from privscy policy", post);
   if (!post || post.length === 0) {
     return <Loading />;
   }

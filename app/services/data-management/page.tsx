@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import MobileProcessSection from "./MobileProcessSection";
 import FAQs from "./FAQs";
-import mobile from "@/public/services/usedinSubServices.png";
+// import mobile from "@/public/services/usedinSubServices.png";
 import coverImage from "@/public/services/data-management.jpg";
 import Cover from "@/app/components/ui/Cover";
 export default function Page() {
