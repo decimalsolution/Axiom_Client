@@ -261,34 +261,44 @@ export default function Page() {
 
       <section className="custom-container mx-auto mb-20">
         {/* Building Future + content  */}
-        <div className="grid md:grid-cols-2 py-20 gap-y-5">
-          <div className="left mb-5">
-            <h3 className=" mb-[50px] text-black ttext-3xl md:text-5xl !leading-tight  font-semibold lg:max-w-lg">
-              Building The Future Of{" "}
-              <span className="text-4xl md:text-6xl font-bold">
+        <div className="grid md:grid-cols-2 py-10 gap-y-5">
+          <div className="left md:mb-5 lg:mb-5">
+            <h3 className="md:mb-[50px] lg:mb-[50px] text-black text-3xl md:text-3xl !leading-tight  font-semibold lg:max-w-lg">
+              Building The Future Of <br />
+              <span className="text-4xl md:text-4xl font-bold">
                 DevOps Solution
               </span>
             </h3>
             <Link
               href="/contact"
-              className="bg-[var(--Blue-Color)] text-lg text-white font-medium py-5 px-6 rounded-md hover:bg-[#011633] transition-colors duration-300"
+              className="bg-[var(--Blue-Color)] text-lg text-white font-medium py-5 px-6 rounded-md hover:bg-[#011633] 
+              transition-colors duration-300 md:inline-block lg:inline-block hidden"
             >
               Book a Call
             </Link>
           </div>
-          <div className="right text-[#454545] space-y-[25px]">
+          <div className="right text-[#454545] ">
             <p className="text-2xl font-bold">
               Our team makes sure your web application’s code is clean, stable,
               and secure.
             </p>
             <p className="text-lg">
               We specialize in transforming your digital vision into reality. In
-              today’s competitive online landscape, having a powerful and
+              today&apos;s competitive online landscape, having a powerful and
               engaging web presence is crucial for business success. Our team of
               expert developers and designers are dedicated to creating bespoke
               websites that not only look stunning but also perform seamlessly.
             </p>
           </div>
+          <span className=" justify-center items-center mt-10 md:hidden lg:hidden inline-block">
+            <Link
+              href="/contact"
+              className="bg-[var(--Blue-Color)] text-lg text-white font-medium p-5 rounded-md hover:bg-[#011633] 
+              transition-colors duration-300 "
+            >
+              Book a Call
+            </Link>
+          </span>
         </div>
         {/* Big Image */}
         <Image
@@ -342,7 +352,7 @@ export default function Page() {
       {/* Offering */}
       <section className=" py-16 lg:py-[100px] px-4">
         <div className="custom-container mx-auto">
-          <h2 className="text-[44px] font-semibold text-center mb-5">
+          <h2 className="text-3xl md:text-4xl lg:text-[44px] font-semibold text-center mb-5">
             The Axiom Advantage
           </h2>
           <p className="text-[#454545] text-lg text-center max-w-4xl mx-auto mb-12">
@@ -356,7 +366,7 @@ export default function Page() {
                 key={index}
                 className="p-6 bg-white rounded-[20px] border border-[#E7EAF2] hover:shadow-2xl duration-200 transition-shadow"
               >
-                <div className="flex gap-4">
+                <div className="flex gap-4 flex-col lg:flex-row">
                   <div className="flex-shrink-0 w-[70px] h-[70px]">
                     {benefit.icon}
                   </div>

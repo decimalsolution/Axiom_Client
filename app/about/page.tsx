@@ -71,25 +71,24 @@ export default async function Page() {
         coverImage="/about/cover.png"
         title="About Us"
         subtitle="Your Partner in Technology and Innovation"
-        description="We are more than just a tech solutions provider&mdash;we are your strategic partner in 
-driving innovation."
+        description="We are more than just a tech solutions provider&mdash;we are your strategic partner in driving innovation."
       />
 
       {/* Our Story */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-[30px] gap-y-10 container mx-auto px-4 py-[60px] xl:py-24">
-        <div className="Left ">
+        <div className="Left md:px-4 lg:px-0">
           <h3 className="text-[var(--Blue-Color)] uppercase font-medium ">
             Our Story
           </h3>
-          <h4 className="font-semibold text-[44px] text-[#1E1E1E] mt-1">
+          <h4 className="font-semibold text-[28px] md:text-[36px] lg:text-[44px] text-[#1E1E1E] mt-1">
             Empowering Business Success
           </h4>
-          <h5 className="text-[26px] font-semibold text-[#1E1E1E] mt-2 max-w-xl">
+          <h5 className="text-[20px] md:text-[22px] lg:text-[26px] font-semibold text-[#1E1E1E] mt-2 ">
             Our mission is to provide businesses with the best tools and
             resources to overcome unforeseen challenges and thrive in their
             industry.
           </h5>
-          <p className="text-[#454545] mt-3 mb-11 max-w-xl">
+          <p className="text-[#454545] mt-3 mb-11 ">
             Axiom Consulting was founded in 2021 when our founding partners
             identified the increasing demand for more effective management of
             large, dispersed, cross-functional teams to deliver results for
@@ -99,7 +98,8 @@ driving innovation."
           <div className="">
             <Link
               href="/contact"
-              className="bg-[var(--Blue-Color)] text-lg text-white font-medium  py-3 px-6 rounded-md hover:bg-[#011633] hover:text-white hover:border-red-500 transition-colors duration-300"
+              className="bg-[var(--Blue-Color)] text-lg text-white font-medium  py-3 px-6 rounded-md hover:bg-[#011633]
+               hover:text-white hover:border-red-500 transition-colors duration-300"
             >
               Work With Us
             </Link>
@@ -110,8 +110,6 @@ driving innovation."
           <Image
             src={Team}
             alt="storyImage"
-            width={600}
-            height={600}
             className="mx-auto rounded-3xl border-[3px] border-white  "
           ></Image>
           {/* <img className=" object-cover rounded-3xl border-[3px] border-white" src="https://res.cloudinary.com/ddmanxpsb/image/upload/v1730787467/About_Us_dzqwdx.png" alt="storyImage" /> */}
@@ -126,18 +124,18 @@ driving innovation."
 
       {/* Team */}
       <section className="custom-container py-24">
-        <h2 className="text-center text-[44px] font-semibold text-[#1E1E1E]">
+        <h2 className="text-center text-3xl md:text-4xl lg:text-[44px] pb-4 font-semibold text-[#1E1E1E]">
           Meet Our Team
         </h2>
         <p className="text-center text-lg">
           &quot;Individually, we can accomplish so little; together, we can
           achieve so much.&quot;
         </p>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-[30px] mt-[50px] mb-16">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-[30px] mt-[50px] mb-16">
           {teamMember ? (
             teamMember.map((member, index) => (
-              <div key={index} className="space-y-[30px]">
-                <div className="relative h-[300px] md:h-[350px] lg:[400px] xl:h-[432px]">
+              <div key={index} className="space-y-[30px] px-4 md:px-0 lg:px-0">
+                <div className="relative h-[500px] md:h-[500px] lg:[400px] xl:h-[432px]">
                   {/* <img src={member.image} alt={member.name} className="rounded-3xl" /> */}
                   <Image
                     src={member.teamMemberImage}

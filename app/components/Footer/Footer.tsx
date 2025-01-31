@@ -41,11 +41,11 @@ const Footer = () => {
       <div className="bg-gradient">
         {/* Call to Action Section */}
         <div className=" flex flex-col justify-between items-center gap-y-5 flex-wrap py-[120px] px-4">
-          <h2 className="text-3xl sm:text-4xl md:text-[64px] leading-none font-semibold  text-white">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[64px] leading-none font-semibold  text-white">
             Ready To Work;{" "}
             <span className="border-b-4 italic">Let&apos;s Talk</span>
           </h2>
-          <p className="text-gray-300 lg:mt-[20px] text-center md:mb-0 text-[20px]">
+          <p className="text-gray-300 mt-[20px] text-center md:mb-0 text-[20px]">
             Let&apos;s see how we may assist you and let your project soar.
           </p>
           <Button href="/contact" value="Book a Call" />
@@ -125,7 +125,7 @@ const Footer = () => {
           </div>
 
           {/* Bottom Section */}
-          <div className="flex justify-center md:justify-between flex-wrap items-center gap-4 border-y border-gray-800 py-8">
+          <div className="flex flex-col lg:flex-row md:justify-between flex-wrap items-center gap-10 lg:gap-0 border-y border-gray-800 py-8">
             {/* Logo */}
             <Link href="/" className="text-2xl font-bold">
               <Image
@@ -174,20 +174,25 @@ const Footer = () => {
                 <Dribbble size={26} />
               </Link>
             </div>
+            
+            <div></div>
           </div>
 
           {/* Copyright and Links */}
-          <div className="mt-8 flex flex-col lg:flex-row items-center justify-between text-sm text-gray-400">
-            <div className="flex gap-4 mt-4 lg:mt-0">
-              <p>Copyright© 2024 Axiom, All Rights Reserved.</p>
+          <div className="mt-8 flex flex-col lg:flex-row lg:items-center md:items-center md:justify-between text-sm text-gray-400">
+            <div className="flex flex-col-reverse md:flex-row lg:flex-row gap-4 mt-4 lg:mt-0">
+              <p className="mt-4 lg:mt-0">
+                Copyright© 2024 Axiom, All Rights Reserved.
+              </p>
+
               {[
-                { label: "Terms & Conditions", link: "/terms-and-conditions" },
+                { label: "Terms", link: "/terms-and-conditions" },
                 { label: "Privacy Policy", link: "/privacy-policy" },
               ].map((item, index) => (
                 <Link
                   key={index}
                   href={item.link}
-                  className="hover:text-white transition-colors underline  underline-offset-2"
+                  className="hover:text-white transition-colors underline flew underline-offset-2"
                 >
                   {item.label}
                 </Link>

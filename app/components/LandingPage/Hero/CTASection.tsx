@@ -32,7 +32,7 @@ export default function AxiomCTASection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left Div */}
           <div>
-            <h2 className="text-4xl xl:text-[44px] xl:leading-[60px] font-semibold text-gray-900 mb-10 md:pr-5">
+            <h2 className="text-3xl xl:text-[44px] xl:leading-[60px] font-semibold text-gray-900 mb-10 md:pr-5">
               Discover Axiom: Your Gateway to Tailored Software Solutions
             </h2>
             {/* <h2 className="text-4xl xl:text-[44px] xl:leading-[60px] font-semibold text-gray-900 mb-10 md:pr-5">
@@ -104,7 +104,7 @@ export default function AxiomCTASection() {
 
             {/* Content */}
             <div className="space-y-6 md:px-5">
-              <h2 className="text-4xl md:text-5xl font-bold leading-tight">
+              <h2 className="text-3xl md:text-5xl font-bold leading-tight">
                 Axiom: Excellence Across Every Solution
               </h2>
               {/* <h2 className="text-4xl md:text-5xl font-bold leading-tight">

@@ -15,7 +15,7 @@ export default function AxiomValues({ className = "" }) {
         <h2 className="text-[var(--Blue-Color)] text-lg font-semibold tracking-wide uppercase text-center mb-4">
           AXIOM&apos;S VALUES
         </h2>
-        <h3 className="text-3xl sm:text-[44px] sm:leading-[60px] font-semibold text-center mb-4 max-w-4xl mx-auto text-black">
+        <h3 className="text-2xl md:text-3xl lg:text-[44px] sm:leading-[60px] lg:leading-[48px] font-semibold text-center mb-4 max-w-4xl mx-auto text-black">
           Delivering Custom Software Solutions for Enhanced Efficiency,
           Innovation, and Growth
         </h3>

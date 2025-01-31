@@ -24,7 +24,7 @@ const JobCareer = async () => {
         "Cache-Control": "public, max-age=10", // 60*5=300 Second This sets a 5-minute cache time
       },
     });
-    // console.log('jobs ===== ', response.data)
+    console.log("jobs ===== ", response.data.data);
     if (response.data.data) {
       jobs = response.data.data.reverse();
     } else {
@@ -48,10 +48,10 @@ const JobCareer = async () => {
             className="absolute right-0"
           />
         </div>
-        <h3 className="text-[44px] font-semibold text-[#000915] text-center">
+        <h3 className="text-3xl md:text-4xl lg:text-[44px] font-semibold text-[#000915] text-center">
           Current Openings
         </h3>
-        <p className="text-lg text-[#000915] text-center max-w-[946px] mx-auto mt-3">
+        <p className="text-lg text-[#000915] text-center max-w-[946px] mx-auto mt-3 px-2">
           Explore our open positions and find the role that&apos;s right for
           you. Each opportunity at Axiom is a chance to make an impact and grow
           your career.
@@ -106,10 +106,10 @@ const JobCareer = async () => {
           )}
         </div>
         <div className="mt-[60px] text-center bg-gradient lg:mx-[124px] rounded-3xl space-y-5 pt-[75px] pb-[95px] mx-4 px-4 md:px-0 ">
-          <h3 className="text-white text-4xl font-semibold">
+          <h3 className="text-white text-2xl md:text-3xl lg:text-4xl font-semibold">
             Not spotting a job that piques your interest?
           </h3>
-          <p className="text-lg text-white max-w-3xl mx-auto">
+          <p className="text-lg text-white max-w-3xl mx-auto sm:px-2 md:px-4 lg:px-0">
             Overlooked the perfect opportunity for you? Get in touch with us at{" "}
             <a
               href="mailto:careers@axiom.com"

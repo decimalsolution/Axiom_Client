@@ -49,9 +49,12 @@ export default function Page() {
           <h1 className="text-base font-medium text-center uppercase text-[var(--Blue-Color)] mb-2">
             FAQs
           </h1>
-          <p className="text-center text-3xl md:text-6xl md:leading-[80px] font-semibold max-w-[824px] mb-10 text-[#000915]">
+          {/* <p className="text-center text-3xl md:text-6xl md:leading-[80px] font-semibold max-w-[824px] mb-10 text-[#000915]">
             Got Questions? <br /> We&apos;ve Got Answers!
-          </p>
+          </p> */}
+          <h2 className="text-3xl md:text-4xl lg:text-[44px] lg:leading-[60px] font-semibold mb-5">
+            Got Questions? <br /> We’ve Got Answers!
+          </h2>
           <p className="text-center text-lg leading-[30px] max-w-4xl text-[#454545]">
             {" "}
             Here, we&apos;ve compiled answers to the most common questions about

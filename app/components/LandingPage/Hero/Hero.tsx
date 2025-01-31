@@ -30,7 +30,7 @@ const Hero = () => {
             initial={{ y: 100, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8, ease: "easeInOut" }}
-            className="text-3xl sm:text-5xl md:text-[86px] md:leading-[92px] font-semibold text-white mb-10 "
+            className="text-3xl sm:text-5xl md:text-[66px] md:leading-[92px] font-semibold text-white mb-10 "
           >
             Revolutionize Your
             <br />
