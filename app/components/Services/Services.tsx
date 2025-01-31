@@ -116,7 +116,7 @@ export default async function Services() {
         <h2 className="text-[var(--Blue-Color)] text-sm font-semibold tracking-wide uppercase mb-4 text-center ">
           SERVICES
         </h2>
-        <h3 className="text-3xl sm:text-4xl md:text-5xl mb-12 font-semibold text-white text-center ">
+        <h3 className="text-3xl sm:text-3xl md:text-4xl lg:text-5xl mb-12 font-semibold text-white text-center ">
           Provides Custom Software For Optimized <br /> Processes, Innovation,
           and Growth
         </h3>
@@ -150,12 +150,12 @@ export default async function Services() {
                                 </div> */}
                 {/* absolute bottom-6 right-6  */}
 
-                <div className="absolute bottom-6 right-6 pl-6">
+                <div className="absolute bottom-6 right-6 pl-6 max-h-[220px] ">
                   {/* <img src={service.coverImage} alt={service.title} className="w-auto h-auto group-hover:scale-110 duration-300 " /> */}
                   <img
                     src={service.coverImage}
                     alt={service.title}
-                    className="w-auto h-auto group-hover:scale-150 group-hover:translate-x-16 group-hover:translate-y-10 duration-300 "
+                    className="w-auto h-auto group-hover:scale-125 group-hover:translate-x-12 group-hover:translate-y-10 duration-500"
                   />
                   {/* <Image src={service.coverImage} alt={service.title} className="absolute object-contain bottom-6 right-6 pl-12 sm:pl-0" /> */}
                   {/* <Image src={service.coverImage} alt={service.title} className=" "   /> */}

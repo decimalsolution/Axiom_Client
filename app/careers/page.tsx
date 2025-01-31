@@ -61,7 +61,7 @@ your maximum potential."
 
       {/* Starting Content */}
       <div className=" text-center mt-[60px] xl:mt-[100px]">
-        <h3 className="text-4xl xl:text-6xl text-[#1E1E1E] ">
+        <h3 className="text-2xl md:text-3xl lg:text-4xl xl:text-6xl text-[#1E1E1E] ">
           Be Part of a Team That Thrives On Their Work
         </h3>
         <p className="Text-[#454545] text-lg mt-[20px] mb-[50px] max-w-4xl mx-auto px-4">
@@ -71,7 +71,7 @@ your maximum potential."
           motivation propels us ahead in this collaborative environment.
         </p>
         <Link
-          href="/"
+          href="#opportunities"
           className="bg-[var(--Blue-Color)] text-lg text-white font-medium py-5 px-6 rounded-md hover:bg-[#011633] transition-colors duration-300"
         >
           Explore Opportunities
@@ -92,7 +92,7 @@ your maximum potential."
       {/* Offering */}
       <section className="py-16 px-4">
         <div className="custom-container mx-auto">
-          <h2 className="text-4xl xl:text-[44px] font-semibold text-center mb-12">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl xl:text-[44px] font-semibold text-center mb-12">
             Axiom: A Great Place to Grow
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
@@ -101,7 +101,7 @@ your maximum potential."
                 key={index}
                 className="p-6 bg-white rounded-[20px] border border-[#E7EAF2] hover:shadow-2xl duration-200 transition-shadow"
               >
-                <div className="flex gap-4">
+                <div className="flex flex-col lg:flex-row gap-4">
                   <div className="flex-shrink-0">
                     <Image
                       src={benefit.icon}
@@ -125,7 +125,9 @@ your maximum potential."
       </section>
 
       {/* Job Careeers */}
-      <JobCareer />
+      <div id="opportunities">
+        <JobCareer />
+      </div>
     </>
   );
 }

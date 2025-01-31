@@ -54,10 +54,13 @@ export const ServiesCategories = [
   {
     title: "Data Management System",
     links: [
-      { text: "Data Storage", href: "/services/data-management"},
-      { text: "Data Integration", href: "/services/data-management"},
-      { text: "Data Processing and Analytics", href: "/services/data-management"},
-      { text: "Data Backup and Recovery", href: "/services/data-management"},
+      { text: "Data Storage", href: "/services/data-management" },
+      { text: "Data Integration", href: "/services/data-management" },
+      {
+        text: "Data Processing and Analytics",
+        href: "/services/data-management",
+      },
+      { text: "Data Backup and Recovery", href: "/services/data-management" },
     ],
   },
 
@@ -77,9 +80,9 @@ export const ServiesCategories = [
   {
     title: "Web Development",
     links: [
-      { text: "Custom Website Development", href: "/services/web-development"},
-      { text: "CMS Development", href: "/services/mobile-app-development"},
-      { text: "API Integration", href: "/services/mobile-app-development"},
+      { text: "Custom Website Development", href: "/services/web-development" },
+      { text: "CMS Development", href: "/services/mobile-app-development" },
+      { text: "API Integration", href: "/services/mobile-app-development" },
     ],
   },
   {

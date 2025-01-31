@@ -264,7 +264,7 @@ export default function Page() {
         <div className="grid md:grid-cols-2 py-20 gap-y-5 ">
           <div className="left mb-5">
             <h3 className=" mb-[50px] text-black text-3xl md:text-5xl !leading-tight  font-semibold lg:max-w-lg">
-              Building The Future Of{" "}
+              Building The Future Of <br />
               <span className="text-4xl md:text-6xl font-bold">
                 Mobile App Together
               </span>
@@ -342,7 +342,10 @@ export default function Page() {
       {/* Offering */}
       <section className=" py-16 lg:py-[100px] px-4">
         <div className="custom-container mx-auto">
-          <h2 className="text-[44px] font-semibold text-center mb-5">
+          {/* <h2 className="text-[44px] font-semibold text-center mb-5">
+            The Axiom Advantage
+          </h2> */}
+          <h2 className="text-3xl md:text-4xl lg:text-[44px] font-semibold text-center mb-5">
             The Axiom Advantage
           </h2>
           <p className="text-[#454545] text-lg text-center max-w-4xl mx-auto mb-12">

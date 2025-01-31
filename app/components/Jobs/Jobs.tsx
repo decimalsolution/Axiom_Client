@@ -64,7 +64,7 @@ const Jobs = async () => {
             className="absolute right-0"
           />
         </div>
-        <h3 className="text-[44px] font-semibold text-[#000915] text-center">
+        <h3 className="text-3xl md:text-4xl lg:text-[44px] font-semibold text-[#000915] text-center">
           This Could be Your Job
         </h3>
         <p className="text-lg text-[#000915] text-center max-w-[946px] mx-auto mt-3 px-4 md:px-0">
@@ -89,7 +89,10 @@ const Jobs = async () => {
                   </h3>
 
                   {/* Location and Job Type */}
-                  <div className=" order-3 col-span-2 md:col-span-1  flex flex-row items-center gap-4 xl:gap-8  mx-auto text-[#000915]">
+                  <div
+                    className=" order-3 col-span-2 md:col-span-1  flex flex-row items-center gap-4 xl:gap-8  
+                  mx-auto text-[#000915]"
+                  >
                     <div className="flex items-center gap-2">
                       <MapPin className="w-5 h-5 text-[#000915]" />
                       <span className="text-lg font-semibold">

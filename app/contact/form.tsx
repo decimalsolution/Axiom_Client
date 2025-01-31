@@ -28,7 +28,7 @@ const Form: React.FC<FormProps> = ({ onFormSuccess }) => {
 
   const [loading, setLoading] = useState(false);
 
-  console.log("loading", loading);
+  // console.log("loading", loading);
 
   // Handle input change
   const handleInputChange = (
