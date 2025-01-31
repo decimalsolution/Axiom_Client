@@ -26,7 +26,6 @@ export default async function Page() {
       headers: {
         "Cache-Control": "public, max-age=10", // 60*5=300 Second This sets a 5-minute cache time
       },
-      { next: { revalidate: 3600 } }
     });
 
     if (response.data.data) {
