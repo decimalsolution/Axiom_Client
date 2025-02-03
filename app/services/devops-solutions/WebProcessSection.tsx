@@ -23,7 +23,7 @@ export default function WebProcessSection() {
     ];
 
     return (
-        <section className="bg-process text-white py-10 lg:pt-[100px] lg:pb-[130px] px-4">
+        <section className="bg-process text-white py-10 lg:pt-[100px] lg:pb-[130px] px-4 text-center lg:text-start">
             <div className="custom-container mx-auto">
                 <div className="text-center mb-16">
                     <h2 className="text-4xl font-bold mb-4">Our Process</h2>
@@ -33,7 +33,7 @@ export default function WebProcessSection() {
                 <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 relative">
                     {steps.map((step, index) => (
                         <div key={index} className="relative z-50">
-                            <div className="mb-10 ">
+                            <div className="mb-10 flex justify-center items-center">
                                 <div className="w-[46px] h-[46px] flex items-center justify-center  rounded-full bg-blue-500 text-white font-semibold">{step.number}</div>
                             </div>
 

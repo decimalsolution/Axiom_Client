@@ -33,19 +33,19 @@ const FAQs = () => {
 
   return (
     <>
-      <section className="custom-container grid lg:grid-cols-2 py-20 gap-x-5">
+      <section className="custom-container grid lg:grid-cols-2 py-20 gap-x-5 text-center lg:text-start">
         <div className="mb-16">
           {/* <h2 className="text-[44px] leading-[60px] font-semibold mb-5">
                         Got Questions? <br /> We’ve Got Answers!
                     </h2> */}
           <h2 className="text-3xl md:text-4xl lg:text-[44px] lg:leading-[60px] font-semibold mb-5">
-            Got Questions? <br /> We’ve Got Answers!
+            Got Questions? <br /> We&apos;ve Got Answers!
           </h2>
-          <p className="text-[#454545] max-w-lg mb-[60px]">
+          <p className="text-[#454545] lg:max-w-lg mb-[60px]">
             Want to discuss your project ideas, or are ready to start planning
-            your next digital transformation, we’ve got the answers you’re
-            looking for. Reach out to us today, and let’s bring your vision to
-            life with expert guidance and support from Axiom!
+            your next digital transformation, we&apos;ve got the answers
+            you&apos;re looking for. Reach out to us today, and let&apos;s bring
+            your vision to life with expert guidance and support from Axiom!
           </p>
           <Link
             href="/contact"

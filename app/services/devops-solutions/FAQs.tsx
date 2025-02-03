@@ -38,21 +38,23 @@ const FAQs = () => {
           {/* <h2 className="text-3xl md:text-4xl lg:text-[44px] lg:leading-[60px] font-semibold mb-5">
             Got Questions? <br /> We’ve Got Answers!
           </h2> */}
-          <h2 className="text-3xl md:text-4xl lg:text-[44px] lg:leading-[60px] font-semibold mb-5">
-            Got Questions? <br /> We’ve Got Answers!
+          <h2 className="text-3xl md:text-4xl lg:text-[44px] lg:leading-[60px] font-semibold mb-5 text-center lg:text-start">
+            Got Questions? <br /> We&apos;ve Got Answers!
           </h2>
-          <p className="text-[#454545] max-w-lg mb-[60px]">
+          <p className="text-[#454545] lg:max-w-lg mb-[60px]  text-center lg:text-start">
             Want to discuss your project ideas, or are ready to start planning
-            your next digital transformation, we’ve got the answers you’re
-            looking for. Reach out to us today, and let’s bring your vision to
-            life with expert guidance and support from Axiom!
+            your next digital transformation, we&apos;ve got the answers
+            you&apos;re looking for. Reach out to us today, and let&apos;s bring
+            your vision to life with expert guidance and support from Axiom!
           </p>
-          <Link
-            href="/contact"
-            className="bg-[var(--Blue-Color)] text-lg text-white font-medium py-5 px-6 rounded-md hover:bg-[#011633] transition-colors duration-300"
-          >
-            Book a Call
-          </Link>
+          <div className="flex justify-center items-center lg:items-start lg:justify-start">
+            <Link
+              href="/contact"
+              className="bg-[var(--Blue-Color)] text-lg text-white font-medium py-5 px-6 rounded-md hover:bg-[#011633] transition-colors duration-300"
+            >
+              Book a Call
+            </Link>
+          </div>
         </div>
 
         <Accordion type="single" collapsible className="w-full space-y-4">

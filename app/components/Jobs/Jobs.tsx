@@ -64,7 +64,7 @@ const Jobs = async () => {
             className="absolute right-0"
           />
         </div>
-        <h3 className="text-3xl md:text-4xl lg:text-[44px] font-semibold text-[#000915] text-center">
+        <h3 className="text-2xl md:text-3xl lg:text-[40px] font-semibold text-[#000915] text-center">
           This Could be Your Job
         </h3>
         <p className="text-lg text-[#000915] text-center max-w-[946px] mx-auto mt-3 px-4 md:px-0">
@@ -72,17 +72,19 @@ const Jobs = async () => {
           believe in fostering a culture where everyone feels heard, supported,
           and empowered to do their best, most innovative work.
         </p>
-        <div className=" lg:px-[124px] mt-14 divide-y-[1px] border-2">
+
+        {/* web view for jobs section */}
+        <div className=" lg:px-[124px] mt-14 divide-y-[1px] hidden lg:inline-block items-center w-full justify-center">
           {/* div className=" lg:px-[124px] mt-14 divide-y-[1px] border-2"> */}
           {jobs ? (
             jobs.map((job, index) => (
               <div
                 key={index}
-                className=" hover:bg-white transition-colors duration-100 px-6 py-8 "
+                className=" hover:bg-white transition-colors duration-100 px-6 py-8"
               >
                 {/* grid grid-cols-1 lg:grid-cols-3 */}
                 {/* flex justify-between gap-6 lg:gap-8 flex-wrap */}
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-y-6">
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-y-6 ">
                   {/* Job Title */}
                   <h3 className="text-2xl font-semibold text-[#000915] order-1 ">
                     {job.title}
@@ -124,10 +126,61 @@ const Jobs = async () => {
             <p className="">No Job Available Right now</p>
           )}
         </div>
+
+        {/* mob view for jobs section */}
+        <div className="mt-14 w-full lg:hidden">
+          <div className="flex flex-col md:flex-row md:flex-wrap gap-2 p-2">
+            {jobs ? (
+              jobs.map((job, index) => (
+                <div
+                  key={index}
+                  className="hover:bg-white transition-colors duration-100 px-6 py-8 w-full md:w-[48%] border rounded-md"
+                >
+                  <div className="flex flex-col sm:flex-row sm:justify-between gap-y-6">
+                    {/* Left Content */}
+                    <div className="">
+                      <h3 className="text-xl lg:text-2xl font-semibold text-[#000915]">
+                        {job.title}
+                      </h3>
+                      <div className="flex flex-col mt-4 gap-2">
+                        <div className="flex items-center gap-2">
+                          <MapPin className="w-5 h-5 text-[#000915]" />
+                          <span className="">{job.location}</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Clock className="w-4 h-4 text-[#000915]" />
+                          <span className="">{job.type}</span>
+                        </div>
+                      </div>
+                      <div className="mt-10">
+                        <Link
+                          href={`/careers/${job._id}`}
+                          className="flex items-center gap-1 text-[var(--Blue-Color)] font-semibold text-lg underline 
+                underline-offset-4 hover:text-blue-600 transition-colors"
+                        >
+                          Apply Now
+                          <Image
+                            src={RightArrow}
+                            alt="Right Arrow"
+                            className="w-4 h-4"
+                          />
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))
+            ) : (
+              <p className="p-4">No Job Available Right now</p>
+            )}
+          </div>
+        </div>
+
         <div className="mt-[60px] flex justify-center">
           <Link
             href="/contact"
-            className="bg-[var(--Blue-Color)] text-lg text-white font-medium py-4 px-8 rounded-md hover:bg-[#011633] hover:text-white hover:border-red-500 transition-colors duration-300"
+            className="bg-[var(--Blue-Color)] text-lg text-white font-medium py-4 
+            px-8 rounded-md hover:bg-[#011633] hover:text-white hover:border-red-500 transition-colors duration-300"
           >
             View All Openings
           </Link>

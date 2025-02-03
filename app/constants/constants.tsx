@@ -13,8 +13,8 @@ export const websiteUrl = "https://axiomsolinc.com";
 export const socialMedia = {
     facebook: "https://www.facebook.com/",
     twitter: "https://twitter.com/",
-    linkedin: "https://www.linkedin.com/",
-    instagram: "https://www.instagram.com/",
+    linkedin: "https://www.linkedin.com/company/axiomsolinc/",
+    instagram: "http://www.instagram.com/axiomsolinc/",
     youtube: "https://www.youtube.com/",
     pinterest: "https://www.pinterest.com/",
     whatsapp: "https://wa.me/1234567890",

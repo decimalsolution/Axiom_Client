@@ -24,7 +24,7 @@ const JobCareer = async () => {
         "Cache-Control": "public, max-age=10", // 60*5=300 Second This sets a 5-minute cache time
       },
     });
-    console.log("jobs ===== ", response.data.data);
+    // console.log("jobs ===== ", response.data.data);
     if (response.data.data) {
       jobs = response.data.data.reverse();
     } else {
@@ -56,12 +56,15 @@ const JobCareer = async () => {
           you. Each opportunity at Axiom is a chance to make an impact and grow
           your career.
         </p>
-        <div className=" lg:px-[124px] mt-14 divide-y-[1px] border-b ">
+
+        {/* web view for jobs section */}
+        <div className=" lg:px-[124px] mt-14 divide-y-[1px] hidden lg:inline-block w-full">
+          {/* div className=" lg:px-[124px] mt-14 divide-y-[1px] border-2"> */}
           {jobs ? (
             jobs.map((job, index) => (
               <div
                 key={index}
-                className={`hover:bg-white transition-colors duration-100 px-6 py-8 `}
+                className=" hover:bg-white transition-colors duration-100 px-6 py-8 "
               >
                 {/* grid grid-cols-1 lg:grid-cols-3 */}
                 {/* flex justify-between gap-6 lg:gap-8 flex-wrap */}
@@ -72,7 +75,10 @@ const JobCareer = async () => {
                   </h3>
 
                   {/* Location and Job Type */}
-                  <div className=" order-3 col-span-2 md:col-span-1  flex flex-row items-center gap-4 xl:gap-8  mx-auto text-[#000915]">
+                  <div
+                    className=" order-3 col-span-2 md:col-span-1  flex flex-row items-center gap-4 xl:gap-8  
+                  mx-auto text-[#000915]"
+                  >
                     <div className="flex items-center gap-2">
                       <MapPin className="w-5 h-5 text-[#000915]" />
                       <span className="text-lg font-semibold">
@@ -88,8 +94,7 @@ const JobCareer = async () => {
                   {/* Apply Now Button */}
                   <Link
                     href={`/careers/${job._id}`}
-                    className=" order-2 md:order-3 flex items-center gap-1 text-[var(--Blue-Color)] font-semibold text-lg 
-                    underline underline-offset-4 hover:text-blue-600 transition-colors justify-self-end"
+                    className=" order-2 md:order-3 flex items-center gap-1 text-[var(--Blue-Color)] font-semibold text-lg underline underline-offset-4 hover:text-blue-600 transition-colors justify-self-end"
                   >
                     Apply Now
                     <Image
@@ -105,6 +110,56 @@ const JobCareer = async () => {
             <p className="">No Job Available Right now</p>
           )}
         </div>
+
+        {/* mob view for jobs section */}
+        <div className="mt-14 w-full lg:hidden">
+          <div className="flex flex-col md:flex-row md:flex-wrap gap-2 p-2">
+            {jobs ? (
+              jobs.map((job, index) => (
+                <div
+                  key={index}
+                  className="hover:bg-white transition-colors duration-100 px-6 py-8 w-full md:w-[48%] border rounded-md"
+                >
+                  <div className="flex flex-col sm:flex-row sm:justify-between gap-y-6">
+                    {/* Left Content */}
+                    <div className="">
+                      <h3 className="text-xl lg:text-2xl font-semibold text-[#000915]">
+                        {job.title}
+                      </h3>
+                      <div className="flex flex-col mt-4 gap-2">
+                        <div className="flex items-center gap-2">
+                          <MapPin className="w-5 h-5 text-[#000915]" />
+                          <span className="">{job.location}</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Clock className="w-4 h-4 text-[#000915]" />
+                          <span className="">{job.type}</span>
+                        </div>
+                      </div>
+                      <div className="mt-10">
+                        <Link
+                          href={`/careers/${job._id}`}
+                          className="flex items-center gap-1 text-[var(--Blue-Color)] font-semibold text-lg underline 
+                underline-offset-4 hover:text-blue-600 transition-colors"
+                        >
+                          Apply Now
+                          <Image
+                            src={RightArrow}
+                            alt="Right Arrow"
+                            className="w-4 h-4"
+                          />
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))
+            ) : (
+              <p className="p-4">No Job Available Right now</p>
+            )}
+          </div>
+        </div>
+
         <div className="mt-[60px] text-center bg-gradient lg:mx-[124px] rounded-3xl space-y-5 pt-[75px] pb-[95px] mx-4 px-4 md:px-0 ">
           <h3 className="text-white text-2xl md:text-3xl lg:text-4xl font-semibold">
             Not spotting a job that piques your interest?

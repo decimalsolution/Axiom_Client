@@ -39,7 +39,11 @@ export default function WebProcessSection() {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 relative">
           {steps.map((step, index) => (
-            <div key={index} className="relative z-50">
+            <div
+              key={index}
+              className="relative z-50 text-center lg:text-start flex flex-col justify-center items-center
+            lg:justify-start lg:items-start"
+            >
               <div className="mb-10 ">
                 <div className="w-[46px] h-[46px] flex items-center justify-center  rounded-full bg-blue-500 text-white font-semibold">
                   {step.number}

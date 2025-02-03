@@ -261,9 +261,9 @@ export default function Page() {
 
       <section className="custom-container mx-auto mb-20">
         {/* Building Future + content  */}
-        <div className="grid md:grid-cols-2 py-10 gap-y-5">
-          <div className="left md:mb-5 lg:mb-5">
-            <h3 className="md:mb-[50px] lg:mb-[50px] text-black text-3xl md:text-3xl !leading-tight  font-semibold lg:max-w-lg">
+        <div className="grid md:grid-cols-2 pt-20 pb-10 gap-y-5">
+          <div className="left md:mb-5 lg:mb-5 text-center md:text-start">
+            <h3 className="md:mb-[50px] lg:mb-[50px] text-black text-2xl md:text-3xl !leading-tight  font-semibold lg:max-w-lg">
               Building The Future Of <br />
               <span className="text-4xl md:text-4xl font-bold">
                 DevOps Solution
@@ -277,10 +277,10 @@ export default function Page() {
               Book a Call
             </Link>
           </div>
-          <div className="right text-[#454545] ">
+          <div className="right text-[#454545]  text-center md:text-start">
             <p className="text-2xl font-bold">
-              Our team makes sure your web application’s code is clean, stable,
-              and secure.
+              Our team makes sure your web application&apos;s code is clean,
+              stable, and secure.
             </p>
             <p className="text-lg">
               We specialize in transforming your digital vision into reality. In
@@ -290,7 +290,7 @@ export default function Page() {
               websites that not only look stunning but also perform seamlessly.
             </p>
           </div>
-          <span className=" justify-center items-center mt-10 md:hidden lg:hidden inline-block">
+          <span className="flex justify-center items-center mt-10 md:hidden lg:hidden ">
             <Link
               href="/contact"
               className="bg-[var(--Blue-Color)] text-lg text-white font-medium p-5 rounded-md hover:bg-[#011633] 
@@ -316,7 +316,7 @@ export default function Page() {
             <h2 className="text-3xl md:text-[44px] font-semibold mb-5 text-black">
               Our Web Development Services
             </h2>
-            <p className="text-[#454545] max-w-3xl mx-auto text-lg">
+            <p className="text-[#454545] max-w-3xl mx-auto text-lg text-center">
               With a focus on modern technologies and best practices, we ensure
               that every website we build is secure, responsive, and designed to
               drive measurable results.
@@ -327,10 +327,11 @@ export default function Page() {
             {services.map((service, index) => (
               <div
                 key={index}
-                className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow"
+                className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow text-center lg:text-start
+                flex flex-col items-center justify-center lg:justify-start lg:items-start"
               >
                 <div className="mb-[30px]">{service.icon}</div>
-                <h3 className="text-[32px] font-semibold mb-[20px] text-black">
+                <h3 className=" text-[32px] font-semibold mb-[20px] text-black">
                   {service.title}
                 </h3>
                 <p className="text-lg mb-[40px] text-[#454545]">
@@ -366,8 +367,8 @@ export default function Page() {
                 key={index}
                 className="p-6 bg-white rounded-[20px] border border-[#E7EAF2] hover:shadow-2xl duration-200 transition-shadow"
               >
-                <div className="flex gap-4 flex-col lg:flex-row">
-                  <div className="flex-shrink-0 w-[70px] h-[70px]">
+                <div className="flex gap-4 flex-col lg:flex-row text-center lg:text-start">
+                  <div className="flex-shrink-0 lg:w-[70px] h-[70px] flex justify-center items-center ">
                     {benefit.icon}
                   </div>
                   <div>
@@ -379,6 +380,7 @@ export default function Page() {
                     </p>
                   </div>
                 </div>
+                
               </div>
             ))}
           </div>

@@ -33,15 +33,18 @@ const FAQs = () => {
 
   return (
     <>
-      <section className="custom-container grid lg:grid-cols-2 py-20 gap-x-5">
-        <div className="mb-16">
+      <section className="custom-container grid lg:grid-cols-2 py-14 gap-x-5">
+        <div
+          className="mb-16 flex flex-col justify-center items-center text-center 
+        lg:text-start lg:justify-start lg:items-start"
+        >
           {/* <h2 className="text-[44px] leading-[60px] font-semibold mb-5">
             Got Questions? <br /> We’ve Got Answers!
           </h2> */}
           <h2 className="text-3xl md:text-4xl lg:text-[44px] lg:leading-[60px] font-semibold mb-5">
-            Got Questions? <br /> We’ve Got Answers!
+            Got Questions? <br /> We&apos;ve Got Answers!
           </h2>
-          
+
           <p className="text-[#454545] max-w-lg mb-[60px]">
             Want to discuss your project ideas, or are ready to start planning
             your next digital transformation, we’ve got the answers you’re

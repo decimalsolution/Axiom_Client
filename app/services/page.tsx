@@ -34,7 +34,7 @@ export default async function Page() {
         "Cache-Control": "public, max-age=60", // This sets a 5-minute cache time
       },
     });
-    console.log("services links ==== ", response.data);
+    // console.log("services links ==== ", response.data);
     if (response.data.data) {
       services = response.data.data;
     } else {
@@ -51,17 +51,20 @@ export default async function Page() {
   return (
     <>
       {/* Hero Section */}
-      <div className="relative ">
+      <div className="relative min-h-screen md:min-h-[650px]">
         <div className="bg-black">
           <Image
             src={cover}
             alt="About Picture"
             width={1920}
             height={650}
-            className="min-h-[650px] md:in-h-[650px] max-h-[752px] w-full object-fill"
+            className="min-h-screen md:min-h-[650px] max-h-[650px] w-full object-fill"
           />
         </div>
-        <div className="absolute top-0 left-0 w-full h-full flex flex-col justify-center gap-y-3 md:gap-y-5 items-center text-white px-3">
+        <div
+          className="absolute top-0 left-0 w-full h-full flex flex-col justify-center gap-y-3 md:gap-y-5 
+        items-center text-white px-3"
+        >
           <h1 className="text-base font-medium text-center uppercase text-[var(--Blue-Color)]">
             SERVICES
           </h1>
@@ -77,7 +80,8 @@ export default async function Page() {
           <div className="mt-2 md:mt-5 flex justify-center">
             <Link
               href="/contact"
-              className="bg-[var(--Blue-Color)] text-lg text-white font-medium py-3 px-6 rounded-md hover:bg-white hover:text-black hover:border-red-500 transition-colors duration-300"
+              className="bg-[var(--Blue-Color)] text-lg text-white font-medium py-3 px-6 rounded-md
+               hover:bg-white hover:text-black hover:border-red-500 transition-colors duration-300"
             >
               Work With Us
             </Link>
@@ -116,8 +120,8 @@ export default async function Page() {
         {/* Main Content */}
         <div className="custom-container ">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mx-auto">
-            <div className="">
-              <h2 className="text-4xl font-bold leading-tight">
+            <div className="text-center lg:text-start">
+              <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold leading-tight">
                 We transform concepts into strong creative execution that&apos;s
                 driven by both form and function.
               </h2>
@@ -161,8 +165,8 @@ export default async function Page() {
               key={index}
               className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-x-[180px] gap-y-10 items-center py-[60px] xl:py-[120px]"
             >
-              <div className="">
-                <h2 className="text-4xl font-bold text-white">
+              <div className="text-center lg:text-start">
+                <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white">
                   {service.title}
                 </h2>
                 <p className="leading-relaxed text-[#D1D1D1] mt-5">

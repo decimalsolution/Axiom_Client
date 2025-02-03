@@ -7,7 +7,7 @@ import {
   Linkedin,
   Youtube,
   ArrowUp,
-  Dribbble,
+  // Dribbble,
 } from "lucide-react";
 import { socialMedia } from "@/app/constants/constants";
 import Image from "next/image";
@@ -166,13 +166,13 @@ const Footer = () => {
               >
                 <Youtube size={26} />
               </Link>
-              <Link
+              {/* <Link
                 href={socialMedia.facebook}
                 aria-label="Dribbble"
                 className="hover:text-blue-400 transition-colors"
               >
                 <Dribbble size={26} />
-              </Link>
+              </Link> */}
             </div>
             
             <div></div>
