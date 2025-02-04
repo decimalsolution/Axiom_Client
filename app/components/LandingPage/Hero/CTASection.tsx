@@ -120,7 +120,7 @@ export default function AxiomCTASection() {
               {/* <h2 className="text-4xl md:text-5xl font-bold leading-tight">
                 Axiom: Excellence Across Every Solution
               </h2> */}
-              <p className="text-gray-600 text-lg pb-10 lg:pb-0">
+              <p className="text-gray-600 text-lg pb-10 lg:pb-0  text-center lg:text-start">
                 Axiom offers exceptional services backed by proven expertise:
                 Digital Solutions (87%), Web & App Development (91%), DevOps
                 (90%), Cybersecurity (89%), and Business Process Outsourcing

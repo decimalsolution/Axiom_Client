@@ -38,7 +38,7 @@ const FAQs = () => {
           {/* <h2 className="text-[44px] leading-[60px] font-semibold mb-5">
                         Got Questions? <br /> We’ve Got Answers!
                     </h2> */}
-          <h2 className="text-3xl md:text-4xl lg:text-[44px] lg:leading-[60px] font-semibold mb-5">
+          <h2 className="text-2xl md:text-4xl lg:text-[44px] lg:leading-[60px] font-semibold mb-5">
             Got Questions? <br /> We&apos;ve Got Answers!
           </h2>
           <p className="text-[#454545] lg:max-w-lg mb-[60px]">
@@ -60,12 +60,12 @@ const FAQs = () => {
             <AccordionItem
               key={index}
               value={`item-${index}`}
-              className="border rounded-[8px] px-7 hover:border-[#002FF5] hover:shadow-faq-shadow "
+              className="border rounded-[8px] px-7 hover:border-[#002FF5] hover:shadow-faq-shadow text-start"
             >
-              <AccordionTrigger className="text-[#2B3E61] !no-underline text-xl font-semibold">
+              <AccordionTrigger className="text-[#2B3E61] !no-underline md:text-xl font-semibold text-start">
                 {faq.question}
               </AccordionTrigger>
-              <AccordionContent className="text-[#304874] text-lg">
+              <AccordionContent className="text-[#304874] md:text-lg">
                 {faq.answer}
               </AccordionContent>
             </AccordionItem>

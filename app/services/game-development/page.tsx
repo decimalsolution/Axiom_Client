@@ -311,7 +311,7 @@ export default function Page() {
       <section className="bg-[#EDF3FF] py-16 px-4">
         <div className="custom-container mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-[44px] font-semibold mb-5 text-black">
+            <h2 className="text-2xl md:text-[44px] font-semibold mb-5 text-black">
               Our Web Development Services
             </h2>
             <p className="text-[#454545] max-w-3xl mx-auto text-lg">
@@ -331,7 +331,7 @@ export default function Page() {
                 <div className="mb-[30px] flex justify-center items-center lg:justify-start lg:items-start">
                   {service.icon}
                 </div>
-                <h3 className="text-3xl md:text-[32px] font-semibold mb-[20px] text-black">
+                <h3 className="text-2xl md:text-[32px] font-semibold mb-[20px] text-black">
                   {service.title}
                 </h3>
                 <p className="text-lg mb-[40px] text-[#454545]">
@@ -356,7 +356,7 @@ export default function Page() {
           {/* <h2 className="text-[44px] font-semibold text-center mb-5">
             The Axiom Advantage
           </h2> */}
-          <h2 className="text-3xl md:text-4xl lg:text-[44px] font-semibold text-center mb-5">
+          <h2 className="text-2xl md:text-4xl lg:text-[44px] font-semibold text-center mb-5">
             The Axiom Advantage
           </h2>
           <p className="text-[#454545] text-lg text-center max-w-4xl mx-auto mb-12">
@@ -368,7 +368,7 @@ export default function Page() {
             {benefits.map((benefit, index) => (
               <div
                 key={index}
-                className="p-6 bg-white rounded-[20px] border border-[#E7EAF2] hover:shadow-2xl duration-200 transition-shadow"
+                className="px-5 py-6 md:p-6 bg-white rounded-[20px] border border-[#E7EAF2] hover:shadow-2xl duration-200 transition-shadow"
               >
                 <div className="flex gap-4 flex-col justify-center lg:justify-start lg:items-start items-center text-center lg:text-start">
                   <div className="flex-shrink-0 w-[70px] h-[70px]">

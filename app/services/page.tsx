@@ -10,12 +10,14 @@ import Loading from "../loading";
 import picture from "@/public/services/services.png";
 import cover from "@/public/about/cover.png";
 
+
 const stats = [
-  { value: "70K+", label: "Years of Experience" },
-  { value: "140K+", label: "Satisfied Clients" },
-  { value: "98.9%", label: "Satisfaction Rate" },
-  { value: "900M+", label: "Candidate Database" },
+  { id: 1, value: "07+", label: <span>Years of <br className="lg:hidden" /> Experience</span> },
+  { id: 2, value: "14K+", label: <span>Satisfied <br className="lg:hidden" /> Clients</span> },
+  { id: 3, value: "98.9%", label: <span>Satisfaction <br className="lg:hidden" /> Rate</span> },
+  { id: 4, value: "90K+", label: <span>Candidate <br className="lg:hidden" /> Database</span> },
 ];
+
 
 interface Service {
   title: string;
@@ -101,15 +103,12 @@ export default async function Page() {
                   const mainValue = stat.value.replace(/[^0-9KkMm.]/g, ""); // Extract main value (e.g., "70K")
                   const prefix = stat.value.replace(/[0-9KkMm.]/g, ""); // Extract prefix (e.g., "+")
                   return (
-                    <div
-                      key={stat.label}
-                      className="text-center text-[#1E1E1E] "
-                    >
-                      <div className="text-3xl lg:text-[56px] lg:leading-[50px] font-bold mb-3">
+                    <div key={stat.id} className="text-center text-[#1E1E1E] ">
+                      <div className="text-3xl lg:text-[56px] lg:leading-[50px] font-bold mb-3 ">
                         {mainValue}
                         <span className="text-blue-500">{prefix}</span>
                       </div>
-                      <div className="text-lg font-medium">{stat.label}</div>
+                      <div className="lg:text-lg font-medium">{stat.label}</div>
                     </div>
                   );
                 })}
