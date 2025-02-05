@@ -59,12 +59,13 @@ const About = () => {
         <h2 className="bg-red text-xl md:text-3xl lg:text-[44px] lg:leading-[58px] font-medium leading-relaxed text-center">
           At Axiom, we are a team
           <br className="block md:hidden" />
-          <span className="inline-flex mr-7 ml-3  items-center">
+          <span className="inline-flex mr-7 ml-3 items-center">
             <AnimatedTooltip items={people} />
           </span>
           <br className="block md:hidden" />
-          of passionate <br />
-          innovators, committed to revolutionizing industries <br />
+          of passionate <br className="hidden sm:block" />
+          innovators, committed to revolutionizing industries{" "}
+          <br className="hidden sm:block" />
           through cutting-edge (advanced) software solutions
           <span>
             <Image

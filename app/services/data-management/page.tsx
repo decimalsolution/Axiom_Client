@@ -263,17 +263,18 @@ export default function Page() {
 
       <section className="custom-container mx-auto mb-20">
         {/* Building Future + content  */}
-        <div className="grid md:grid-cols-2 py-20 gap-y-5 ">
+        <div className="grid md:grid-cols-2 py-20 gap-y-5 text-center md:text-start">
           <div className="left mb-5">
-            <h3 className=" mb-[50px] text-black text-3xl md:text-5xl !leading-tight  font-semibold lg:max-w-lg">
+            <h3 className=" mb-[50px] text-black text-2xl md:text-3xl !leading-tight  font-semibold lg:max-w-lg">
               Building The Future Of <br />
-              <span className="text-4xl md:text-6xl font-bold">
+              <span className="text-3xl md:text-4xl font-bold">
                 Data Management Solutions
               </span>
             </h3>
             <Link
               href="/contact"
-              className="bg-[var(--Blue-Color)] text-lg text-white font-medium py-5 px-6 rounded-md hover:bg-[#011633] transition-colors duration-300"
+              className="bg-[var(--Blue-Color)] text-lg text-white font-medium py-5 px-6 rounded-md
+               hover:bg-[#011633] transition-colors duration-300 hidden md:inline-block"
             >
               Book a Call
             </Link>
@@ -292,6 +293,13 @@ export default function Page() {
               management and make smarter, data- driven decisions to drive your
               business forward.
             </p>
+            <Link
+              href="/contact"
+              className="bg-[var(--Blue-Color)] text-lg text-white font-medium py-5 px-6 rounded-md
+               hover:bg-[#011633] transition-colors duration-300 md:hidden inline-block"
+            >
+              Book a Call
+            </Link>
           </div>
         </div>
         {/* Big Image */}
@@ -307,7 +315,7 @@ export default function Page() {
       <section className="bg-[#EDF3FF] py-16 px-4">
         <div className="custom-container mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-[44px] font-semibold mb-5 text-black">
+            <h2 className="text-2xl md:text-[44px] font-semibold mb-5 text-black">
               Our Data Management Solution
             </h2>
             <p className="text-[#454545] max-w-3xl mx-auto text-lg">
@@ -322,10 +330,13 @@ export default function Page() {
             {services.map((service, index) => (
               <div
                 key={index}
-                className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow"
+                className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow
+                text-center lg:text-start"
               >
-                <div className="mb-[30px]">{service.icon}</div>
-                <h3 className="text-[32px] font-semibold mb-[20px] text-black">
+                <div className="mb-[30px] flex justify-center items-center lg:justify-start lg:items-start">
+                  {service.icon}
+                </div>
+                <h3 className="text-2xl md:text-[32px] font-semibold mb-[20px] text-black">
                   {service.title}
                 </h3>
                 <p className="text-lg mb-[40px] text-[#454545]">
@@ -347,7 +358,7 @@ export default function Page() {
       {/* Offering */}
       <section className=" py-16 lg:py-[100px] px-4">
         <div className="custom-container mx-auto">
-          <h2 className="text-3xl md:text-4xl lg:text-[44px] font-semibold text-center mb-5">
+          <h2 className="text-2xl md:text-4xl lg:text-[44px] font-semibold text-center mb-5">
             The Axiom Advantage
           </h2>
           <p className="text-[#454545] text-lg text-center max-w-4xl mx-auto mb-12">
@@ -359,9 +370,9 @@ export default function Page() {
             {benefits.map((benefit, index) => (
               <div
                 key={index}
-                className="p-6 bg-white rounded-[20px] border border-[#E7EAF2] hover:shadow-2xl duration-200 transition-shadow"
+                className="px-5 py-6 md:p-6 bg-white rounded-[20px] border border-[#E7EAF2] hover:shadow-2xl duration-200 transition-shadow"
               >
-                <div className="flex gap-4">
+                <div className="flex gap-4 flex-col justify-center lg:justify-start lg:items-start items-center text-center lg:text-start">
                   <div className="flex-shrink-0 w-[70px] h-[70px]">
                     {benefit.icon}
                   </div>

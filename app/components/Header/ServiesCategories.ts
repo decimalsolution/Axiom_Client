@@ -1,12 +1,13 @@
 export const ServiesCategories = [
   {
-    title: "Digital Solution",
+    title: "Digital Solutions",
     links: [
       { text: "E-Commerce Platform", href: "/services/web-development" },
       {
         text: "Mobile App Development",
         href: "/services/mobile-app-development",
       },
+      { text: "Custom Software Solutions", href: "/services/mobile-app-development" },
       { text: "UI/UX Design", href: "/services/mobile-app-development" },
     ],
   },
@@ -41,16 +42,16 @@ export const ServiesCategories = [
       },
     ],
   },
-  {
-    title: "Game Development",
-    links: [
-      { text: "Immersive Game Design", href: "/services/web-development" },
-      {
-        text: "AR/VR Training Simulation",
-        href: "/services/mobile-app-development",
-      },
-    ],
-  },
+  // {
+  //   title: "Game Development",
+  //   links: [
+  //     { text: "Immersive Game Design", href: "/services/web-development" },
+  //     {
+  //       text: "AR/VR Training Simulation",
+  //       href: "/services/mobile-app-development",
+  //     },
+  //   ],
+  // },
   {
     title: "Data Management System",
     links: [

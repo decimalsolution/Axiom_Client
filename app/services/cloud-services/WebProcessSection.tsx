@@ -29,7 +29,7 @@ export default function WebProcessSection() {
     <section className="bg-process text-white py-10 lg:pt-[100px] lg:pb-[130px] px-4">
       <div className="custom-container mx-auto">
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold mb-4">Our Process</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">Our Process</h2>
           <p className="text-gray-400 max-w-3xl mx-auto">
             We follow a proven, collaborative process to ensure every web
             development project aligns perfectly with your business goals and
@@ -39,7 +39,11 @@ export default function WebProcessSection() {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 relative">
           {steps.map((step, index) => (
-            <div key={index} className="relative z-50">
+            <div
+              key={index}
+              className="relative z-50 text-center lg:text-start flex flex-col justify-center items-center
+            lg:justify-start lg:items-start"
+            >
               <div className="mb-10 ">
                 <div className="w-[46px] h-[46px] flex items-center justify-center  rounded-full bg-blue-500 text-white font-semibold">
                   {step.number}

@@ -77,25 +77,25 @@ export default async function Page() {
       {/* Our Story */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-[30px] gap-y-10 container mx-auto px-4 py-[60px] xl:py-24">
         <div className="Left md:px-4 lg:px-0">
-          <h3 className="text-[var(--Blue-Color)] uppercase font-medium ">
+          <h3 className="text-[var(--Blue-Color)] uppercase font-medium pb-2 text-center lg:text-start">
             Our Story
           </h3>
-          <h4 className="font-semibold text-[28px] md:text-[36px] lg:text-[44px] text-[#1E1E1E] mt-1">
+          <h4 className="font-semibold text-2xl md:text-4xl lg:text-[40px] text-[#1E1E1E] mt-1 text-center lg:text-start">
             Empowering Business Success
           </h4>
-          <h5 className="text-[20px] md:text-[22px] lg:text-[26px] font-semibold text-[#1E1E1E] mt-2 ">
+          <h5 className="text-[20px] md:text-[22px] lg:text-[26px] font-semibold text-[#1E1E1E] mt-2 text-center lg:text-start">
             Our mission is to provide businesses with the best tools and
             resources to overcome unforeseen challenges and thrive in their
             industry.
           </h5>
-          <p className="text-[#454545] mt-3 mb-11 ">
+          <p className="text-[#454545] mt-3 mb-11 text-center lg:text-start">
             Axiom Consulting was founded in 2021 when our founding partners
             identified the increasing demand for more effective management of
             large, dispersed, cross-functional teams to deliver results for
             businesses and organizations. With Axiom by your side, you can
             confidently navigate any obstacle and emerge victorious.
           </p>
-          <div className="">
+          <div className="flex justify-center items-center lg:justify-start">
             <Link
               href="/contact"
               className="bg-[var(--Blue-Color)] text-lg text-white font-medium  py-3 px-6 rounded-md hover:bg-[#011633]

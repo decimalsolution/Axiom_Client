@@ -11,13 +11,13 @@ const CompanyStats = () => {
 
   const stats = [
     {
-      value: 70,
-      suffix: "K+",
+      value: 20,
+      suffix: "+",
       label: "Years of Experience",
     },
     {
-      value: 140,
-      suffix: "K+",
+      value: 100,
+      suffix: "+",
       label: "Satisfied Clients",
     },
     {

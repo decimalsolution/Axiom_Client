@@ -31,7 +31,8 @@ const Page = () => {
 
   return (
     <>
-      <section className="bg-[#010b1d] text-white pt-28 xl:pt-48 px-4">
+      {/* form section */}
+      <section className="bg-[#010b1d] text-white pt-28 xl:pt-48 px-3 lg:px-20">
         <div className="custom-container mx-auto grid lg:grid-cols-2 gap-x-12 xl:gap-x-[100px] gap-y-10">
           {isSubmitted ? (
             <div className="custom-container flex flex-col items-center text-center col-span-2 mb-10">
@@ -61,17 +62,17 @@ const Page = () => {
             <>
               {/* Left Column */}
               <div className="order-2 lg:order-1 mb-6">
-                <h2 className="text-4xl md:text-[50px] lg:text-[70px] xl:text-[90px] leading-tight font-semibold mb-5">
+                <h2 className="text-2xl md:text-[50px] lg:text-[60px] xl:text-[90px] leading-tight font-semibold mb-5">
                   Lets Get in Touch
                 </h2>
                 <div className="">
-                  <p className="text-[#7B8CA3] text-xl font-semibold mb-5">
+                  <p className="text-[#7B8CA3] md:text-xl font-semibold mb-5">
                     Meanwhile you can contact us at:
                   </p>
                   <div className="space-y-10">
                     <a
                       href="mailto:connect@axiomsolic.com"
-                      className="flex items-center gap-x-[20px] text-2xl font-medium text-white hover:text-blue-300 transition-colors"
+                      className="flex items-center gap-x-[20px] text-xl font-medium text-white hover:text-blue-300 transition-colors"
                     >
                       <Image
                         src={Email}
@@ -79,11 +80,14 @@ const Page = () => {
                         height={24}
                         alt="Email Icon"
                       />
-                      connect@axiomsolic.com
+                      <u className="underline underline-offset-4 text-[17px] lg:text-xl">
+                        connect@axiomsolic.com
+                      </u>
                     </a>
                     <a
                       href="tel:+19095598113"
-                      className="flex items-center gap-x-[20px] text-2xl font-medium text-white hover:text-blue-300 transition-colors"
+                      className="flex items-center gap-x-[20px]  text-[17px] lg:text-xl font-medium text-white
+                       hover:text-blue-300 transition-colors"
                     >
                       <Image
                         src={Phone}
@@ -91,16 +95,18 @@ const Page = () => {
                         height={24}
                         alt="Phone Icon"
                       />
-                      +1 (909) 559-8113
+                      <u className="underline underline-offset-8">
+                        +1 (909) 559-8113
+                      </u>{" "}
                     </a>
-                    <div className="flex items-center gap-x-[20px] text-2xl font-medium text-white hover:text-blue-300">
+                    <div className="flex items-center gap-x-[20px] text-xl font-medium text-white hover:text-blue-300">
                       <Image
                         src={Location}
                         width={24}
                         height={24}
                         alt="Location"
                       />
-                      <span>
+                      <span className=" text-[17px] lg:text-xl">
                         2372 Morse Ave#968
                         <br />
                         Irvine, CA 92614
@@ -108,18 +114,18 @@ const Page = () => {
                     </div>
                   </div>
                 </div>
-                <div className="space-y-4 mt-20">
+                <div className="space-y-4 mt-20 text-center lg:text-start">
                   <p className="text-[#7B8CA3] font-semibold text-xl">
                     Follow us on:
                   </p>
-                  <div className="flex space-x-4">
+                  <div className="flex space-x-4 justify-center items-center lg:justify-start lgitems-start">
                     <a
                       href={socialMedia.facebook}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="Facebook"
                     >
-                      <Facebook className="text-gray-400 hover:text-[#1877F2] cursor-pointer" />
+                      <Facebook className=" hover:text-[#1877F2] cursor-pointer" />
                     </a>
                     <a
                       href={socialMedia.twitter}
@@ -127,7 +133,7 @@ const Page = () => {
                       rel="noopener noreferrer"
                       aria-label="Twitter"
                     >
-                      <Twitter className="text-gray-400 hover:text-[#1C9BE9] cursor-pointer" />
+                      <Twitter className="hover:text-[#1C9BE9] cursor-pointer" />
                     </a>
                     <a
                       href={socialMedia.instagram}
@@ -135,7 +141,7 @@ const Page = () => {
                       rel="noopener noreferrer"
                       aria-label="Instagram"
                     >
-                      <Instagram className="text-gray-400 hover:text-[#B430D7] cursor-pointer" />
+                      <Instagram className=" hover:text-[#B430D7] cursor-pointer" />
                     </a>
                     <a
                       href={socialMedia.linkedin}
@@ -143,7 +149,7 @@ const Page = () => {
                       rel="noopener noreferrer"
                       aria-label="LinkedIn"
                     >
-                      <Linkedin className="text-gray-400 hover:text-[#0270AD] cursor-pointer" />
+                      <Linkedin className=" hover:text-[#0270AD] cursor-pointer" />
                     </a>
                   </div>
                 </div>
@@ -158,26 +164,27 @@ const Page = () => {
         </div>
       </section>
 
-      {/* 2nd Section Map +  Calendar */}
-      <section className="py-[60pxs] xl:py-[120px]">
-        <div className="custom-container mx-auto p-6 ">
-          {/* Wrapper for columns */}
-          <div className="flex flex-col lg:flex-row items-center lg:items-start justify-center gap-x-10 gap-y-5">
-            {/* Left Column */}
-            <div className="space-y-6   max-w-lg">
-              <h2 className="text-3xl md:text-4xl font-semibold leading-tight">
-                Book Your Discovery Call Today
+      {/* Map +  Calendar section */}
+      <section className="py-10 w-full flex">
+
+        <div className="flex flex-col lg:flex-row items-center justify-center w-full">
+
+          {/* left column */}
+          <div className="lg:w-[30%] py-20 lg:pl-10 px-5 lg:px-0">
+            <div className="space-y-6">
+              <h2 className="text-2xl md:text-4xl font-semibold leading-tight text-center lg:text-start">
+                Book Your Discovery <br className="hidden lg:inline-block" />{" "}
+                Call Today
               </h2>
-              <p className="text-gray-700 text-base md:text-lg">
+              <p className="text-gray-700 text-base md:text-lg  text-center lg:text-start md:px-20 lg:px-0">
                 Take the first step toward innovative, tailored tech solutions
                 with Axiom. Schedule a discovery call with our team to discuss
                 your business needs, goals, and challenges.
               </p>
             </div>
-
-            {/* Right Column */}
-            <div className="space-y-6 w-full max-w-lg">
-              <h3 className="text-2xl font-bold text-gray-900">
+            {/* map web view */}
+            <div className="lg:space-y-2 w-full hidden lg:inline-block">
+              <h3 className="text-3xl font-bold text-gray-900 py-6">
                 Where to Find Us?
               </h3>
               <div className="rounded-lg overflow-hidden bg-gray-100 border border-gray-300 h-64 w-full">
@@ -194,15 +201,35 @@ const Page = () => {
               </div>
             </div>
           </div>
-        </div>
 
-        <div className="calendly-inline-widget-container">
+          {/* ####### calendly ########### */}
           {/* <div className="calendly-inline-widget flex flex-row" data-url="https://calendly.com/annibaba009/start-your-project-with-axiom" style={{ minWidth: "320px", height: "700px" }}></div> */}
           <div
-            className="calendly-inline-widget flex flex-row"
+            className="calendly-inline-widget flex flex-row w-[70%] py-0 min-w-[320px] lg:h-[700px] h-[800px] border text-center lg:border-none"
             data-url="https://calendly.com/connect-axiomsolinc/30min"
-            style={{ minWidth: "320px", height: "700px" }}
-          ></div>
+          />
+
+
+          {/* ######  map mobile view ######## */}
+          <div className="lg:space-y-2 w-full inline-block lg:hidden">
+            <h3 className="text-3xl font-bold text-gray-900 py-10 px-3 md:px-0 text-center lg:text-start">
+              Where to Find Us?
+            </h3>
+            <div className="rounded-lg overflow-hidden bg-gray-100 border border-gray-300 h-64 w-full">
+              {/* Embedded Google Map */}
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3309.9335074874345!2d-117.8491615!3d33.6814852!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80dcde8dfbdf5d1b%3A0x83c90b8312321f84!2s2372%20Morse%20Ave%20%23968%2C%20Irvine%2C%20CA%2092614%2C%20USA!5e0!3m2!1sen!2sus!4v1698931200000!5m2!1sen!2sus"
+                width="100%"
+                height="100%"
+                loading="lazy"
+                style={{ border: 0 }}
+                allowFullScreen
+                aria-hidden="false"
+              />
+            </div>
+          </div>
+
+
         </div>
       </section>
     </>

@@ -122,12 +122,12 @@ const Form: React.FC<FormProps> = ({ onFormSuccess }) => {
   return (
     <>
       <div>
-        <h2 className="text-4xl lg:text-[44px] lg:leading-[60px] font-semibold">
+        <h2 className="text-2xl md:text-3xl lg:text-[44px] lg:leading-[60px] font-semibold  text-center lg:text-start px-2 md:px-14 lg:px-0">
           We will be happy to tell you more about what{" "}
           <span className="text-[var(--Blue-Color)] italic">WE CAN DO</span> for
           you
         </h2>
-        <p className="text-[#7B8CA3] text-lg max-w-xl mt-5">
+        <p className="text-[#7B8CA3] text-lg lg:max-w-xl mt-5  text-center lg:text-start  px-2 md:px-14 lg:px-0">
           We&apos;d love to connect with you and learn more about what we can
           build together. Tell us a few details and we&apos;ll be in touch.
         </p>
@@ -135,7 +135,7 @@ const Form: React.FC<FormProps> = ({ onFormSuccess }) => {
       {/* Contact Forn */}
       <form
         onSubmit={handleSubmit}
-        className="space-y-6  bg-[#011330] border-b-0 pb-10 rounded-t-[20px] px-10 pt-10"
+        className="space-y-6  bg-[#011330] border-b-0 pb-10 rounded-t-[20px] px-6 pt-10"
       >
         <div className="grid md:grid-cols-2 gap-6">
           <div className="relative w-full">
@@ -307,7 +307,7 @@ const Form: React.FC<FormProps> = ({ onFormSuccess }) => {
           )}
         </div>
 
-        <div className="flex justify-end">
+        <div className="flex justify-center lg:justify-end">
           <button
             type="submit"
             className="bg-[var(--Blue-Color)] text-lg text-white font-medium py-3 px-6 rounded-md hover:bg-white hover:text-black transition-colors duration-300"

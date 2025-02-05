@@ -112,13 +112,24 @@ export default async function Services() {
 
   return (
     <section className="service-gradient">
-      <div className="container mx-auto px-4 py-24">
-        <h2 className="text-[var(--Blue-Color)] text-sm font-semibold tracking-wide uppercase mb-4 text-center ">
+      <div className="container mx-auto px-4 py-24 flex flex-col justify-center items-center">
+        <h2 className="text-[var(--Blue-Color)] text-sm font-semibold tracking-wide uppercase mb-4">
           SERVICES
         </h2>
-        <h3 className="text-3xl sm:text-3xl md:text-4xl lg:text-5xl mb-12 font-semibold text-white text-center ">
+        <h3
+          className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl mb-12 font-semibold
+         text-white text-center hidden sm:inline-block md:flex lg:inline-block xl:inline-block mx-0"
+        >
           Provides Custom Software For Optimized <br /> Processes, Innovation,
           and Growth
+        </h3>
+
+        <h3
+          className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl mb-12 font-semibold
+         text-white text-center inline-block sm:hidden md:hidden lg:hidden xl:hidden"
+        >
+          Provides Custom Software For Optimized Processes, Innovation, and
+          Growth
         </h3>
 
         <div className="services">
@@ -150,12 +161,13 @@ export default async function Services() {
                                 </div> */}
                 {/* absolute bottom-6 right-6  */}
 
-                <div className="absolute bottom-6 right-6 pl-6 max-h-[220px] ">
+                <div className="absolute bottom-6 right-6">
                   {/* <img src={service.coverImage} alt={service.title} className="w-auto h-auto group-hover:scale-110 duration-300 " /> */}
                   <img
                     src={service.coverImage}
                     alt={service.title}
-                    className="w-auto h-auto group-hover:scale-125 group-hover:translate-x-12 group-hover:translate-y-10 duration-500"
+                    className="w-auto h-auto group-hover:scale-125 group-hover:translate-x-12 group-hover:translate-y-10 duration-500
+                    lg:max-h-[200px] max-h-[160px]"
                   />
                   {/* <Image src={service.coverImage} alt={service.title} className="absolute object-contain bottom-6 right-6 pl-12 sm:pl-0" /> */}
                   {/* <Image src={service.coverImage} alt={service.title} className=" "   /> */}

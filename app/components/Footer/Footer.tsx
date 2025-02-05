@@ -7,7 +7,7 @@ import {
   Linkedin,
   Youtube,
   ArrowUp,
-  Dribbble,
+  // Dribbble,
 } from "lucide-react";
 import { socialMedia } from "@/app/constants/constants";
 import Image from "next/image";
@@ -42,7 +42,7 @@ const Footer = () => {
         {/* Call to Action Section */}
         <div className=" flex flex-col justify-between items-center gap-y-5 flex-wrap py-[120px] px-4">
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[64px] leading-none font-semibold  text-white">
-            Ready To Work;{" "}
+            Ready To Work,{" "}
             <span className="border-b-4 italic">Let&apos;s Talk</span>
           </h2>
           <p className="text-gray-300 mt-[20px] text-center md:mb-0 text-[20px]">
@@ -166,13 +166,13 @@ const Footer = () => {
               >
                 <Youtube size={26} />
               </Link>
-              <Link
+              {/* <Link
                 href={socialMedia.facebook}
                 aria-label="Dribbble"
                 className="hover:text-blue-400 transition-colors"
               >
                 <Dribbble size={26} />
-              </Link>
+              </Link> */}
             </div>
             
             <div></div>
@@ -180,8 +180,8 @@ const Footer = () => {
 
           {/* Copyright and Links */}
           <div className="mt-8 flex flex-col lg:flex-row lg:items-center md:items-center md:justify-between text-sm text-gray-400">
-            <div className="flex flex-col-reverse md:flex-row lg:flex-row gap-4 mt-4 lg:mt-0">
-              <p className="mt-4 lg:mt-0">
+            <div className="flex flex-col-reverse md:flex-row lg:flex-row gap-4 mt-4 lg:mt-0 text-center">
+              <p className="mt-0 lg:mt-0 lg:inline-block hidden">
                 Copyright© 2024 Axiom, All Rights Reserved.
               </p>
 
@@ -198,9 +198,12 @@ const Footer = () => {
                 </Link>
               ))}
             </div>
-            <p className="mt-4 lg:mt-0">
+            <p className="mt-4 lg:mt-0 text-center">
               Agency Partner Interactive | Web Design & Development Agency
             </p>
+            <p className="mt-4 lg:mt-0 inline-block lg:hidden text-center">
+                Copyright© 2024 Axiom, All Rights Reserved
+              </p>
           </div>
         </div>
       </div>
