@@ -83,7 +83,7 @@ const About = () => {
           <div className="grid grid-cols-2 lg:w-[40%] bg-[#E5EBF8]  py-6 px-1 rounded-3xl shadow-md gap-5 relative ">
             <div className="flex flex-col text-center justify-center   items-center ">
               <p className="text-4xl md:text-5xl xl:text-[56px] font-bold text-black">
-                20K<span className="text-[var(--Blue-Color)]">+</span>
+                20<span className="text-[var(--Blue-Color)]">+</span>
               </p>
               <p className="text-base xl:text-lg text-black font-medium md:mt-2">
                 Years of Experience
@@ -92,7 +92,7 @@ const About = () => {
 
             <div className="flex flex-col text-center justify-center  items-center ">
               <p className="text-4xl md:text-5xl xl:text-[56px]  font-bold text-black">
-                140K<span className="text-[var(--Blue-Color)]">+</span>
+                100<span className="text-[var(--Blue-Color)]">+</span>
               </p>
               <p className="text-base xl:text-lg text-black font-medium md:mt-2">
                 Satisfied Clients

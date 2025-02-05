@@ -161,13 +161,13 @@ export default async function Services() {
                                 </div> */}
                 {/* absolute bottom-6 right-6  */}
 
-                <div className="absolute bottom-6 right-6 max-h-[200px] ">
+                <div className="absolute bottom-6 right-6">
                   {/* <img src={service.coverImage} alt={service.title} className="w-auto h-auto group-hover:scale-110 duration-300 " /> */}
                   <img
                     src={service.coverImage}
                     alt={service.title}
                     className="w-auto h-auto group-hover:scale-125 group-hover:translate-x-12 group-hover:translate-y-10 duration-500
-                    max-h-[200px]"
+                    lg:max-h-[200px] max-h-[160px]"
                   />
                   {/* <Image src={service.coverImage} alt={service.title} className="absolute object-contain bottom-6 right-6 pl-12 sm:pl-0" /> */}
                   {/* <Image src={service.coverImage} alt={service.title} className=" "   /> */}

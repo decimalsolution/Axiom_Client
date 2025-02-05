@@ -30,17 +30,17 @@ const Hero = () => {
             initial={{ y: 100, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8, ease: "easeInOut" }}
-            className="text-3xl sm:text-5xl md:text-[66px] md:leading-[92px] font-semibold text-white mb-10 "
+            className="text-4xl sm:text-5xl md:text-[66px] md:leading-[92px] font-semibold text-white mb-10 "
           >
             Revolutionize Your
-            <br />
+            <br className="md:inline-block hidden"/>
             Operations with Axiom
           </motion.h1>
           <motion.p
             initial={{ y: 100, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8, ease: "easeInOut", delay: 0.2 }}
-            className="text-[22px] leading-[36px] text-gray-300 max-w-3xl mb-10  mx-auto"
+            className=" md:text-[22px] leading-[36px] text-white max-w-3xl mb-10  mx-auto px-5"
           >
             {/* Axiom is your strategic partner, delivering tailored tech solutions
             to boost efficiency, foster innovation, and drive long-term success. */}
@@ -64,7 +64,7 @@ const Hero = () => {
         </div>
 
         {/* Scroll indicator */}
-        <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 text-white text-center">
+        <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 text-white text-center hidden lg:inline-block">
           <p className="text-sm mb-5">Scroll to Explore</p>
           <Link href="#About">
             {/* <Image src="https://res.cloudinary.com/ddmanxpsb/image/upload/v1730135026/Group_4_1_fpbhf3.png" width={72} height={72} alt="Axiom Logo" className="mx-auto"></Image> */}
