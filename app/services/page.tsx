@@ -12,10 +12,10 @@ import cover from "@/public/about/cover.png";
 
 
 const stats = [
-  { id: 1, value: "07+", label: <span>Years of <br className="lg:hidden" /> Experience</span> },
-  { id: 2, value: "14K+", label: <span>Satisfied <br className="lg:hidden" /> Clients</span> },
+  { id: 1, value: "20+", label: <span>Years of <br className="lg:hidden" /> Experience</span> },
+  { id: 2, value: "100K+", label: <span>Satisfied <br className="lg:hidden" /> Clients</span> },
   { id: 3, value: "98.9%", label: <span>Satisfaction <br className="lg:hidden" /> Rate</span> },
-  { id: 4, value: "90K+", label: <span>Candidate <br className="lg:hidden" /> Database</span> },
+  { id: 4, value: "900M+", label: <span>Candidate <br className="lg:hidden" /> Database</span> },
 ];
 
 

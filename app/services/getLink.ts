@@ -12,8 +12,9 @@ export const getLink = (data: string) => {
     return "/services/custom-enterprise-solutions";
   } else if (title.includes("staff")) {
     return "/services/staff-augmentation";
-  } else if (title.includes("game")) {
-    return "/services/game-development";
+    // }
+    // else if (title.includes("game")) {
+    //   return "/services/game-development";
   } else if (title.includes("devops")) {
     return "/services/devops-solutions";
   } else if (title.includes("cyber")) {
