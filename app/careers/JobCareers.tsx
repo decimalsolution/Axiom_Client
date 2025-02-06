@@ -19,20 +19,31 @@ interface Job {
 const JobCareer = async () => {
   let jobs: Job[] | null = null;
   try {
-    const response = await axios.get(`${backendUrl}/api/v1/jobs`, {
-      headers: {
-        "Cache-Control": "public, max-age=10", // 60*5=300 Second This sets a 5-minute cache time
+    const response = await fetch(`${backendUrl}/api/v1/jobs`, {
+      // headers: {
+      //   "Cache-Control": "public, max-age=10", // 60*5=300 Second This sets a 5-minute cache time
+      // },
+      next: {
+        revalidate: 60 * 5,
       },
     });
-    // console.log("jobs ===== ", response.data.data);
-    if (response.data.data) {
-      jobs = response.data.data.reverse();
-    } else {
+    if (!response.ok) {
       console.error("Failed to fetch jobs data:", response.statusText);
     }
+
+    const data = await response.json();
+    jobs = data.data;
+
+    // console.log("jobs ===== ", response.data.data);
+    // if (response.data.data) {
+    //   jobs = response.data.data.reverse();
+    // } else {
+    //   console.error("Failed to fetch jobs data:", response.statusText);
+    // }
   } catch (error) {
     console.log("Error fetching jobs data:", error);
   }
+
   return (
     <>
       <section className="py-12 bg-[#EDF3FF] rounded-3xl mx-auto container mb-10 xl:mb-20">

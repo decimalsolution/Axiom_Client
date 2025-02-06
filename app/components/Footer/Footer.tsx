@@ -38,20 +38,24 @@ const Footer = () => {
   }, []);
   return (
     <footer className="">
-      <div className="bg-gradient">
+      <div className="bg-gradient md:px-[10%]">
         {/* Call to Action Section */}
-        <div className=" flex flex-col justify-between items-center gap-y-5 flex-wrap py-[120px] px-4">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[64px] leading-none font-semibold  text-white">
-            Ready To Work,{" "}
-            <span className="border-b-4 italic">Let&apos;s Talk</span>
-          </h2>
-          <p className="text-gray-300 mt-[20px] text-center md:mb-0 text-[20px]">
-            Let&apos;s see how we may assist you and let your project soar.
-          </p>
-          <Button href="/contact" value="Book a Call" />
+        <div className=" flex flex-col justify-center itc md:flex-row gap-y-5 flex-wrap py-[120px] px-4 ">
+          <div className="flex flex-col md:items-center md:justify-center">
+            <h2 className="text-[36px] leading-[44px] sm:text-3xl md:text-4xl lg:text-[56px] lg:leading-[84px] font-bold  text-white">
+              Ready To Work, <br className="md:hidden" />
+              <span className="border-b-4 italic">Let&apos;s Talk</span>
+            </h2>
+            <p className="text-gray-300 mt-[20px] md:mb-6 text-[20px] font-normal lg:mb-6">
+              Let&apos;s see how we may assist you and let your project soar.
+            </p>
+            <div className="mt-6">
+              <Button href="/contact" value="Book a Call" />
+            </div>
+          </div>
         </div>
       </div>
-      <div className="bg-[#010915] text-white py-16">
+      <div className="bg-[#010915] text-white py-16 md:px-[10%]">
         <div className="container px-4 mx-auto">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-16 ">
             {/* Contact Information */}
@@ -174,7 +178,7 @@ const Footer = () => {
                 <Dribbble size={26} />
               </Link> */}
             </div>
-            
+
             <div></div>
           </div>
 
@@ -202,8 +206,8 @@ const Footer = () => {
               Agency Partner Interactive | Web Design & Development Agency
             </p>
             <p className="mt-4 lg:mt-0 inline-block lg:hidden text-center">
-                Copyright© 2024 Axiom, All Rights Reserved
-              </p>
+              Copyright© 2024 Axiom, All Rights Reserved
+            </p>
           </div>
         </div>
       </div>

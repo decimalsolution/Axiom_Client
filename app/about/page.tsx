@@ -22,17 +22,24 @@ interface TeamMember {
 export default async function Page() {
   let teamMember: TeamMember[] | null = null;
   try {
-    const response = await axios.get(`${backendUrl}/api/v1/web/teamMembers`, {
-      headers: {
-        "Cache-Control": "public, max-age=10", // 60*5=300 Second This sets a 5-minute cache time
+    const response = await fetch(`${backendUrl}/api/v1/web/teamMembers`, {
+      next: {
+        revalidate: 60 * 5,
       },
     });
 
-    if (response.data.data) {
-      teamMember = response.data.data;
-    } else {
+    if (!response.ok) {
       console.error("Failed to fetch team Members data:", response.statusText);
     }
+
+    const data = await response.json();
+    teamMember = data.data;
+
+    // if (response.data.data) {
+    //   teamMember = response.data.data;
+    // } else {
+    //   console.error("Failed to fetch team Members data:", response.statusText);
+    // }
   } catch (error) {
     console.log("Error fetching Team Members:", error);
   }

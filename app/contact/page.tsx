@@ -63,7 +63,7 @@ const Page = () => {
               {/* Left Column */}
               <div className="order-2 lg:order-1 mb-6">
                 <h2 className="text-2xl md:text-[50px] lg:text-[60px] xl:text-[90px] leading-tight font-semibold mb-5">
-                  Lets Get in Touch
+                  Let&apos;s Get in Touch
                 </h2>
                 <div className="">
                   <p className="text-[#7B8CA3] md:text-xl font-semibold mb-5">

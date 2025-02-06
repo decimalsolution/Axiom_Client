@@ -12,19 +12,32 @@ const page = async () => {
 
   let post: Post[] | null = null;
   try {
-    const response = await axios.get(
-      `${backendUrl}/api/v1/terms-and-conditions`,
-      {
-        headers: {
-          "Cache-Control": "public, max-age=60", // This sets a 5-minute cache time
-        },
-      }
-    );
-    if (response.data.data) {
-      post = response.data.data;
-    } else {
-      console.error("Failed to fetch Services data:", response.statusText);
+    // const response = await axios.get(
+    //   `${backendUrl}/api/v1/terms-and-conditions`,
+    //   {
+    //     headers: {
+    //       "Cache-Control": "public, max-age=60", // This sets a 5-minute cache time
+    //     },
+    //   }
+    // );
+    // if (response.data.data) {
+    //   post = response.data.data;
+    // } else {
+    //   console.error("Failed to fetch Services data:", response.statusText);
+    // }
+
+    const response = await fetch(`${backendUrl}/api/v1/terms-and-conditions`, {
+      next: {
+        revalidate: 60 * 5,
+      },
+    });
+    if (!response.ok) {
+      console.error("Failed to fetch services data:", response.statusText);
     }
+
+    const data = await response.json();
+    post = data.data.reverse().slice(0, 3);
+    // console.log('terms & cons ===== ', post)
   } catch (error) {
     console.log("Error fetching Services Data:", error);
   }

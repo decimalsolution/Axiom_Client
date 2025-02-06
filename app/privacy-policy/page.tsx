@@ -12,16 +12,29 @@ const page = async () => {
 
   let post: Post[] | null = null;
   try {
-    const response = await axios.get(`${backendUrl}/api/v1/privacy-policy`, {
-      headers: {
-        "Cache-Control": "public, max-age=60", // This sets a 5-minute cache time
-      },
-    });
-    if (response.data.data) {
-      post = response.data.data;
-    } else {
-      console.error("Failed to fetch policy data:", response.statusText);
-    }
+    // const response = await axios.get(`${backendUrl}/api/v1/privacy-policy`, {
+    //   headers: {
+    //     "Cache-Control": "public, max-age=60", // This sets a 5-minute cache time
+    //   },
+    // });
+    // if (response.data.data) {
+    //   post = response.data.data;
+    // } else {
+    //   console.error("Failed to fetch policy data:", response.statusText);
+    // }
+
+        const response = await fetch(`${backendUrl}/api/v1/privacy-policy`, {
+          next: {
+            revalidate: 60 * 5,
+          },
+        });
+        if (!response.ok) {
+          console.error("Failed to fetch privacy pol data:", response.statusText);
+        }
+    
+        const data = await response.json();
+        post = data.data;
+        // console.log('privacy pol post ===== ', post)
   } catch (error) {
     console.error("Error fetching policy data:", error);
   }
