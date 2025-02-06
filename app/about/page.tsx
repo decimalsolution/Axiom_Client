@@ -5,7 +5,7 @@ import Industries from "../components/LandingPage/Hero/Industries";
 import Linkedin from "@/public/socialmedia/Linkedin.svg";
 import Team from "@/public/about/Team.png";
 import Jobs from "../components/Jobs/Jobs";
-import axios from "axios";
+// import axios from "axios";
 import { backendUrl } from "../constants/constants";
 import Cover from "@/app/components/ui/Cover";
 

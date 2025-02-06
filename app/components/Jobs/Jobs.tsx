@@ -2,7 +2,7 @@ import { MapPin, Clock } from "lucide-react";
 import RightArrow from "@/public/RightArrow.svg";
 import Link from "next/link";
 import Image from "next/image";
-import axios from "axios";
+// import axios from "axios";
 import { backendUrl } from "@/app/constants/constants";
 
 // interface JobListing {
