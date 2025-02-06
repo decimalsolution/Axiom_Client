@@ -1,4 +1,4 @@
-import axios from "axios";
+// import axios from "axios";
 import { backendUrl } from "../../constants/constants";
 import { getLink } from "@/app/services/getLink";
 import LearnMore from "../ui/Learn More/LearnMore";

@@ -1,6 +1,6 @@
 // "use client";
 import React from "react";
-import axios from "axios";
+// import axios from "axios";
 import { Facebook, Instagram, Linkedin } from "lucide-react";
 import { backendUrl } from "@/app/constants/constants";
 import Link from "next/link";
