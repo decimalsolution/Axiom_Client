@@ -1,5 +1,5 @@
 import React from "react";
-import axios from "axios";
+// import axios from "axios";
 import { backendUrl } from "../constants/constants";
 import Loading from "../loading";
 
@@ -12,19 +12,32 @@ const page = async () => {
 
   let post: Post[] | null = null;
   try {
-    const response = await axios.get(
-      `${backendUrl}/api/v1/terms-and-conditions`,
-      {
-        headers: {
-          "Cache-Control": "public, max-age=60", // This sets a 5-minute cache time
-        },
-      }
-    );
-    if (response.data.data) {
-      post = response.data.data;
-    } else {
-      console.error("Failed to fetch Services data:", response.statusText);
+    // const response = await axios.get(
+    //   `${backendUrl}/api/v1/terms-and-conditions`,
+    //   {
+    //     headers: {
+    //       "Cache-Control": "public, max-age=60", // This sets a 5-minute cache time
+    //     },
+    //   }
+    // );
+    // if (response.data.data) {
+    //   post = response.data.data;
+    // } else {
+    //   console.error("Failed to fetch Services data:", response.statusText);
+    // }
+
+    const response = await fetch(`${backendUrl}/api/v1/terms-and-conditions`, {
+      next: {
+        revalidate: 60 * 5,
+      },
+    });
+    if (!response.ok) {
+      console.error("Failed to fetch services data:", response.statusText);
     }
+
+    const data = await response.json();
+    post = data.data.reverse().slice(0, 3);
+    // console.log('terms & cons ===== ', post)
   } catch (error) {
     console.log("Error fetching Services Data:", error);
   }
@@ -45,11 +58,11 @@ const page = async () => {
   return (
     <div className="mt-[120px] mb-10 xl:mt-[168px] max-w-[950px] mx-auto px-4">
       <div>
-        <h1 className="text-4xl xl:text-6xl font-semibold text-[#000915] text-center">
+        <h1 className="text-[60px] leading-[80px] xl:text-6xl font-semibold text-[#000915]">
           {/* {post[0].tacTitle} */}
           Terms and Conditions
         </h1>
-        <p className="font-bold xl:text-lg mt-10">
+        <p className="text-[18px] leading-[32px]">
           {/* Last Updated: <span className="">{formattedDate}</span> */}
         </p>
       </div>
@@ -58,56 +71,68 @@ const page = async () => {
         // dangerouslySetInnerHTML={{ __html: post[0].tacData }}
       >
         <div>
-          <h4>Agreement between User and www.axiomsolinc.com</h4>
-          <p>
-            Welcome to www.axiomsolinc.com. The www.axiomsolinc.com website (the
-            &quot;Site&quot;) is comprised of various web pages operated by
-            Axiom Consulting. www.axiomsolinc.com is offered to you conditioned
-            on your acceptance without modification of the terms, conditions,
-            and notices contained herein (the &quot;Terms&quot;). Your use of
-            www.axiomsolinc.com constitutes your agreement to all such Terms.
-            Please read these terms carefully, and keep a copy of them for your
-            reference.
+          <h4 className="text-[40px] leading-[52px]">
+            Agreement between User and <b>www.axiomsolinc.com</b>
+          </h4>
+          <p className="text-[18px] leading-[32px]">
+            Welcome to <b>www.axiomsolinc.com</b>. The{" "}
+            <b>www.axiomsolinc.com</b> website (the &quot;Site&quot;) is
+            comprised of various web pages operated by Axiom Consulting.{" "}
+            <b>www.axiomsolinc.com</b> is offered to you conditioned on your
+            acceptance without modification of the terms, conditions, and
+            notices contained herein (the &quot;Terms&quot;). Your use of{" "}
+            <b>www.axiomsolinc.com</b> constitutes your agreement to all such
+            Terms. Please read these terms carefully, and keep a copy of them
+            for your reference.
           </p>
-          <p>www.axiomsolinc.com is an E-Commerce Site.</p>
-          <p>
+          <p className="text-[18px] leading-[32px]">
+            <b>www.axiomsolinc.com</b> is an E-Commerce Site.
+          </p>
+          <p className="text-[18px] leading-[32px]">
             Software Development, Technology Consulting, Professional Staffing,
             Offshoring
           </p>
         </div>
         <div>
-          <h4>Privacy</h4>
-          <p>
-            Your use of www.axiomsolinc.com is subject to Axiom
+          <h4 className="text-[40px] leading-[52px]">Privacy</h4>
+          <p className="text-[18px] leading-[32px]">
+            Your use of <b>www.axiomsolinc.com</b> is subject to Axiom
             Consulting&apos;s Privacy Policy. Please review our Privacy Policy,
             which also governs the Site and informs users of our data collection
             practices.
           </p>
         </div>
         <div>
-          <h4>Electronic Communications</h4>
-          <p>
-            Visiting www.axiomsolinc.com or sending emails to Axiom Consulting
-            constitutes electronic communications. You consent to receive
-            electronic communications and you agree that all agreements,
+          <h4 className="text-[40px] leading-[52px]">
+            Electronic Communications
+          </h4>
+          <p className="text-[18px] leading-[32px]">
+            Visiting <b>www.axiomsolinc.com</b> or sending emails to Axiom
+            Consulting constitutes electronic communications. You consent to
+            receive electronic communications and you agree that all agreements,
             notices, disclosures and other communications that we provide to you
             electronically, via email and on the Site, satisfy any legal
             requirement that such communications be in writing.
           </p>
         </div>
         <div>
-          <h4>Children Under Thirteen</h4>
-          <p>
+          <h4 className="text-[40px] leading-[52px]">
+            Children Under Thirteen
+          </h4>
+          <p className="text-[18px] leading-[32px]">
             Axiom Consulting does not knowingly collect, either online or
             offline, personal information from persons under the age of
-            thirteen. If you are under 18, you may use www.axiomsolinc.com only
-            with permission of a parent or guardian.
+            thirteen. If you are under 18, you may use{" "}
+            <b>www.axiomsolinc.com</b> only with permission of a parent or
+            guardian.
           </p>
         </div>
         <div>
-          <h4>Links to Third Party Sites/Third Party Services</h4>
-          <p>
-            www.axiomsolinc.com may contain links to other websites
+          <h4 className="text-[40px] leading-[52px]">
+            Links to Third Party Sites/Third Party Services
+          </h4>
+          <p className="text-[18px] leading-[32px]">
+            <b>www.axiomsolinc.com</b> may contain links to other websites
             (&quot;Linked Sites&quot;). The Linked Sites are not under the
             control of Axiom Consulting and Axiom Consulting is not responsible
             for the contents of any Linked Site, including without limitation
@@ -117,23 +142,26 @@ const page = async () => {
             endorsement by Axiom Consulting of the site or any association with
             its operators.
           </p>
-          <p>
-            Certain services made available via www.axiomsolinc.com are
+          <p className="text-[18px] leading-[32px]">
+            Certain services made available via <b>www.axiomsolinc.com</b> are
             delivered by third party sites and organizations. By using any
-            product, service or functionality originating from the
-            www.axiomsolinc.com domain, you hereby acknowledge and consent that
-            Axiom Consulting may share such information and data with any third
-            party with whom Axiom Consulting has a contractual relationship to
-            provide the requested product, service or functionality on behalf of
-            www.axiomsolinc.com users and customers.
+            product, service or functionality originating from the{" "}
+            <b>www.axiomsolinc.com</b> domain, you hereby acknowledge and
+            consent that Axiom Consulting may share such information and data
+            with any third party with whom Axiom Consulting has a contractual
+            relationship to provide the requested product, service or
+            functionality on behalf of
+            <b>www.axiomsolinc.com</b> users and customers.
           </p>
         </div>
         <div>
-          <h4>No Unlawful or Prohibited Use/Intellectual Property</h4>
-          <p>
+          <h4 className="text-[40px] leading-[52px]">
+            No Unlawful or Prohibited Use/Intellectual Property
+          </h4>
+          <p className="text-[18px] leading-[32px]">
             You are granted a non-exclusive, non-transferable, revocable license
-            to access and use www.axiomsolinc.com strictly in accordance with
-            these terms of use. As a condition of your use of the Site, you
+            to access and use <b>www.axiomsolinc.com</b> strictly in accordance
+            with these terms of use. As a condition of your use of the Site, you
             warrant to Axiom Consulting that you will not use the Site for any
             purpose that is unlawful or prohibited by these Terms. You may not
             use the Site in any manner which could damage, disable, overburden,
@@ -142,7 +170,7 @@ const page = async () => {
             materials or information through any means not intentionally made
             available or provided for through the Site.
           </p>
-          <p>
+          <p className="text-[18px] leading-[32px]">
             All content included as part of the Service, such as text, graphics,
             logos, images, as well as the compilation thereof, and any software
             used on the Site, is the property of Axiom Consulting or its
@@ -152,7 +180,7 @@ const page = async () => {
             other restrictions contained in any such content and will not make
             any changes thereto.
           </p>
-          <p>
+          <p className="text-[18px] leading-[32px]">
             You will not modify, publish, transmit, reverse engineer,
             participate in the transfer or sale, create derivative works, or in
             any way exploit any of the content, in whole or in part, found on
@@ -170,20 +198,20 @@ const page = async () => {
           </p>
         </div>
         <div>
-          <h4>International Users</h4>
-          <p>
+          <h4 className="text-[40px] leading-[52px]">International Users</h4>
+          <p className="text-[18px] leading-[32px]">
             The Service is controlled, operated and administered by Axiom
             Consulting from our offices within the USA. If you access the
             Service from a location outside the USA, you are responsible for
             compliance with all local laws. You agree that you will not use the
-            Axiom Consulting Content accessed through www.axiomsolinc.com in any
-            country or in any manner prohibited by any applicable laws,
+            Axiom Consulting Content accessed through <b>www.axiomsolinc.com</b>{" "}
+            in any country or in any manner prohibited by any applicable laws,
             restrictions or regulations.
           </p>
         </div>
         <div>
-          <h4>Indemnification</h4>
-          <p>
+          <h4 className="text-[40px] leading-[52px]">Indemnification</h4>
+          <p className="text-[18px] leading-[32px]">
             You agree to indemnify, defend and hold harmless Axiom Consulting,
             its officers, directors, employees, agents and third parties, for
             any losses, costs, liabilities and expenses (including reasonable
@@ -199,8 +227,8 @@ const page = async () => {
           </p>
         </div>
         <div>
-          <h4>Arbitration</h4>
-          <p>
+          <h4 className="text-[40px] leading-[52px]">Arbitration</h4>
+          <p className="text-[18px] leading-[32px]">
             In the event the parties are not able to resolve any dispute between
             them arising out of or concerning these Terms and Conditions, or any
             provisions hereof, whether in contract, tort, or otherwise at law or
@@ -227,9 +255,9 @@ const page = async () => {
           </p>
         </div>
         <div>
-          <h4>Class Action Waiver</h4>
-          <p>
-            Any arbitration under these Terms and Conditions will take place on
+          <h4 className="text-[40px] leading-[52px]">Class Action Waiver</h4>
+          <p className="text-[18px] leading-[32px]">
+            {/* Any arbitration under these Terms and Conditions will take place on
             an individual basis; class arbitrations and
             class/representative/collective actions are not permitted. THE
             PARTIES AGREE THAT A PARTY MAY BRING CLAIMS AGAINST THE OTHER ONLY
@@ -239,20 +267,36 @@ const page = async () => {
             AGAINST THE OTHER. Further, unless both you and Axiom Consulting
             agree otherwise, the arbitrator may not consolidate more than one
             person&apos;s claims, and may not otherwise preside over any form of
-            a representative or class proceeding.
+            a representative or class proceeding. */}
+            Any arbitration under these Terms and Conditions will take place on
+            an individual basis; class arbitrations and
+            class/representative/collective actions are not permitted. The
+            parties agree that a party may bring claims against the other only
+            in each&apos;s individual capacity, and not as a plaintiff or class
+            member in any putative class, collective and/or representative
+            proceeding, such as in the form of a private attorney general action
+            against the other. Further, unless both you and Axiom Consulting
+            agree otherwise, the arbitrator may not consolidate more than one
+            person&apos;s claims, and may not otherwise preside over any form of a
+            representative or class proceeding.
           </p>
         </div>
         <div>
-          <h4>Liability Disclaimer</h4>
-          <p>
-            THE INFORMATION, SOFTWARE, PRODUCTS, AND SERVICES INCLUDED IN OR
+          <h4 className="text-[40px] leading-[52px]">Liability Disclaimer</h4>
+          <p className="text-[18px] leading-[32px]">
+            {/* THE INFORMATION, SOFTWARE, PRODUCTS, AND SERVICES INCLUDED IN OR
             AVAILABLE THROUGH THE SITE MAY INCLUDE INACCURACIES OR TYPOGRAPHICAL
             ERRORS. CHANGES ARE PERIODICALLY ADDED TO THE INFORMATION HEREIN.
             AXIOM CONSULTING AND/OR ITS SUPPLIERS MAY MAKE IMPROVEMENTS AND/OR
-            CHANGES IN THE SITE AT ANY TIME.
+            CHANGES IN THE SITE AT ANY TIME. */}
+            The information, software, products, and services included in or
+            available through the site may include inaccuracies or typographical
+            errors. Changes are periodically added to the information herein.
+            Axiom Consulting and/or its suppliers may make improvements and/or
+            changes in the site at any time.
           </p>
-          <p>
-            AXIOM CONSULTING AND/OR ITS SUPPLIERS MAKE NO REPRESENTATIONS ABOUT
+          <p className="text-[18px] leading-[32px]">
+            {/* AXIOM CONSULTING AND/OR ITS SUPPLIERS MAKE NO REPRESENTATIONS ABOUT
             THE SUITABILITY, RELIABILITY, AVAILABILITY, TIMELINESS, AND ACCURACY
             OF THE INFORMATION, SOFTWARE, PRODUCTS, SERVICES AND RELATED
             GRAPHICS CONTAINED ON THE SITE FOR ANY PURPOSE. TO THE MAXIMUM
@@ -263,10 +307,22 @@ const page = async () => {
             WITH REGARD TO THIS INFORMATION, SOFTWARE, PRODUCTS, SERVICES AND
             RELATED GRAPHICS, INCLUDING ALL IMPLIED WARRANTIES OR CONDITIONS OF
             MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE AND NON-
-            INFRINGEMENT.
+            INFRINGEMENT. */}
+            Axiom Consulting and/or its suppliers make no representations about
+            the suitability, reliability, availability, timeliness, and accuracy
+            of the information, software, products, services, and related
+            graphics contained on the site for any purpose. To the maximum
+            extent permitted by applicable law, all such information, software,
+            products, services, and related graphics are provided &quot;as is&quot;
+            without warranty or condition of any kind. Axiom Consulting and/or
+            its suppliers hereby disclaim all warranties and conditions with
+            regard to this information, software, products, services, and
+            related graphics, including all implied warranties or conditions of
+            merchantability, fitness for a particular purpose, title, and
+            non-infringement.
           </p>
-          <p>
-            TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL
+          <p className="text-[18px] leading-[32px]">
+            {/* TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL
             AXIOM CONSULTING AND/OR ITS SUPPLIERS BE LIABLE FOR ANY DIRECT,
             INDIRECT, PUNITIVE, INCIDENTAL, SPECIAL, CONSEQUENTIAL DAMAGES OR
             ANY DAMAGES WHATSOEVER INCLUDING, WITHOUT LIMITATION, DAMAGES FOR
@@ -283,12 +339,32 @@ const page = async () => {
             INCIDENTAL DAMAGES, THE ABOVE LIMITATION MAY NOT APPLY TO YOU. IF
             YOU ARE DISSATISFIED WITH ANY PORTION OF THE SITE, OR WITH ANY OF
             THESE TERMS OF USE, YOUR SOLE AND EXCLUSIVE REMEDY IS TO DISCONTINUE
-            USING THE SITE.
+            USING THE SITE. */}
+            To the maximum extent permitted by applicable law, in no event shall
+            Axiom Consulting and/or its suppliers be liable for any direct,
+            indirect, punitive, incidental, special, consequential damages or
+            any damages whatsoever including, without limitation, damages for
+            loss of use, data, or profits, arising out of or in any way
+            connected with the use or performance of the site, with the delay or
+            inability to use the site or related services, the provision of or
+            failure to provide services, or for any information, software,
+            products, services, and related graphics obtained through the site,
+            or otherwise arising out of the use of the site, whether based on
+            contract, tort, negligence, strict liability or otherwise, even if
+            Axiom Consulting or any of its suppliers has been advised of the
+            possibility of damages. Because some states/jurisdictions do not
+            allow the exclusion or limitation of liability for consequential or
+            incidental damages, the above limitation may not apply to you. If
+            you are dissatisfied with any portion of the site, or with any of
+            these terms of use, your sole and exclusive remedy is to discontinue
+            using the site.
           </p>
         </div>
         <div>
-          <h4>Termination/Access Restriction</h4>
-          <p>
+          <h4 className="text-[40px] leading-[52px]">
+            Termination/Access Restriction
+          </h4>
+          <p className="text-[18px] leading-[32px]">
             Axiom Consulting reserves the right, in its sole discretion, to
             terminate your access to the Site and the related services or any
             portion thereof at any time, without notice. To the maximum extent
@@ -300,7 +376,7 @@ const page = async () => {
             provisions of these Terms, including, without limitation, this
             section.
           </p>
-          <p>
+          <p className="text-[18px] leading-[32px]">
             You agree that no joint venture, partnership, employment, or agency
             relationship exists between you and Axiom Consulting as a result of
             this agreement or use of the Site. Axiom Consulting&apos;s
@@ -318,7 +394,7 @@ const page = async () => {
             provision and the remainder of the agreement shall continue in
             effect.
           </p>
-          <p>
+          <p className="text-[18px] leading-[32px]">
             Unless otherwise specified herein, this agreement constitutes the
             entire agreement between the user and Axiom Consulting with respect
             to the Site and it supersedes all prior or contemporaneous
@@ -334,27 +410,27 @@ const page = async () => {
           </p>
         </div>
         <div>
-          <h4>Changes to Terms</h4>
-          <p>
+          <h4 className="text-[40px] leading-[52px]">Changes to Terms</h4>
+          <p className="text-[18px] leading-[32px]">
             Axiom Consulting reserves the right, in its sole discretion, to
-            change the Terms under which www.axiomsolinc.com is offered. The
-            most current version of the Terms will supersede all previous
+            change the Terms under which <b>www.axiomsolinc.com</b> is offered.
+            The most current version of the Terms will supersede all previous
             versions. Axiom Consulting encourages you to periodically review the
             Terms to stay informed of our updates.
           </p>
         </div>
         <div>
-          <h4>Contact Us</h4>
-          <p>
+          <h4 className="text-[40px] leading-[52px]">Contact Us</h4>
+          <p className="text-[18px] leading-[32px]">
             Axiom Consulting welcomes your questions or comments regarding the
             Terms:
           </p>
-          <p>
+          <p className="text-[18px] leading-[32px]">
             Axiom Consulting <br /> 2768 Sepulveda Blvd #1062 <br /> Torrance,
             California 90505
           </p>
           <br />
-          <p>
+          <p className="text-[18px] leading-[32px]">
             <span className="font-bold">Email Address: </span> <br />{" "}
             Info@axiomsolinc.com <br /> <br />
             <span className="font-bold"> Telephone number: </span> <br />{" "}

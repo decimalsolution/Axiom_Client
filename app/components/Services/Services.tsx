@@ -1,4 +1,4 @@
-import axios from "axios";
+// import axios from "axios";
 import { backendUrl } from "../../constants/constants";
 import { getLink } from "@/app/services/getLink";
 import LearnMore from "../ui/Learn More/LearnMore";
@@ -14,16 +14,27 @@ interface Service {
 export default async function Services() {
   let services: Service[] | null = null;
   try {
-    const response = await axios.get(`${backendUrl}/api/v1/service`, {
-      headers: {
-        "Cache-Control": "public, max-age=60", // This sets a 5-minute cache time
+    // const response = await axios.get(`${backendUrl}/api/v1/service`, {
+    //   headers: {
+    //     "Cache-Control": "public, max-age=60", // This sets a 5-minute cache time
+    //   },
+    // });
+    // if (response.data.data) {
+    //   services = response.data.data;
+    // } else {
+    //   console.error("Failed to fetch Services data:", response.statusText);
+    // }
+    const response = await fetch(`${backendUrl}/api/v1/service`, {
+      next: {
+        revalidate: 60 * 5,
       },
     });
-    if (response.data.data) {
-      services = response.data.data;
-    } else {
-      console.error("Failed to fetch Services data:", response.statusText);
+    if (!response.ok) {
+      console.error("Failed to fetch services data:", response.statusText);
     }
+
+    const data = await response.json();
+    services = data.data;
   } catch (error) {
     console.log("Error fetching Services Data:", error);
   }
@@ -117,20 +128,21 @@ export default async function Services() {
           SERVICES
         </h2>
         <h3
-          className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl mb-12 font-semibold
-         text-white text-center hidden sm:inline-block md:flex lg:inline-block xl:inline-block mx-0"
+          className="text-[32px] leading-[42px] lg:text-[44px] lg:leading-[60px] mb-12 font-semibold
+         text-white text-center mx-0"
         >
-          Provides Custom Software For Optimized <br /> Processes, Innovation,
-          and Growth
+          Provides Custom <br className="lg:hidden" /> Software For Optimized{" "}
+          <br className="inline-block lg:inline-block md:flex" /> Processes,
+          Innovation, <br className="lg:hidden" /> and Growth
         </h3>
 
-        <h3
+        {/* <h3
           className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl mb-12 font-semibold
          text-white text-center inline-block sm:hidden md:hidden lg:hidden xl:hidden"
         >
           Provides Custom Software For Optimized Processes, Innovation, and
           Growth
-        </h3>
+        </h3> */}
 
         <div className="services">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[30px]">
@@ -150,10 +162,19 @@ export default async function Services() {
                                 } 
                                 ${index === 5 ? "lg:col-span-1" : ""}`}
               >
-                <h4 className="text-2xl font-bold">{service.title}</h4>
-                <p className="text-[var(--Gray-Color)] text-base mt-7 ">
+                <h4 className="text-[26px] leading-[34px] font-bold">
+                  {service.title}
+                </h4>
+                <p className="text-[var(--Gray-Color)] text-base mt-7 font-normal text-[17px] leading-[28px]">
                   {service.shortDescription}
                 </p>
+                {/* ###### This block is hidden on web view ###### */}
+                <LearnMore
+                  href={getLink(service.title)}
+                  value="Learn more"
+                  className="lg:hidden mt-8 font-normal text-[18px]"
+                  borderClassName="bg-[var(--Blue-Color)]"
+                />
 
                 {/* Image container with fixed height */}
                 {/* <div className="absolute bottom-6 right-6 max-w-[calc(100%-3rem)] h-[180px] w-[275px]">
@@ -174,17 +195,19 @@ export default async function Services() {
                   {/* <Image src={service.coverImage} alt={service.title} width={600} height={600} objectFit="contain" /> */}
                 </div>
 
-                {[2, 3, 8].includes(index) && (
-                  // <Link href={getLink(service.title)} className="absolute bottom-6 flex items-center">
-                  //     Learn more <ChevronRight size={16} className="text-[var(--Blue-Color)]" />
-                  // </Link>
-                  <LearnMore
-                    href={getLink(service.title)}
-                    value="Learn more"
-                    className="absolute bottom-6"
-                    borderClassName="bg-[var(--Blue-Color)]"
-                  />
-                )}
+                {/* ####### this block is hidden on mobile ######## */}
+                <div className="absolute bottom-6 lg:inline-block hidden">
+                  {[2, 3, 8].includes(index) && (
+                    // <Link href={getLink(service.title)} className="absolute bottom-6 flex items-center">
+                    //     Learn more <ChevronRight size={16} className="text-[var(--Blue-Color)]" />
+                    // </Link>
+                    <LearnMore
+                      href={getLink(service.title)}
+                      value="Learn more"
+                      borderClassName="bg-[var(--Blue-Color)]"
+                    />
+                  )}
+                </div>
               </div>
             ))}
           </div>

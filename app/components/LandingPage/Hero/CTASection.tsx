@@ -32,17 +32,17 @@ export default function AxiomCTASection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left Div */}
           <div
-            className="flex flex-col justify-center items-center md:justify-normal lg:justify-normal xl:justify-normal
+            className="flex flex-col justify-start items-start md:justify-normal lg:justify-normal xl:justify-normal
           lg:items-start xl:items-start md:text-start lg:text-start xl:text-start"
           >
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold leading-tight text-gray-900 mb-4 sm:mb-10 md:pr-5 text-center
+            <h2 className="text-[32px] leading-[42px] font-semibold md:text-3xl lg:text-4xl lg:font-bold text-gray-900 mb-4 md:pr-5
             lg:text-start">
               Discover Axiom: Your Gateway to Tailored Software Solutions
             </h2>
             {/* <h2 className="text-4xl xl:text-[44px] xl:leading-[60px] font-semibold text-gray-900 mb-10 md:pr-5">
               Discover Axiom: Your Gateway to Tailored Software Solutions
             </h2> */}
-            <p className="text-lg leading-[30px] text-[#454545] mb-10 md:pr-7 text-center lg:text-start">
+            <p className="text-[18px] leading-[30px] text-[#454545] mb-10 md:pr-7">
               Unleash the power of innovation with Axiom, where your vision
               becomes reality. Our bespoke software solutions are designed to
               meet your unique needs, driving efficiency and success. Ready to
@@ -110,17 +110,16 @@ export default function AxiomCTASection() {
             {/* <div className="space-y-6 md:px-5">
               <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold leading-tight"> */}
             <div
-              className="flex flex-col justify-center items-center md:justify-normal lg:justify-normal xl:justify-normal
+              className="flex flex-col justify-start items-start md:justify-normal lg:justify-normal xl:justify-normal
           lg:items-start xl:items-start md:text-start lg:text-start xl:text-start lg:space-y-6 md:px-5"
             >
-              <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold leading-tight text-gray-900 mb-4 sm:mb-10 md:pr-5
-              text-center lg:text-start">
+              <h2 className="text-[32px] leading-[42px] md:text-3xl lg:text-4xl font-bold text-gray-900 mb-4 md:pr-5 lg:text-start">
                 Axiom: Excellence Across Every Solution
               </h2>
               {/* <h2 className="text-4xl md:text-5xl font-bold leading-tight">
                 Axiom: Excellence Across Every Solution
               </h2> */}
-              <p className="text-gray-600 text-lg pb-10 lg:pb-0  text-center lg:text-start">
+              <p className="text-gray-600 text-[18px] leading-[30px] pb-10 lg:pb-4 lg:text-start">
                 Axiom offers exceptional services backed by proven expertise:
                 Digital Solutions (87%), Web & App Development (91%), DevOps
                 (90%), Cybersecurity (89%), and Business Process Outsourcing

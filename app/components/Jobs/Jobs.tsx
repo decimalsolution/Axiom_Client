@@ -2,7 +2,7 @@ import { MapPin, Clock } from "lucide-react";
 import RightArrow from "@/public/RightArrow.svg";
 import Link from "next/link";
 import Image from "next/image";
-import axios from "axios";
+// import axios from "axios";
 import { backendUrl } from "@/app/constants/constants";
 
 // interface JobListing {
@@ -40,12 +40,23 @@ interface Job {
 const Jobs = async () => {
   let jobs: Job[] | null = null;
   try {
-    const response = await axios.get(`${backendUrl}/api/v1/jobs`);
-    if (response.data.data) {
-      jobs = response.data.data.reverse();
-    } else {
+    // const response = await axios.get(`${backendUrl}/api/v1/jobs`);
+    // if (response.data.data) {
+    //   jobs = response.data.data.reverse();
+    // } else {
+    //   console.error("Failed to fetch jobs data:", response.statusText);
+    // }
+    const response = await fetch(`${backendUrl}/api/v1/jobs`, {
+      next: {
+        revalidate: 60 * 5,
+      },
+    });
+    if (!response.ok) {
       console.error("Failed to fetch jobs data:", response.statusText);
     }
+
+    const data = await response.json();
+    jobs = data.data;
   } catch (error) {
     console.log("Error fetching jobs data:", error);
   }

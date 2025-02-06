@@ -2,6 +2,8 @@
 import Image from "next/image";
 import x from "@/public/Logo/x.png";
 import Ring from "@/public/LandingPage/values/Ring.png";
+import Axiom_Vision from "@/public/LandingPage/values/axiom-vision.png";
+import Axiom_Mission from "@/public/LandingPage/values/axiom-mission.png";
 import Mission from "@/public/LandingPage/values/Mission.png";
 import Vision from "@/public/LandingPage/values/Vision.png";
 import { motion } from "framer-motion";
@@ -15,12 +17,12 @@ export default function AxiomValues({ className = "" }) {
         <h2 className="text-[var(--Blue-Color)] text-lg font-semibold tracking-wide uppercase text-center mb-4">
           AXIOM&apos;S VALUES
         </h2>
-        <h3 className="text-2xl md:text-3xl lg:text-[44px] sm:leading-[60px] lg:leading-[48px] font-semibold text-center mb-4 max-w-4xl mx-auto text-black">
+        <h3 className="text-[32px] md:text-3xl lg:text-[44px] leading-[42px] lg:leading-[48px] font-semibold text-center mb-4 max-w-4xl mx-auto text-black">
           Delivering Custom Software Solutions for Enhanced Efficiency,
           Innovation, and Growth
         </h3>
         {/* <h3 className="text-3xl sm:text-[44px] sm:leading-[60px] font-semibold text-center mb-4 max-w-4xl mx-auto text-black">Delivering Custom Software Solutions for Enhanced Efficiency, Innovation, and Growth.</h3> */}
-        <p className="text-gray-600 text-center mb-12 max-w-4xl mx-auto text-lg leading-[30px]">
+        <p className="text-[#454545] text-[18px] leading-[30px] font-normal text-center mb-12 max-w-4xl mx-auto text-lg">
           At the core of our mission is an unwavering commitment to excellence,
           integrity, and collaboration. We uphold the highest standards in every
           endeavor, cultivating a culture rooted in trust and innovation. Our
@@ -57,6 +59,7 @@ within our organization and with our valued clients.</p> */}
 
             {/* Foreground Content */}
             <div className="relative z-10">
+              <Image src={Axiom_Vision} alt="axiom vision" className="lg:hidden"/>
               <h4 className="text-4xl font-bold mt-[89px] translate-y-32 group-hover:translate-y-0 transition  duration-300">
                 Axiom&apos;s Vision
               </h4>
@@ -116,6 +119,8 @@ within our organization and with our valued clients.</p> */}
             {/* Foreground Content */}
             <div className="relative z-10 ">
               {/* Headline */}
+              <Image src={Axiom_Mission} alt="axiom mission" className="lg:hidden" />
+
               <h4 className="text-4xl font-bold mt-[89px] translate-y-32 group-hover:translate-y-0 transition duration-300">
                 Axiom&apos;s Mission
               </h4>

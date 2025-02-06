@@ -1,5 +1,5 @@
 import React from "react";
-import axios from "axios";
+// import axios from "axios";
 import { backendUrl } from "../constants/constants";
 import Loading from "../loading";
 
@@ -12,16 +12,29 @@ const page = async () => {
 
   let post: Post[] | null = null;
   try {
-    const response = await axios.get(`${backendUrl}/api/v1/privacy-policy`, {
-      headers: {
-        "Cache-Control": "public, max-age=60", // This sets a 5-minute cache time
-      },
-    });
-    if (response.data.data) {
-      post = response.data.data;
-    } else {
-      console.error("Failed to fetch policy data:", response.statusText);
-    }
+    // const response = await axios.get(`${backendUrl}/api/v1/privacy-policy`, {
+    //   headers: {
+    //     "Cache-Control": "public, max-age=60", // This sets a 5-minute cache time
+    //   },
+    // });
+    // if (response.data.data) {
+    //   post = response.data.data;
+    // } else {
+    //   console.error("Failed to fetch policy data:", response.statusText);
+    // }
+
+        const response = await fetch(`${backendUrl}/api/v1/privacy-policy`, {
+          next: {
+            revalidate: 60 * 5,
+          },
+        });
+        if (!response.ok) {
+          console.error("Failed to fetch privacy pol data:", response.statusText);
+        }
+    
+        const data = await response.json();
+        post = data.data;
+        // console.log('privacy pol post ===== ', post)
   } catch (error) {
     console.error("Error fetching policy data:", error);
   }
@@ -42,17 +55,17 @@ const page = async () => {
   return (
     <div className="mt-[120px] mb-10 xl:mt-[168px] max-w-[950px] mx-auto px-4  post-content">
       <div>
-        <h1 className="text-4xl xl:text-6xl font-semibold text-[#000915] text-center">
+        <h1 className="text-[60px] leading-[80px] xl:text-6xl font-semibold text-[#000915]">
           {/* {post[0]?.policyTitle} */}
           Privacy Policy
         </h1>
-        <p className="pt-5">
+        <p className="pt-5 text-[18px] leading-[32px]">
           {/* Last Updated: <span>{formattedDate}</span> */}
           Protecting your private information is our priority. This Statement of
-          Privacy applies to www.axiomsolinc.com, and Axiom Consulting and
+          Privacy applies to <b> www.axiomsolinc.com</b>, and Axiom Consulting and
           governs data collection and usage. For the purposes of this Privacy
           Policy, unless otherwise noted, all references to Axiom Consulting
-          include www.axiomsolinc.com. The Axiom Consulting website is a
+          include <b> www.axiomsolinc.com</b>. The Axiom Consulting website is a
           Software Development, Technology Consulting, Professional Staffing,
           Offshoring site. By using the Axiom Consulting website, you consent to
           the data practices described in this statement.
@@ -63,8 +76,8 @@ const page = async () => {
         className="text-gray-500 mt-5 post-content"
         // dangerouslySetInnerHTML={{ __html: post[0]?.policyData }}
       >
-        <h4>Collection of your Personal Information</h4>
-        <p>
+        <h4 className="text-[40px] leading-[52px]">Collection of your Personal Information</h4>
+        <p className="text-[18px] leading-[32px]">
           In order to better provide you with products and services offered,
           Axiom Consulting may collect personally identifiable information, such
           as your: <br />
@@ -77,12 +90,12 @@ const page = async () => {
           We do not collect any personal information about you unless you
           voluntarily provide it to us. However, you may be required to provide
           certain personal information to us when you elect to use certain
-          products or services. These may include: (a) registering for an
-          account; (b) entering a sweepstakes or contest sponsored by us or one
-          of our partners; (c) signing up for special offers from selected third
-          parties; (d) sending us an email message; (e) submitting your credit
+          products or services. These may include: <br /> (a) registering for an
+          account; <br /> (b) entering a sweepstakes or contest sponsored by us or one
+          of our partners;<br /> (c) signing up for special offers from selected third
+          parties;<br /> (d) sending us an email message; <br />(e) submitting your credit
           card or other payment information when ordering and purchasing
-          products and services. To wit, we will use your information for, but
+          products and services.  <br /> <br />To wit, we will use your information for, but
           not limited to, communicating with you in relation to services and/or
           products you have requested from us. We also may gather additional
           personal or non-personal information in the future.
@@ -90,12 +103,12 @@ const page = async () => {
       </div>
 
       <div>
-        <h4>Use of your Personal Information</h4>
-        <p>
+        <h4 className="text-[40px] leading-[52px]">Use of your Personal Information</h4>
+        <p className="text-[18px] leading-[32px]">
           Axiom Consulting collects and uses your personal information to
           operate and deliver the services you have requested.
         </p>
-        <p>
+        <p className="text-[18px] leading-[32px]">
           Axiom Consulting may also use your personally identifiable information
           to inform you of other products or services available from Axiom
           Consulting and its affiliates.
@@ -103,12 +116,12 @@ const page = async () => {
       </div>
 
       <div>
-        <h4>Sharing Information with Third Parties</h4>
-        <p>
+        <h4 className="text-[40px] leading-[52px]">Sharing Information with Third Parties</h4>
+        <p className="text-[18px] leading-[32px]">
           Axiom Consulting does not sell, rent or lease its customer lists to
           third parties.
         </p>
-        <p>
+        <p className="text-[18px] leading-[32px]">
           Axiom Consulting may share data with trusted partners to help perform
           statistical analysis, send you email or postal mail, provide customer
           support, or arrange for deliveries. All such third parties are
@@ -116,20 +129,20 @@ const page = async () => {
           these services to Axiom Consulting, and they are required to maintain
           the confidentiality of your information.
         </p>
-        <p>
+        <p className="text-[18px] leading-[32px]">
           Axiom Consulting may disclose your personal information, without
           notice, if required to do so by law or in the good faith belief that
-          such action is necessary to: (a) conform to the edicts of the law or
-          comply with legal process served on Axiom Consulting or the site; (b)
+          such action is necessary to: <br />(a) conform to the edicts of the law or
+          comply with legal process served on Axiom Consulting or the site; <br />(b)
           protect and defend the rights or property of Axiom Consulting; and/or
-          (c) act under exigent circumstances to protect the personal safety of
+          <br /> (c) act under exigent circumstances to protect the personal safety of
           users of Axiom Consulting, or the public.
         </p>
       </div>
 
       <div>
-        <h4>Tracking User Behavior</h4>
-        <p>
+        <h4 className="text-[40px] leading-[52px]">Tracking User Behavior</h4>
+        <p className="text-[18px] leading-[32px]">
           Axiom Consulting may keep track of the websites and pages our users
           visit within Axiom Consulting, in order to determine what Axiom
           Consulting services are the most popular. This data is used to deliver
@@ -137,8 +150,8 @@ const page = async () => {
           customers whose behavior indicates that they are interested in a
           particular subject area.
         </p>
-        <h4>Automatically Collected Information</h4>
-        <p>
+        <h4 className="text-[40px] leading-[52px]">Automatically Collected Information</h4>
+        <p className="text-[18px] leading-[32px]">
           Information about your computer hardware and software may be
           automatically collected by Axiom Consulting. This information can
           include: your IP address, browser type, domain names, access times and
@@ -147,8 +160,8 @@ const page = async () => {
           provide general statistics regarding use of the Axiom Consulting
           website.
         </p>
-        <h4>Links</h4>
-        <p>
+        <h4 className="text-[40px] leading-[52px]">Links</h4>
+        <p className="text-[18px] leading-[32px]">
           This website contains links to other sites. Please be aware that we
           are not responsible for the content or privacy practices of such other
           sites. We encourage our users to be aware when they leave our site and
@@ -157,19 +170,19 @@ const page = async () => {
         </p>
       </div>
       <div>
-        <h4>Right to Deletion</h4>
-        <p>
+        <h4 className="text-[40px] leading-[52px]">Right to Deletion</h4>
+        <p className="text-[18px] leading-[32px]">
           Subject to certain exceptions set out below, on receipt of a
           verifiable request from you, we will:
         </p>
-        <ul>
-          <li>Delete your personal information from our records; and</li>
+        <ul className="">
+          <li className="">Delete your personal information from our records; and</li>
           <li>
             Direct any service providers to delete your personal information
             from their records.
           </li>
         </ul>
-        <p>
+        <p className="text-[18px] leading-[32px]">
           Please note that we may not be able to comply with requests to delete
           your personal information if it is necessary to:
         </p>
@@ -220,8 +233,8 @@ const page = async () => {
         </ul>
       </div>
       <div>
-        <h4>Children Under Thirteen</h4>
-        <p>
+        <h4 className="text-[40px] leading-[52px]">Children Under Thirteen</h4>
+        <p className="text-[18px] leading-[32px]">
           Axiom Consulting does not knowingly collect personally identifiable
           information from children under the age of thirteen. If you are under
           the age of thirteen, you must ask your parent or guardian for
@@ -229,23 +242,23 @@ const page = async () => {
         </p>
       </div>
       <div>
-        <h4>E-mail Communications</h4>
-        <p>
+        <h4 className="text-[40px] leading-[52px]">E-mail Communications</h4>
+        <p className="text-[18px] leading-[32px]">
           From time to time, Axiom Consulting may contact you via email for the
           purpose of providing announcements, promotional offers, alerts,
           confirmations, surveys, and/or other general communication. In order
           to improve our Services, we may receive a notification when you open
           an email from Axiom Consulting or click on a link therein.
         </p>
-        <p>
-          f you would like to stop receiving marketing or promotional
+        <p className="text-[18px] leading-[32px]">
+          If you would like to stop receiving marketing or promotional
           communications via email from Axiom Consulting, you may opt out of
           such communications by clicking on the UNSUBSCRIBE button.
         </p>
       </div>
       <div>
-        <h4>Changes to this Statement</h4>
-        <p>
+        <h4 className="text-[40px] leading-[52px]">Changes to this Statement</h4>
+        <p className="text-[18px] leading-[32px]">
           Axiom Consulting reserves the right to change this Privacy Policy from
           time to time. We will notify you about significant changes in the way
           we treat personal information by sending a notice to the primary email
@@ -259,17 +272,17 @@ const page = async () => {
       </div>
 
       <div>
-        <h4>Contact Information</h4>
-        <p>
+        <h4 className="text-[40px] leading-[52px]">Contact Information</h4>
+        <p className="text-[18px] leading-[32px]">
           Axiom Consulting welcomes your questions or comments regarding this
           Statement of Privacy. If you believe that Axiom Consulting has not
           adhered to this Statement, please contact Axiom Consulting at:
         </p>
-        <p>
+        <p className="text-[18px] leading-[32px]">
           Axiom Consulting <br /> 2768 Sepulveda Blvd #1062 <br /> Torrance,
           California 90505
         </p>
-        <p>
+        <p className="text-[18px] leading-[32px]">
           <span className="font-bold"> Email Address:</span> <br />{" "}
           Info@axiomsolinc.com <br /> <br />
           <span className="font-bold"> Telephone number:</span> <br />{" "}

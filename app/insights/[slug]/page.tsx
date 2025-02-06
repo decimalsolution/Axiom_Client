@@ -1,6 +1,6 @@
 // "use client";
 import React from "react";
-import axios from "axios";
+// import axios from "axios";
 import { Facebook, Instagram, Linkedin } from "lucide-react";
 import { backendUrl } from "@/app/constants/constants";
 import Link from "next/link";
@@ -33,28 +33,54 @@ const PostView = async ({ params }: Params) => {
   //  For Current Blog Post from the backend
   let post: Post | null = null;
   try {
-    const response = await axios.get(`${backendUrl}/api/v1/web/blogs/${slug}`, {
-      headers: {
-        "Cache-Control": "public, max-age=10", // 60*5=300 Second This sets a 5-minute cache time
+    // const response = await axios.get(`${backendUrl}/api/v1/web/blogs/${slug}`, {
+    //   headers: {
+    //     "Cache-Control": "public, max-age=10", // 60*5=300 Second This sets a 5-minute cache time
+    //   },
+    // });
+    // if (response.data.data) {
+    //   post = response.data.data;
+    // } else {
+    //   console.error("Failed to fetch blog data:", response.statusText);
+    // }
+
+    const response = await fetch(`${backendUrl}/api/v1/web/blogs/${slug}`, {
+      next: {
+        revalidate: 60 * 5,
       },
     });
-    if (response.data.data) {
-      post = response.data.data;
-    } else {
+    if (!response.ok) {
       console.error("Failed to fetch blog data:", response.statusText);
     }
+
+    const data = await response.json();
+    post = data.data;
+    // console.log('post ===== ', post)
   } catch (error) {
     console.log("Error fetching blog data:", error);
   }
   // For Related Blog Post from the backend
   let relatedpost: Post[] = [];
   try {
-    const response = await axios.get(`${backendUrl}/api/v1/blog`);
-    if (response.data.data) {
-      relatedpost = response.data.data.reverse().slice(0, 3); // 3 Related Post
-    } else {
+    // const response = await axios.get(`${backendUrl}/api/v1/blog`);
+    // if (response.data.data) {
+    //   relatedpost = response.data.data.reverse().slice(0, 3); // 3 Related Post
+    // } else {
+    //   console.error("Failed to fetch blog data:", response.statusText);
+    // }
+
+    const response = await fetch(`${backendUrl}/api/v1/blog`, {
+      next: {
+        revalidate: 60 * 5,
+      },
+    });
+    if (!response.ok) {
       console.error("Failed to fetch blog data:", response.statusText);
     }
+
+    const data = await response.json();
+    relatedpost = data.data.reverse().slice(0, 3);
+    // console.log('rel post ===== ', relatedpost)
   } catch (error) {
     console.log("Error fetching blog data:", error);
   }

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ServicesSrollBar from "../components/Services/ServicesSrollBar";
 import { backendUrl } from "../constants/constants";
-import axios from "axios";
+// import axios from "axios";
 import RightArrow from "@/public/RightArrow.svg";
 import WhyWorkWithUs from "../components/Services/WhyWorkWithUs";
 import { getLink } from "./getLink";
@@ -10,14 +10,44 @@ import Loading from "../loading";
 import picture from "@/public/services/services.png";
 import cover from "@/public/about/cover.png";
 
-
 const stats = [
-  { id: 1, value: "20+", label: <span>Years of <br className="lg:hidden" /> Experience</span> },
-  { id: 2, value: "100+", label: <span>Satisfied <br className="lg:hidden" /> Clients</span> },
-  { id: 3, value: "98.9%", label: <span>Satisfaction <br className="lg:hidden" /> Rate</span> },
-  { id: 4, value: "900M+", label: <span>Candidate <br className="lg:hidden" /> Database</span> },
+  {
+    id: 1,
+    value: "20+",
+    label: (
+      <span>
+        Years of <br className="lg:hidden" /> Experience
+      </span>
+    ),
+  },
+  {
+    id: 2,
+    value: "100+",
+    label: (
+      <span>
+        Satisfied <br className="lg:hidden" /> Clients
+      </span>
+    ),
+  },
+  {
+    id: 3,
+    value: "98.9%",
+    label: (
+      <span>
+        Satisfaction <br className="lg:hidden" /> Rate
+      </span>
+    ),
+  },
+  {
+    id: 4,
+    value: "900M+",
+    label: (
+      <span>
+        Candidate <br className="lg:hidden" /> Database
+      </span>
+    ),
+  },
 ];
-
 
 interface Service {
   title: string;
@@ -31,17 +61,30 @@ interface Service {
 export default async function Page() {
   let services: Service[] | null = null;
   try {
-    const response = await axios.get(`${backendUrl}/api/v1/web/services`, {
-      headers: {
-        "Cache-Control": "public, max-age=60", // This sets a 5-minute cache time
+    // const response = await axios.get(`${backendUrl}/api/v1/web/services`, {
+    //   headers: {
+    //     "Cache-Control": "public, max-age=60", // This sets a 5-minute cache time
+    //   },
+    // });
+    // // console.log("services links ==== ", response.data);
+    // if (response.data.data) {
+    //   services = response.data.data;
+    // } else {
+    //   console.error("Failed to fetch Services data:", response.statusText);
+    // }
+
+    const response = await fetch(`${backendUrl}/api/v1/web/services`, {
+      next: {
+        revalidate: 60 * 5,
       },
     });
-    // console.log("services links ==== ", response.data);
-    if (response.data.data) {
-      services = response.data.data;
-    } else {
-      console.error("Failed to fetch Services data:", response.statusText);
+    if (!response.ok) {
+      console.error("Failed to fetch services data:", response.statusText);
     }
+
+    const data = await response.json();
+    services = data.data;
+    // console.log('services ===== ', services)
   } catch (error) {
     console.log("Error fetching Services Data:", error);
   }
@@ -158,7 +201,7 @@ export default async function Page() {
 
       {/* Services */}
       <section className="bg-[#000409] relative">
-        <div className=" custom-container mx-auto divide-y-2 ">
+        <div className=" custom-container mx-auto divide-y-2 divide-[#152B44]">
           {services.map((service, index) => (
             <div
               key={index}
@@ -183,7 +226,7 @@ export default async function Page() {
                   ></Image>
                 </Link>
               </div>
-              <div className="mx-auto">
+              <div className="mx-auto w-[200px] md:w-[260px]">
                 <Image
                   src={service.homeImage}
                   alt={service.title}
