@@ -272,12 +272,12 @@ const page = async () => {
             an individual basis; class arbitrations and
             class/representative/collective actions are not permitted. The
             parties agree that a party may bring claims against the other only
-            in each's individual capacity, and not as a plaintiff or class
+            in each&apos;s individual capacity, and not as a plaintiff or class
             member in any putative class, collective and/or representative
             proceeding, such as in the form of a private attorney general action
             against the other. Further, unless both you and Axiom Consulting
             agree otherwise, the arbitrator may not consolidate more than one
-            person's claims, and may not otherwise preside over any form of a
+            person&apos;s claims, and may not otherwise preside over any form of a
             representative or class proceeding.
           </p>
         </div>
@@ -313,7 +313,7 @@ const page = async () => {
             of the information, software, products, services, and related
             graphics contained on the site for any purpose. To the maximum
             extent permitted by applicable law, all such information, software,
-            products, services, and related graphics are provided "as is"
+            products, services, and related graphics are provided &quot;as is&quot;
             without warranty or condition of any kind. Axiom Consulting and/or
             its suppliers hereby disclaim all warranties and conditions with
             regard to this information, software, products, services, and
