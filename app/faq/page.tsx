@@ -1,10 +1,11 @@
+"use client";
+import { useState } from "react";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-// import Link from "next/link";
 
 const faqs = [
   {
@@ -38,39 +39,41 @@ const faqs = [
     answer:
       "Yes, we provide comprehensive post-project support and maintenance services to ensure your solutions continue to perform optimally and remain up-to-date.",
   },
+  
 ];
+
+const INITIAL_VISIBLE_ITEMS = 6;
+
 export default function Page() {
-  // const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [visibleItems, setVisibleItems] = useState(INITIAL_VISIBLE_ITEMS);
+
+  const handleLoadMore = () => {
+    setVisibleItems(faqs.length);
+  };
+
   return (
     <>
-      {/* Hero Section */}
-      <div className=" hero-section mt-[180px]">
-        <div className=" top-0 left-0 w-full h-full flex flex-col justify-center  items-center text-white px-3">
-          <h1 className="text-base font-medium text-center uppercase text-[var(--Blue-Color)] mb-2">
-            FAQs
-          </h1>
-          {/* <p className="text-center text-3xl md:text-6xl md:leading-[80px] font-semibold max-w-[824px] mb-10 text-[#000915]">
-            Got Questions? <br /> We&apos;ve Got Answers!
-          </p> */}
-          <h2 className="text-3xl md:text-4xl lg:text-[44px] lg:leading-[60px] font-semibold mb-5 text-center text-black">
-            Got Questions? <br /> We&apos;ve Got Answers!
-          </h2>
-          <p className="text-center text-lg leading-[30px] max-w-4xl text-[#454545]">
-            {" "}
-            Here, we&apos;ve compiled answers to the most common questions about
-            our services, processes, and what to expect when working with us. If
-            you have further questions, please don&apos;t hesitate to reach out.
-          </p>
-        </div>
+      <div className="hero-section mt-[180px] text-center px-3">
+        <h1 className="text-base font-medium uppercase text-[var(--Blue-Color)] mb-2">
+          FAQs
+        </h1>
+        <h2 className="text-3xl md:text-4xl lg:text-[44px] lg:leading-[60px] font-semibold mb-5 text-black">
+          Got Questions? <br /> We&apos;ve Got Answers!
+        </h2>
+        <p className="text-lg leading-[30px] max-w-4xl text-[#454545] mx-auto">
+          Here, we&apos;ve compiled answers to the most common questions about
+          our services, processes, and what to expect when working with us. If
+          you have further questions, please don&apos;t hesitate to reach out.
+        </p>
       </div>
 
-      <div className=" max-w-[950px] mx-auto pb-10 xl:pb-28 pt-5 mt-10">
+      <div className="max-w-[950px] mx-auto pb-10 xl:pb-28 pt-5 mt-10">
         <Accordion type="single" collapsible className="w-full space-y-4">
-          {faqs.map((faq, index) => (
+          {faqs.slice(0, visibleItems).map((faq, index) => (
             <AccordionItem
               key={index}
               value={`item-${index}`}
-              className="border rounded-[8px] px-7 hover:border-[#002FF5] hover:shadow-faq-shadow "
+              className="border rounded-[8px] px-7 hover:border-[#002FF5] hover:shadow-faq-shadow"
             >
               <AccordionTrigger className="text-[#2B3E61] !no-underline md:text-xl font-semibold">
                 {faq.question}
@@ -81,21 +84,17 @@ export default function Page() {
             </AccordionItem>
           ))}
         </Accordion>
-        <div className="mt-10 xl:mt-[50px] flex justify-center">
-          {/* <Link
-            href="#"
-            className="bg-[var(--Blue-Color)] text-lg text-white font-medium py-4 px-8 rounded-md hover:bg-[#011633] hover:text-white hover:border-red-500 transition-colors duration-300"
-          >
-            Load More
-          </Link> */}
-          <button
-            className="bg-[var(--Blue-Color)] text-lg text-white font-medium py-4 px-8 rounded-md
-             hover:bg-[#011633] hover:text-white hover:border-red-500 transition-colors duration-300 cursor-pointer"
-            disabled={true}
-          >
-            Load More
-          </button>
-        </div>
+
+        {faqs.length > 6 && visibleItems && (
+          <div className="mt-10 xl:mt-[50px] flex justify-center">
+            <button
+              onClick={handleLoadMore}
+              className="bg-[var(--Blue-Color)] text-lg text-white font-medium py-4 px-8 rounded-md hover:bg-[#011633] transition-colors duration-300"
+            >
+              Load More
+            </button>
+          </div>
+        )}
       </div>
     </>
   );
