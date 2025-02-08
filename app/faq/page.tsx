@@ -39,16 +39,13 @@ const faqs = [
     answer:
       "Yes, we provide comprehensive post-project support and maintenance services to ensure your solutions continue to perform optimally and remain up-to-date.",
   },
-  
 ];
 
-const INITIAL_VISIBLE_ITEMS = 6;
-
 export default function Page() {
-  const [visibleItems, setVisibleItems] = useState(INITIAL_VISIBLE_ITEMS);
+  const [visibleItems, setVisibleItems] = useState(6);
 
   const handleLoadMore = () => {
-    setVisibleItems(faqs.length);
+    setVisibleItems((prevCount) => prevCount + 1);
   };
 
   return (
@@ -85,11 +82,16 @@ export default function Page() {
           ))}
         </Accordion>
 
-        {faqs.length > 6 && visibleItems && (
+        {faqs.length > visibleItems && (
           <div className="mt-10 xl:mt-[50px] flex justify-center">
             <button
               onClick={handleLoadMore}
-              className="bg-[var(--Blue-Color)] text-lg text-white font-medium py-4 px-8 rounded-md hover:bg-[#011633] transition-colors duration-300"
+              disabled={visibleItems >= faqs.length}
+              className={`bg-[var(--Blue-Color)] text-lg text-white font-medium py-4 px-8 rounded-md ${
+                visibleItems >= faqs.length
+                  ? "opacity-50 cursor-not-allowed"
+                  : "hover:bg-[#011633]"
+              } transition-colors duration-300`}
             >
               Load More
             </button>
