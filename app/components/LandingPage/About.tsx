@@ -33,7 +33,7 @@ const people = [
 const About = () => {
   return (
     <section id="About" className=" flex items-center py-[60px] xl:py-[120px]">
-      <div className="container mx-auto px-4 ">
+      <div className="container mx-auto px-4 relative md:px-[50px] lg:px-0">
         {/* Top title Desciption */}
         {/* <h2 className="bg-red text-xl md:text-3xl lg:text-[44px] lg:leading-[58px] font-medium leading-relaxed text-center">
           At Axiom, we are a team
@@ -56,23 +56,26 @@ const About = () => {
           </span>
         </h2> */}
 
-        <h2 className="bg-red text-xl md:text-3xl lg:text-[44px] lg:leading-[58px] font-medium leading-relaxed text-center">
+        <h2 className="bg-red text-[26px] leading-[38px] md:text-3xl lg:text-[44px] lg:leading-[58px] font-medium text-center">
           At Axiom, we are a team
           <br className="block md:hidden" />
-          <span className="inline-flex mr-7 ml-3 items-center">
+          <span className="inline-flex mr-4 ml-3  w-[90px] h-[35px]">
             <AnimatedTooltip items={people} />
           </span>
-          <br className="block md:hidden" />
-          of passionate <br className="hidden sm:block" />
+          <br className="hidden md:hidden" />
+          of passionate <br />
           innovators, committed to revolutionizing industries{" "}
-          <br className="hidden sm:block" />
+          <br className="md:hidden lg:inline-block" />
           through cutting-edge (advanced) software solutions
-          <span>
+          <span className="absolute top-[100px] hidden lg:inline-block">
+            <Image src={bulb} alt="lightbulb" width={80} height={80} />
+          </span>
+          <span className="absolute top-1097 left-310 lg:hidden">
             <Image
               src={bulb}
               alt="lightbulb"
-              width={70}
-              height={70}
+              width={30}
+              height={30}
               className="inline"
             />
           </span>

@@ -12,7 +12,7 @@ const page = async () => {
   try {
     const response = await fetch(`${backendUrl}/api/v1/terms-and-conditions`, {
       next: {
-        revalidate: 2,
+        revalidate: 60 * 5,
       },
     });
     if (!response.ok) {
@@ -20,8 +20,7 @@ const page = async () => {
     }
 
     const data = await response.json();
-    post = data.data;
-    // console.log("response from terms", post);
+    post = data.data[0];
   } catch (error) {
     console.log("Error fetching Services Data:", error);
   }

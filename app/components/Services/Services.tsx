@@ -131,9 +131,9 @@ export default async function Services() {
           className="text-[32px] leading-[42px] lg:text-[44px] lg:leading-[60px] mb-12 font-semibold
          text-white text-center mx-0"
         >
-          Provides Custom <br className="lg:hidden" /> Software For Optimized{" "}
+          Provides Custom <br className="md:hidden" /> Software For Optimized{" "}
           <br className="inline-block lg:inline-block md:flex" /> Processes,
-          Innovation, <br className="lg:hidden" /> and Growth
+          Innovation, <br className="md:hidden" /> and Growth
         </h3>
 
         {/* <h3
