@@ -96,8 +96,8 @@ const Page = () => {
                         alt="Phone Icon"
                       />
                       <u className="underline underline-offset-8">
-                        +1 (909) 559-8113
-                      </u>{" "}
+                        +1 (310) 707-3291
+                      </u>
                     </a>
                     <div className="flex items-center gap-x-[20px] text-xl font-medium text-white hover:text-blue-300">
                       <Image
@@ -107,9 +107,9 @@ const Page = () => {
                         alt="Location"
                       />
                       <span className=" text-[17px] lg:text-xl">
-                        2372 Morse Ave#968
+                        2768 Sepulveda Blvd#1062
                         <br />
-                        Irvine, CA 92614
+                        Torrance, CA 90505
                       </span>
                     </div>
                   </div>

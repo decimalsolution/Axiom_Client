@@ -14,7 +14,7 @@ export const socialMedia = {
   youtube: "https://www.youtube.com/",
   pinterest: "https://www.pinterest.com/",
   whatsapp: "https://wa.me/1234567890",
-  email: "connect@axiomsolic.com",
+  email: "connect@axiomsolinc.com",
   // phone: "+1 (909) 559-8113",
   phone: "(310) 707-3291",
   //   address: "2372 Morse Ave#968 <br /> Irvine, CA 92614",
