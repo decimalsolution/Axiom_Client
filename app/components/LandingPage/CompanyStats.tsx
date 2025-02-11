@@ -48,7 +48,10 @@ const CompanyStats = () => {
         const symbols = stat.suffix.replace(/[a-zA-Z\d]/g, ""); // Extracts "+" or "%"
 
         return (
-          <div key={index} className="flex flex-col text-center justify-center items-center" >
+          <div
+            key={index}
+            className="flex flex-col text-center justify-center items-center"
+          >
             <p className="text-4xl md:text-5xl xl:text-[56px] font-bold text-black flex items-center py-5 lg:py-0">
               {inView ? (
                 <span className="">
@@ -70,7 +73,8 @@ const CompanyStats = () => {
               )}
             </p>
             <p className="text-base xl:text-lg text-black font-medium md:mt-2">
-              {stat.label}
+              {stat.label.slice(0, stat.label.lastIndexOf(" "))} <br className="lg:hidden"/>
+              {stat.label.slice(stat.label.lastIndexOf(" ") + 1)}
             </p>
           </div>
         );

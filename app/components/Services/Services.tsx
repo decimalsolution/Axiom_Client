@@ -128,12 +128,12 @@ export default async function Services() {
           SERVICES
         </h2>
         <h3
-          className="text-[32px] leading-[42px] lg:text-[44px] lg:leading-[60px] mb-12 font-semibold
+          className="text-[28px] leading-[42px] lg:text-[44px] lg:leading-[60px] mb-12 font-semibold
          text-white text-center mx-0"
         >
-          Provides Custom <br className="lg:hidden" /> Software For Optimized{" "}
-          <br className="inline-block lg:inline-block md:flex" /> Processes,
-          Innovation, <br className="lg:hidden" /> and Growth
+          Provides Custom <br className="md:hidden" /> Software For Optimized{" "}
+          <br className="hidden lg:inline-block md:flex" /> Processes,
+          Innovation, <br className="md:hidden" /> and Growth.
         </h3>
 
         {/* <h3
@@ -149,7 +149,7 @@ export default async function Services() {
             {services.map((service, index) => (
               <div
                 key={index}
-                className={`relative overflow-hidden p-8 text-white rounded-[20px] shadow-lg min-h-[424px] box-gradient  group
+                className={`relative overflow-hidden p-8 text-white  bg-red-300 rounded-[20px] shadow-lg min-h-[424px] box-gradient  group
                                 ${
                                   [2, 5, 8].includes(index)
                                     ? "md:col-span-2"
@@ -172,7 +172,7 @@ export default async function Services() {
                 <LearnMore
                   href={getLink(service.title)}
                   value="Learn more"
-                  className="lg:hidden mt-8 font-normal text-[18px]"
+                  className="lg:hidden mt-6 font-normal text-[18px]"
                   borderClassName="bg-[var(--Blue-Color)]"
                 />
 
@@ -188,7 +188,7 @@ export default async function Services() {
                     src={service.coverImage}
                     alt={service.title}
                     className="w-auto h-auto group-hover:scale-125 group-hover:translate-x-12 group-hover:translate-y-10 duration-500
-                    lg:max-h-[200px] max-h-[160px]"
+                    lg:max-h-[200px] max-h-[160px] max-w-[256px]"
                   />
                   {/* <Image src={service.coverImage} alt={service.title} className="absolute object-contain bottom-6 right-6 pl-12 sm:pl-0" /> */}
                   {/* <Image src={service.coverImage} alt={service.title} className=" "   /> */}

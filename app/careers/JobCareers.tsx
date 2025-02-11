@@ -48,16 +48,33 @@ const JobCareer = async () => {
     <>
       <section className="py-12 bg-[#EDF3FF] rounded-3xl mx-auto container mb-10 xl:mb-20">
         <div className="relative">
-          <img
+          {/* <img
             src="https://res.cloudinary.com/ddmanxpsb/image/upload/v1730727057/Vector_2_kn8ozn.png"
             alt=""
             className="absolute left-0"
+          /> */}
+
+          <Image
+            src="https://res.cloudinary.com/ddmanxpsb/image/upload/v1730727057/Vector_2_kn8ozn.png"
+            alt=""
+            className="absolute left-0"
+            fill
           />
+          {/* 
           <img
             src="https://res.cloudinary.com/ddmanxpsb/image/upload/v1730727056/Vector_3_tepnz4.png"
             alt=""
             className="absolute right-0"
+          /> */}
+
+          <Image
+            src="https://res.cloudinary.com/ddmanxpsb/image/upload/v1730727056/Vector_3_tepnz4.png"
+            alt=""
+            className="absolute right-0"
+            fill
           />
+
+          
         </div>
         <h3 className="text-3xl md:text-4xl lg:text-[44px] font-semibold text-[#000915] text-center">
           Current Openings
@@ -72,9 +89,9 @@ const JobCareer = async () => {
         <div className=" lg:px-[124px] mt-14 divide-y-[1px] hidden lg:inline-block w-full">
           {/* div className=" lg:px-[124px] mt-14 divide-y-[1px] border-2"> */}
           {jobs ? (
-            jobs.map((job, index) => (
+            jobs.map((job) => (
               <div
-                key={index}
+                key={job._id}
                 className=" hover:bg-white transition-colors duration-100 px-6 py-8 "
               >
                 {/* grid grid-cols-1 lg:grid-cols-3 */}

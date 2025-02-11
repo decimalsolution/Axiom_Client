@@ -93,7 +93,7 @@ const ApplyBox = () => {
                     folderName: "resumes",
                     setProgress: (progress: number) => console.log("Upload progress:", progress),
                 });
-                console.log("Uploaded file URL:", url);
+                // console.log("Uploaded file URL:", url);
                 setFormData(prev => ({ ...prev, resume: url }));
             } catch (error) {
                 console.error("Failed to upload file:", error);

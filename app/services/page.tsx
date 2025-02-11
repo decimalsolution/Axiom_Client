@@ -227,7 +227,7 @@ export default async function Page() {
                 </Link>
               </div>
               <div className="mx-auto w-[200px] md:w-[260px]">
-                <Image
+                {/* <Image
                   src={service.homeImage}
                   alt={service.title}
                   width={600}
@@ -235,6 +235,14 @@ export default async function Page() {
                   className="rounded-3xl"
                   layout="responsive"
                   objectFit="contain"
+                /> */}
+
+                <Image
+                  src={service.homeImage}
+                  alt={service.title}
+                  width={600}
+                  height={600}
+                  className="rounded-3xl object-contain w-full h-auto"
                 />
               </div>
             </div>

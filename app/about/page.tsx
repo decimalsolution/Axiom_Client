@@ -20,29 +20,22 @@ interface TeamMember {
 }
 
 export default async function Page() {
-  let teamMember: TeamMember[] | null = null;
-  try {
-    const response = await fetch(`${backendUrl}/api/v1/web/teamMembers`, {
-      next: {
-        revalidate: 60 * 5,
-      },
-    });
-
-    if (!response.ok) {
-      console.error("Failed to fetch team Members data:", response.statusText);
+  const fetchTeamMembers = async (): Promise<TeamMember[]> => {
+    try {
+      const response = await fetch(`${backendUrl}/api/v1/web/teamMembers`, {
+        next: { revalidate: 300 }, // Fetch new data every 5 mins
+      });
+  
+      if (!response.ok) throw new Error(`Failed to fetch Team Members: ${response.statusText}`);
+  
+      const data = await response.json();
+      return data.data || [];
+    } catch (error) {
+      console.error("Error fetching Team Members:", error);
+      return []; // Return empty array on failure
     }
-
-    const data = await response.json();
-    teamMember = data.data;
-
-    // if (response.data.data) {
-    //   teamMember = response.data.data;
-    // } else {
-    //   console.error("Failed to fetch team Members data:", response.statusText);
-    // }
-  } catch (error) {
-    console.log("Error fetching Team Members:", error);
-  }
+  };
+  
 
   // const Team = [
   //     {
@@ -70,7 +63,7 @@ export default async function Page() {
   //         linkedin: "https://www.linkedin.com/in/sal-mahmood-1a1b1b1b/",
   //     },
   // ];
-
+  const teamMembers = await fetchTeamMembers()
   return (
     <>
       {/* Hero Section */}
@@ -131,7 +124,7 @@ export default async function Page() {
 
       {/* Team */}
       <section className="custom-container py-24">
-        <h2 className="text-center text-3xl md:text-4xl lg:text-[44px] pb-4 font-semibold text-[#1E1E1E]">
+        <h2 className="text-center text-3xl md:text-4xl lg:text-[44px] pb-4 font-semibold text-[#1E1E1E] font-sans">
           Meet Our Team
         </h2>
         <p className="text-center text-lg">
@@ -139,17 +132,26 @@ export default async function Page() {
           achieve so much.&quot;
         </p>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-[30px] mt-[50px] mb-16">
-          {teamMember ? (
-            teamMember.map((member, index) => (
+          {teamMembers.length > 0 ? (
+            teamMembers.map((member, index) => (
               <div key={index} className="space-y-[30px] px-4 md:px-0 lg:px-0">
                 <div className="relative h-[500px] md:h-[500px] lg:[400px] xl:h-[432px]">
                   {/* <img src={member.image} alt={member.name} className="rounded-3xl" /> */}
-                  <Image
+                  {/* <Image
                     src={member.teamMemberImage}
                     alt={member.teamMemberName}
                     objectFit="cover"
-                    layout="fill"
-                    className="rounded-3xl "
+                    // layout="fill"
+                    fill
+                    className="rounded-3xl"
+                  /> */}
+
+                  <Image
+                    src={member.teamMemberImage}
+                    alt={member.teamMemberName}
+                    fill
+                    style={{ objectFit: "cover" }}
+                    className="rounded-3xl"
                   />
 
                   <Link

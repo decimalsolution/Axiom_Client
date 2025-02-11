@@ -137,7 +137,8 @@ const Footer = () => {
                 width={191}
                 height={56}
                 alt="Axiom White Logo"
-              ></Image>
+                priority
+              />
             </Link>
 
             {/* Social Media Icons */}
@@ -146,6 +147,7 @@ const Footer = () => {
                 href={socialMedia.facebook}
                 aria-label="Facebook"
                 className="hover:text-blue-400 transition-colors"
+                onClick={(e) => e.preventDefault()} 
               >
                 <Facebook size={26} />
               </Link>
@@ -167,6 +169,7 @@ const Footer = () => {
                 href={socialMedia.youtube}
                 aria-label="Youtube"
                 className="hover:text-blue-400 transition-colors"
+                onClick={(e) => e.preventDefault()} 
               >
                 <Youtube size={26} />
               </Link>

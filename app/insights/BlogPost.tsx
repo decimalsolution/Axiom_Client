@@ -124,14 +124,23 @@ const BlogPosts = ({ post, category }: BlogPostsProps) => {
           <Link href={`insights/${currentPosts[0].slug}`}>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-5 py-8">
               <div className="left rounded-3xl overflow-hidden relative">
-                <Image
+                {/* <Image
                   src={currentPosts[0].blogImage}
                   alt={currentPosts[0].blogTitle}
                   width={600}
                   height={300}
                   layout="responsive"
                   className="max-h-[400px] object-cover"
+                /> */}
+                <Image
+                  src={currentPosts[0].blogImage}
+                  alt={currentPosts[0].blogTitle}
+                  width={682}
+                  height={431}
+                  className="max-h-[431px] object-cover"
+                  loading="lazy"
                 />
+
                 <span className="absolute top-6 left-6 bg-white py-[10px] px-[16px] rounded-[8px]">
                   FEATURED
                 </span>
@@ -146,7 +155,7 @@ const BlogPosts = ({ post, category }: BlogPostsProps) => {
                 {/* <p className="text-[#454545] text-lg mt-5">
                   {currentPosts[0].blogTitle}
                 </p> */}
-               
+
                 <div className="flex items-center text-[var(--Blue-Color)] gap-x-1 py-1 mt-10">
                   <p className="Readmore font-semibold w-fit text-lg text-[var(--Blue-Color)] inline-block group">
                     Read More
@@ -166,7 +175,7 @@ const BlogPosts = ({ post, category }: BlogPostsProps) => {
       selectedCategory === "All Categories" &&
       currentPage === 1 &&
       currentPosts.length > 0 ? (
-        <div className="posts grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
+        <div className="posts grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 mt-8">
           {currentPosts.slice(1).map((items, index) => (
             <PostCard
               key={index}
