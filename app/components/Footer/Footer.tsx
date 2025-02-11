@@ -137,7 +137,8 @@ const Footer = () => {
                 width={191}
                 height={56}
                 alt="Axiom White Logo"
-              ></Image>
+                priority
+              />
             </Link>
 
             {/* Social Media Icons */}

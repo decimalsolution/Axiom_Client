@@ -33,17 +33,6 @@ const PostView = async ({ params }: Params) => {
   //  For Current Blog Post from the backend
   let post: Post | null = null;
   try {
-    // const response = await axios.get(`${backendUrl}/api/v1/web/blogs/${slug}`, {
-    //   headers: {
-    //     "Cache-Control": "public, max-age=10", // 60*5=300 Second This sets a 5-minute cache time
-    //   },
-    // });
-    // if (response.data.data) {
-    //   post = response.data.data;
-    // } else {
-    //   console.error("Failed to fetch blog data:", response.statusText);
-    // }
-
     const response = await fetch(`${backendUrl}/api/v1/web/blogs/${slug}`, {
       next: {
         revalidate: 60 * 5,
@@ -62,13 +51,6 @@ const PostView = async ({ params }: Params) => {
   // For Related Blog Post from the backend
   let relatedpost: Post[] = [];
   try {
-    // const response = await axios.get(`${backendUrl}/api/v1/blog`);
-    // if (response.data.data) {
-    //   relatedpost = response.data.data.reverse().slice(0, 3); // 3 Related Post
-    // } else {
-    //   console.error("Failed to fetch blog data:", response.statusText);
-    // }
-
     const response = await fetch(`${backendUrl}/api/v1/blog`, {
       next: {
         revalidate: 60 * 5,
@@ -116,19 +98,20 @@ const PostView = async ({ params }: Params) => {
             </span>
             Back to Blogs
           </Link>
-          <h2 className="text-[#1E1E1E] text-3xl xl:text-[44px] xl:leading-[60px] font-semibold my-5">
+          <h2 className="text-[#1E1E1E] text-3xl lg:text-[44px] lg:leading-[60px] font-bold my-5">
             {" "}
             {post.blogTitle}{" "}
           </h2>
           <p className="pb-5">{post.metaDescription}</p>
           {/* bg-white overflow-hidden rounded-md shadow-lg border */}
           <Image
-            className="w-full aspect-video max-h-[450px] object-cover rounded-3xl"
+            className="aspect-video object-cover rounded-3xl"
             src={post.blogImage}
-            width={1200}
-            height={1200}
+            width={950}
+            height={493}
             alt=""
-          ></Image>
+            loading="lazy"
+          />
           {/* Post Data + Social + Tags */}
           <div className="grid  md:grid-cols-[65%_35%] gap-4 mt-10">
             {/* Thumbnal */}

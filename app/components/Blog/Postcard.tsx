@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import Image from "next/image";
+// import { FirebaseError } from "firebase/app";
 
 interface PostCardProps {
   imageURL: string;
@@ -19,29 +21,42 @@ const PostCard: React.FC<PostCardProps> = (props) => {
             {/* Thumbnail Picture + Category */}
             <div className="image  relative rounded-3xl border overflow-hidden">
               {/* <div className="category absolute top-0 right-0 font-semibold text-sm px-3 py-2 bg-[--Blue-Color] w-fit z-10 text-white">{props.category} </div> */}
-              <img
+              {/* <img
                 src={props.imageURL}
                 alt=""
                 className="w-full  object-cover aspect-video hover:scale-110 duration-500 "
+              /> */}
+
+              <Image
+                src={props.imageURL}
+                alt=""
+                className="w-full object-cover aspect-video hover:scale-110 duration-500 "
+                width={460}
+                height={291}
+                // loading="lazy"
+                unoptimized
               />
             </div>
             {/* Details */}
             <div className="details mt-7">
               {/* Category */}
-              <p className="uppercase hover:text-[var(--Blue-Color)] font-semibold text-sm text-gray-500">
+              <p className="uppercase hover:text-[var(--Blue-Color)] font-semibold text-[14px] leading-[18.52px] text-[#000000]">
                 {props.category}
               </p>
               {/* Title */}
-              <h3 className="posttitle mt-2 text-xl sm:text-2xl h-16 font-semibold line-clamp-2 text-[#1E1E1E] duration-300 hover:text-[var(--Blue-Color)]">
+              <h3
+                className="posttitle mt-2 text-xl sm:text-[24px] sm:leading-[31.75px] h-16 font-semibold line-clamp-2 text-[#1E1E1E] 
+              duration-300 hover:text-[var(--Blue-Color)]"
+              >
                 {props.title}
               </h3>
               {/* Read More & Sharing Icon */}
               <div className="flex justify-between items-center relative mt-7 ">
                 {/* Read More */}
                 <div className="flex items-center text-[var(--Blue-Color)] gap-x-1 py-1">
-                  <p className="Readmore font-semibold w-fit text-lg text-[var(--Blue-Color)] inline-block group">
+                  <p className="Readmore font-semibold w-fit text-[18px] leading-[23.81px] text-[var(--Blue-Color)] inline-block group">
                     Read Full Blog
-                    <span className="block max-w-0 group-hover:max-w-full transition-all duration-500 h-0.5 bg-[var(--Blue-Color)]"></span>
+                    <span className="block max-w-0 group-hover:max-w-full transition-all duration-500 h-0.5 text-[#1C85FF]"></span>
                   </p>
                   <span className="">
                     <ArrowRight size={15} />

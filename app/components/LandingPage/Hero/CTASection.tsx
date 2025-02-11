@@ -35,8 +35,10 @@ export default function AxiomCTASection() {
             className="flex flex-col justify-start items-start md:justify-normal lg:justify-normal xl:justify-normal
           lg:items-start xl:items-start md:text-start lg:text-start xl:text-start"
           >
-            <h2 className="text-[32px] leading-[42px] font-semibold md:text-3xl lg:text-4xl lg:font-bold text-gray-900 mb-4 md:pr-5
-            lg:text-start">
+            <h2
+              className="text-[32px] leading-[42px] font-semibold md:text-3xl lg:text-4xl lg:font-bold text-gray-900 mb-4 md:pr-5
+            lg:text-start"
+            >
               Discover Axiom: Your Gateway to Tailored Software Solutions
             </h2>
             {/* <h2 className="text-4xl xl:text-[44px] xl:leading-[60px] font-semibold text-gray-900 mb-10 md:pr-5">
@@ -63,11 +65,19 @@ export default function AxiomCTASection() {
           </div>
           {/* Right Div */}
           <div className="relative h-[400px] rounded-3xl overflow-hidden shadow-xl">
+            {/* <Image
+              src={pic}
+              alt="Axiom software dashboard"
+              // layout="fill"
+              fill
+              objectFit="cover"
+              className=" "
+            /> */}
             <Image
               src={pic}
               alt="Axiom software dashboard"
-              layout="fill"
-              objectFit="cover"
+              fill
+              style={{ objectFit: "cover" }}
               className=" "
             />
           </div>

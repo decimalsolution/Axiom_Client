@@ -85,6 +85,7 @@ const Navbar = () => {
               width={155}
               height={38}
               alt="Axiom Logo"
+              priority
             />
           </Link>
           <ul

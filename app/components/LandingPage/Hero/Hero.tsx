@@ -15,25 +15,30 @@ const Hero = () => {
           {/* <video src="/Hero/Cover_Video.mov" loop autoPlay muted className="w-full h-full object-cover"></video> */}
           <video
             src="/Hero/Cover_Video.mov"
+            // src="/Hero/animation.webm"
             loop
             autoPlay
             muted
             playsInline
-            preload="auto"
+            preload="metadata"
             className="w-full h-full object-cover"
-          ></video>
+          />
         </div>
         <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-black to-transparent opacity-85"></div>
         {/* Content */}
         <div className="relative z-10 text-center px-4">
           <motion.h1
-            initial={{ y: 100, opacity: 0 }}
+            // initial={{ y: 100, opacity: 0 }}
+            // whileInView={{ y: 0, opacity: 1 }}
+            // transition={{ duration: 0.8, ease: "easeInOut" }}
+
+            initial={{ y: 0, opacity: 1 }}
             whileInView={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8, ease: "easeInOut" }}
+            transition={{ duration: 0.6, ease: "easeInOut" }}
             className="text-4xl sm:text-5xl md:text-[66px] md:leading-[92px] font-semibold text-white mb-10 "
           >
             Revolutionize Your
-            <br className="md:inline-block hidden"/>
+            <br className="md:inline-block hidden" />
             Operations with Axiom
           </motion.h1>
           <motion.p
@@ -74,7 +79,8 @@ const Hero = () => {
               height={72}
               alt="Axiom Logo"
               className="mx-auto animate-slowBounce"
-            ></Image>
+              loading="lazy"
+            />
           </Link>
         </div>
       </section>
