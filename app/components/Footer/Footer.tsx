@@ -137,6 +137,7 @@ const Footer = () => {
                 width={191}
                 height={56}
                 alt="Axiom White Logo"
+                style={{ width: "auto", height: "auto" }}
                 priority
               />
             </Link>

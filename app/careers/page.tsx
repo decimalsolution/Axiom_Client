@@ -87,6 +87,8 @@ your maximum potential."
           width={2400}
           height={1200}
           className="mx-auto"
+          unoptimized={true}
+
         ></Image>
       </div>
       {/* Offering */}

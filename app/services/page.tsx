@@ -237,12 +237,22 @@ export default async function Page() {
                   objectFit="contain"
                 /> */}
 
-                <Image
+                {/* <Image
                   src={service.homeImage}
                   alt={service.title}
                   width={600}
                   height={600}
                   className="rounded-3xl object-contain w-full h-auto"
+                /> */}
+
+                <Image
+                  src={service.homeImage}
+                  alt={service.title}
+                  width={395}
+                  height={255}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
+                  className="rounded-3xl object-contain"
+                  loading="lazy"
                 />
               </div>
             </div>

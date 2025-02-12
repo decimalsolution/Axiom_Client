@@ -47,35 +47,33 @@ const JobCareer = async () => {
   return (
     <>
       <section className="py-12 bg-[#EDF3FF] rounded-3xl mx-auto container mb-10 xl:mb-20">
-        <div className="relative">
-          {/* <img
+        {/* <div className="relative w-full h-10"> */}
+        {/* <img
             src="https://res.cloudinary.com/ddmanxpsb/image/upload/v1730727057/Vector_2_kn8ozn.png"
             alt=""
             className="absolute left-0"
           /> */}
 
-          <Image
+        {/* <Image
             src="https://res.cloudinary.com/ddmanxpsb/image/upload/v1730727057/Vector_2_kn8ozn.png"
             alt=""
             className="absolute left-0"
             fill
-          />
-          {/* 
+          /> */}
+        {/* 
           <img
             src="https://res.cloudinary.com/ddmanxpsb/image/upload/v1730727056/Vector_3_tepnz4.png"
             alt=""
             className="absolute right-0"
           /> */}
 
-          <Image
+        {/* <Image
             src="https://res.cloudinary.com/ddmanxpsb/image/upload/v1730727056/Vector_3_tepnz4.png"
             alt=""
             className="absolute right-0"
             fill
-          />
-
-          
-        </div>
+          /> */}
+        {/* </div> */}
         <h3 className="text-3xl md:text-4xl lg:text-[44px] font-semibold text-[#000915] text-center">
           Current Openings
         </h3>
@@ -128,7 +126,10 @@ const JobCareer = async () => {
                     <Image
                       src={RightArrow}
                       alt="Right Arrow"
-                      className="w-4 h-4"
+                      // className="w-4 h-4"
+                      height={16}
+                      width={16}
+                      style={{width:"auto", height:"auto"}}
                     ></Image>
                   </Link>
                 </div>
@@ -174,7 +175,10 @@ const JobCareer = async () => {
                           <Image
                             src={RightArrow}
                             alt="Right Arrow"
-                            className="w-4 h-4"
+                            // className="w-4 h-4"
+                            height={16}
+                            width={16}
+                            style={{width:"auto", height:"auto"}}
                           />
                         </Link>
                       </div>

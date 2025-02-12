@@ -85,6 +85,7 @@ const Navbar = () => {
               width={155}
               height={38}
               alt="Axiom Logo"
+              style={{ width: "auto", height: "auto" }}
               priority
             />
           </Link>
@@ -176,11 +177,20 @@ const Navbar = () => {
             >
               <div className="rounded-3xl overflow-hidden">
                 {" "}
-                <Image
+                {/* <Image
                   src={servicespic}
                   alt="Services"
                   className=" group-hover:scale-110 duration-300"
-                ></Image>
+                  style={{ width: "auto", height: "auto" }}
+                ></Image> */}
+                <Image
+                  src={servicespic}
+                  alt="Services"
+                  width={800} // Adjust this based on actual size
+                  height={450} // Maintain aspect ratio
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  className="group-hover:scale-110 duration-300"
+                />
               </div>
               <p className="font-semibold text-xl">Explore All The Servics</p>
             </Link>
@@ -196,13 +206,20 @@ const Navbar = () => {
             {ServiesCategories.map((category, index) => (
               <div key={index}>
                 <h3 className="text-xl font-bold mb-2 hover:text-[var(--Blue-Color)]">
-                  <Link href={getLink(category.title)}>{category.title}</Link>
+                  {/* <Link href={getLink(category.title)}>{category.title}</Link> */}
+                  <Link
+                    href={getLink(category.title)}
+                    onClick={() => setServicesMenu(false)}
+                  >
+                    {category.title}
+                  </Link>
                 </h3>
                 <ul className="space-y-2">
                   {category.links.map((link, index) => (
                     <li key={index}>
                       <Link
                         href={link.href}
+                        onClick={() => setServicesMenu(false)}
                         className="hover:text-[var(--Blue-Color)]"
                       >
                         {link.text}

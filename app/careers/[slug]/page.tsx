@@ -1,5 +1,4 @@
 import Link from "next/link";
-import axios from "axios";
 import Image from "next/image";
 import { backendUrl } from "@/app/constants/constants";
 import location from "@/public/careers/job/location.svg";
@@ -24,11 +23,14 @@ export default async function page({ params }: Params) {
   }
   let job: Job | null = null;
   try {
-    const response = await axios.get(`${backendUrl}/api/v1/web/jobs/${slug}`);
-    if (response.data.data) {
-      job = response.data.data;
-    } else {
+    const response = await fetch(`${backendUrl}/api/v1/web/jobs/${slug}`, {
+      next: { revalidate: 300 },
+    });
+    if (!response.ok) {
       console.error("Failed to fetch Current Job data:", response.statusText);
+    } else {
+      const jsonData = await response.json();
+      job = jsonData.data;
     }
   } catch (error) {
     console.log("Error fetching Job data:", error);
@@ -60,9 +62,9 @@ export default async function page({ params }: Params) {
           </span>
           Back to Careers
         </Link>
-        <h2 className="text-[#1E1E1E] text-[44px] leading-[60px] font-semibold mb-[15px] mt-[20px]">
+        <h2 className="text-[#1E1E1E] text-[44px] leading-[60px] font-semibold mb-[15px] mt-[20px] min-h-[60px] font-sans">
           {" "}
-          {job.title}{" "}
+          {job ? job.title : "Loading..."}
         </h2>
         <div className="flex gap-x-10 items-center text-lg font-semibold">
           <div className="flex items-center gap-x-[10px]">
@@ -77,7 +79,9 @@ export default async function page({ params }: Params) {
         <div
           className="text-gray-500 mt-5 post-content"
           dangerouslySetInnerHTML={{
-            __html: job.description ? job.description : "Description not found...",
+            __html: job.description
+              ? job.description
+              : "Description not found...",
           }}
         ></div>
       </div>
