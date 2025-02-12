@@ -71,7 +71,7 @@ const Page = () => {
                   </p>
                   <div className="space-y-10">
                     <a
-                      href="mailto:connect@axiomsolic.com"
+                      href="mailto:connect@axiomsolinc.com"
                       className="flex items-center gap-x-[20px] text-xl font-medium text-white hover:text-blue-300 transition-colors"
                     >
                       <Image
@@ -81,7 +81,7 @@ const Page = () => {
                         alt="Email Icon"
                       />
                       <u className="underline underline-offset-4 text-[17px] lg:text-xl">
-                        connect@axiomsolic.com
+                        connect@axiomsolinc.com
                       </u>
                     </a>
                     <a
