@@ -93,11 +93,21 @@ const About = () => {
             // viewport={{ once: true }}
             className="relative lg:w-[60%] group overflow-hidden rounded-3xl"
           >
-            <img
+            {/* <img
               src="/Hero/about.png"
               alt="Tech Image"
               className=" w-full h-auto overflow-hidden  transition-transform duration-500 ease-in-out group-hover:scale-110 origin-center"
+            /> */}
+
+            <Image
+              src="/Hero/about.png"
+              alt="Tech Image"
+              width={828} // Adjust as needed
+              height={479} // Adjust as needed
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 75vw, 50vw"
+              className="w-full h-auto overflow-hidden transition-transform duration-500 ease-in-out group-hover:scale-110 origin-center"
             />
+
             <div className="absolute bottom-4 left-4 w-full max-w-xs sm:max-w-sm lg:max-w-md bg-white/80 border border-gray-300 backdrop-blur-sm p-4 sm:p-6 rounded-2xl shadow-lg text-black">
               <h3 className="text-base sm:text-lg lg:text-xl font-semibold flex items-center gap-2">
                 <span className="w-3 h-3 bg-blue-600 rounded-full"></span>

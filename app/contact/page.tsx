@@ -71,7 +71,7 @@ const Page = () => {
                   </p>
                   <div className="space-y-10">
                     <a
-                      href="mailto:connect@axiomsolic.com"
+                      href="mailto:connect@axiomsolinc.com"
                       className="flex items-center gap-x-[20px] text-xl font-medium text-white hover:text-blue-300 transition-colors"
                     >
                       <Image
@@ -81,7 +81,7 @@ const Page = () => {
                         alt="Email Icon"
                       />
                       <u className="underline underline-offset-4 text-[17px] lg:text-xl">
-                        connect@axiomsolic.com
+                        connect@axiomsolinc.com
                       </u>
                     </a>
                     <a
@@ -166,9 +166,7 @@ const Page = () => {
 
       {/* Map +  Calendar section */}
       <section className="py-10 w-full flex">
-
         <div className="flex flex-col lg:flex-row items-center justify-center w-full">
-
           {/* left column */}
           <div className="lg:w-[30%] py-20 lg:pl-10 px-5 lg:px-0">
             <div className="space-y-6">
@@ -189,7 +187,7 @@ const Page = () => {
               </h3>
               <div className="rounded-lg overflow-hidden bg-gray-100 border border-gray-300 h-64 w-full">
                 {/* Embedded Google Map */}
-                <iframe
+                {/* <iframe
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3309.9335074874345!2d-117.8491615!3d33.6814852!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80dcde8dfbdf5d1b%3A0x83c90b8312321f84!2s2372%20Morse%20Ave%20%23968%2C%20Irvine%2C%20CA%2092614%2C%20USA!5e0!3m2!1sen!2sus!4v1698931200000!5m2!1sen!2sus"
                   width="100%"
                   height="100%"
@@ -197,7 +195,16 @@ const Page = () => {
                   style={{ border: 0 }}
                   allowFullScreen
                   aria-hidden="false"
-                ></iframe>
+                ></iframe> */}
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d1657.3099513948675!2d-118.3325475!3d33.8221207!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80dd4ac32f07b35f%3A0x980ebae9a215cf0f!2s2768%20Sepulveda%20Blvd%20%231062%2C%20Torrance%2C%20CA%2090505%2C%20USA!5e0!3m2!1sen!2s!4v1739365269247!5m2!1sen!2s"
+                  width="100%"
+                  height="100%"
+                  loading="lazy"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  aria-hidden="false"
+                />
               </div>
             </div>
           </div>
@@ -208,7 +215,6 @@ const Page = () => {
             className="calendly-inline-widget flex flex-row w-[70%] py-0 min-w-[320px] lg:h-[700px] h-[800px] border text-center lg:border-none"
             data-url="https://calendly.com/connect-axiomsolinc/30min"
           />
-
 
           {/* ######  map mobile view ######## */}
           <div className="lg:space-y-2 w-full inline-block lg:hidden">
@@ -228,8 +234,6 @@ const Page = () => {
               />
             </div>
           </div>
-
-
         </div>
       </section>
     </>

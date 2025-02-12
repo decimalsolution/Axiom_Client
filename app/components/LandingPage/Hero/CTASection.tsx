@@ -78,6 +78,7 @@ export default function AxiomCTASection() {
               alt="Axiom software dashboard"
               fill
               style={{ objectFit: "cover" }}
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" 
               className=" "
             />
           </div>

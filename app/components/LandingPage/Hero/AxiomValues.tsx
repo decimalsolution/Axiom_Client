@@ -50,8 +50,9 @@ within our organization and with our valued clients.</p> */}
                 src={Vision}
                 alt="Vision transformation"
                 fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" 
                 className="object-cover transition-all duration-500 ease-in-out group-hover:blur-sm rounded-3xl group-hover:scale-105"
-                priority
+                // priority
               />
               {/* Gradient Overlay */}
               <div className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/20 to-black/60" />
@@ -59,7 +60,13 @@ within our organization and with our valued clients.</p> */}
 
             {/* Foreground Content */}
             <div className="relative z-10">
-              <Image src={Axiom_Vision} alt="axiom vision" className="lg:hidden"/>
+              <Image
+                src={Axiom_Vision}
+                alt="axiom vision"
+                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                className="lg:hidden"
+                fill
+              />
               <h4 className="text-4xl font-bold mt-[89px] translate-y-32 group-hover:translate-y-0 transition  duration-300">
                 Axiom&apos;s Vision
               </h4>
@@ -82,6 +89,7 @@ within our organization and with our valued clients.</p> */}
                 width={300}
                 height={300}
                 className="rotate-90 lg:rotate-0 duration-300 mx-auto"
+                style={{ width: "auto", height: "auto" }}
                 alt=""
               />
               <Image
@@ -89,6 +97,7 @@ within our organization and with our valued clients.</p> */}
                 width={100}
                 height={200}
                 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+                style={{ width: "auto", height: "auto" }}
                 alt=""
               />
             </div>
@@ -109,8 +118,9 @@ within our organization and with our valued clients.</p> */}
                 src={Mission}
                 alt="Mission transformation"
                 fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" 
                 className="object-cover transition-all duration-500 ease-in-out group-hover:blur-sm rounded-3xl group-hover:scale-105"
-                priority
+                // priority
               />
               {/* Gradient Overlay */}
               <div className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/20 to-black/60" />
@@ -119,7 +129,11 @@ within our organization and with our valued clients.</p> */}
             {/* Foreground Content */}
             <div className="relative z-10 ">
               {/* Headline */}
-              <Image src={Axiom_Mission} alt="axiom mission" className="lg:hidden" />
+              <Image
+                src={Axiom_Mission}
+                alt="axiom mission"
+                className="lg:hidden"
+              />
 
               <h4 className="text-4xl font-bold mt-[89px] translate-y-32 group-hover:translate-y-0 transition duration-300">
                 Axiom&apos;s Mission

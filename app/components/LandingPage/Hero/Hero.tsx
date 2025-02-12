@@ -15,12 +15,11 @@ const Hero = () => {
           {/* <video src="/Hero/Cover_Video.mov" loop autoPlay muted className="w-full h-full object-cover"></video> */}
           <video
             src="/Hero/Cover_Video.mov"
-            // src="/Hero/animation.webm"
             loop
             autoPlay
             muted
             playsInline
-            preload="metadata"
+            preload="auto"
             className="w-full h-full object-cover"
           />
         </div>
@@ -79,7 +78,9 @@ const Hero = () => {
               height={72}
               alt="Axiom Logo"
               className="mx-auto animate-slowBounce"
-              loading="lazy"
+              style={{ width: "auto", height: "auto" }}
+              // loading="lazy"
+              priority
             />
           </Link>
         </div>

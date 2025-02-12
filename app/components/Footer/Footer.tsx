@@ -67,7 +67,7 @@ const Footer = () => {
                 <div>
                   <p className="text-blue-400">Email:</p>
                   <Link
-                    href="mailto:connect@axiomsolic.com"
+                    href="mailto:connect@axiomsolinc.com"
                     className="hover:text-blue-400 transition-colors"
                   >
                     {socialMedia.email}
@@ -137,6 +137,7 @@ const Footer = () => {
                 width={191}
                 height={56}
                 alt="Axiom White Logo"
+                style={{ width: "auto", height: "auto" }}
                 priority
               />
             </Link>

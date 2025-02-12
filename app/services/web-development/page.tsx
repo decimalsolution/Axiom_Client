@@ -307,6 +307,14 @@ export default function Page() {
           height={1200}
           className="max-h-[640px] object-cover rounded-3xl"
         ></Image>
+        {/* <Image
+          src={web}
+          alt="Web Development Service Image"
+          width={1440}
+          height={630}
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 75vw, 50vw"
+          className="max-h-[640px] object-cover rounded-3xl"
+        /> */}
       </section>
 
       <section className="bg-[#EDF3FF] py-16 px-4">
@@ -323,7 +331,7 @@ export default function Page() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-[30px]">
-          {services.map((service, index) => (
+            {services.map((service, index) => (
               <div
                 key={index}
                 className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow
