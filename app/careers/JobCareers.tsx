@@ -126,10 +126,10 @@ const JobCareer = async () => {
                     <Image
                       src={RightArrow}
                       alt="Right Arrow"
-                      // className="w-4 h-4"
+                      className="w-4 h-4 object-contain"
                       height={16}
                       width={16}
-                      style={{width:"auto", height:"auto"}}
+                      // style={{ width: "auto", height: "auto" }}
                     ></Image>
                   </Link>
                 </div>
@@ -175,10 +175,9 @@ const JobCareer = async () => {
                           <Image
                             src={RightArrow}
                             alt="Right Arrow"
-                            // className="w-4 h-4"
+                            className="w-4 h-4 object-contain"
                             height={16}
                             width={16}
-                            style={{width:"auto", height:"auto"}}
                           />
                         </Link>
                       </div>

@@ -14,7 +14,8 @@ const Hero = () => {
         <div className="absolute top-0 left-0 w-full h-full ">
           {/* <video src="/Hero/Cover_Video.mov" loop autoPlay muted className="w-full h-full object-cover"></video> */}
           <video
-            src="/Hero/Cover_Video.mov"
+            // src="/Hero/Cover_Video.mov"
+            src="/Hero/animation.webm"
             loop
             autoPlay
             muted

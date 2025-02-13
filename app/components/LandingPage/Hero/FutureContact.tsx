@@ -1,17 +1,17 @@
 import Button from "@/app/components/ui/Button/Button";
-import Head from "next/head";
+// import Head from "next/head";
 
 export default function HeroSection() {
   return (
     <>
-      <Head>
+      {/* <Head>
         <link
           rel="preload"
           href="/LandingPage/FutureContact.mp4"
           as="video"
           type="video/mp4"
         />
-      </Head>
+      </Head> */}
 
       <section className="relative h-[60svh] md:h-[80svh] w-full overflow-hidden">
         {/* Background Image with Overlay */}

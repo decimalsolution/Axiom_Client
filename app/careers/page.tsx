@@ -87,8 +87,8 @@ your maximum potential."
           width={2400}
           height={1200}
           className="mx-auto"
+          style={{ width: "auto", height: "auto" }}
           unoptimized={true}
-
         ></Image>
       </div>
       {/* Offering */}
@@ -109,7 +109,7 @@ your maximum potential."
                       src={benefit.icon}
                       alt={benefit.title}
                       className=""
-                    ></Image>
+                      style={{ width: "auto", height: "auto" }}/>
                   </div>
                   <div>
                     <h3 className="text-2xl text-[#1C2539] font-semibold mb-5">
