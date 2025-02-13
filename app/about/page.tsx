@@ -23,47 +23,22 @@ export default async function Page() {
   const fetchTeamMembers = async (): Promise<TeamMember[]> => {
     try {
       const response = await fetch(`${backendUrl}/api/v1/web/teamMembers`, {
-        next: { revalidate: 300 }, // Fetch new data every 5 mins
+        next: { revalidate: 300 },
       });
-  
-      if (!response.ok) throw new Error(`Failed to fetch Team Members: ${response.statusText}`);
-  
+
+      if (!response.ok)
+        throw new Error(`Failed to fetch Team Members: ${response.statusText}`);
+
       const data = await response.json();
+
       return data.data || [];
     } catch (error) {
       console.error("Error fetching Team Members:", error);
-      return []; // Return empty array on failure
+      return [];
     }
   };
-  
 
-  // const Team = [
-  //     {
-  //         name: "Sal Mahmood",
-  //         role: "CEO",
-  //         image: "https://res.cloudinary.com/ddmanxpsb/image/upload/v1730725495/Sal-Mahmood-1_uusojr.jpg",
-  //         linkedin: "https://www.linkedin.com/in/sal-mahmood-1a1b1b1b/",
-  //     },
-  //     {
-  //         name: "Akmal Ahmed",
-  //         role: "COO",
-  //         image: "https://res.cloudinary.com/ddmanxpsb/image/upload/v1730725496/Akmal-Ahmed_ax3le8.jpg",
-  //         linkedin: "https://www.linkedin.com/in/sal-mahmood-1a1b1b1b/",
-  //     },
-  //     {
-  //         name: "Ammara Chaudhry",
-  //         role: "Customer Relationship Manager",
-  //         image: "https://res.cloudinary.com/ddmanxpsb/image/upload/v1730725499/Ammara-Chaudhry_mu3zzm.jpg",
-  //         linkedin: "https://www.linkedin.com/in/sal-mahmood-1a1b1b1b/",
-  //     },
-  //     {
-  //         name: "Riz Abid",
-  //         role: "Talent Acquisition Lead",
-  //         image: "https://res.cloudinary.com/ddmanxpsb/image/upload/v1730725498/Riz-Abid-1_ockdqo.jpg",
-  //         linkedin: "https://www.linkedin.com/in/sal-mahmood-1a1b1b1b/",
-  //     },
-  // ];
-  const teamMembers = await fetchTeamMembers()
+  const teamMembers = await fetchTeamMembers();
   return (
     <>
       {/* Hero Section */}
@@ -135,7 +110,7 @@ export default async function Page() {
           {teamMembers.length > 0 ? (
             teamMembers.map((member, index) => (
               <div key={index} className="space-y-[30px] px-4 md:px-0 lg:px-0">
-                <div className="relative h-[500px] md:h-[500px] lg:[400px] xl:h-[432px]">
+                <div className="relative h-[500px] md:h-[500px] lg:[400px] xl:h-[432px] overflow-hidden">
                   {/* <img src={member.image} alt={member.name} className="rounded-3xl" /> */}
                   {/* <Image
                     src={member.teamMemberImage}
@@ -149,9 +124,11 @@ export default async function Page() {
                   <Image
                     src={member.teamMemberImage}
                     alt={member.teamMemberName}
-                    fill
+                    // fill
+                    width={338}
+                    height={532}
                     style={{ objectFit: "cover" }}
-                    className="rounded-3xl"
+                    className="h-[532px] w-[338px] rounded-3xl"
                   />
 
                   <Link

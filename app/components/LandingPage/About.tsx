@@ -3,25 +3,25 @@ import React from "react";
 import { motion } from "framer-motion";
 import { AnimatedTooltip } from "@/components/ui/animated-tooltip";
 import Image from "next/image";
-import image1 from "../../../public/image3.png";
-import image2 from "../../../public/image2.png";
+// import image1 from "../../../public/image3.png";
+// import image2 from "../../../public/image2.png";
 import image3 from "../../../public/image1.png";
 import bulb from "../../../public/bulb.png";
 import CompanyStats from "./CompanyStats";
 
 const people = [
-  {
-    id: 1,
-    name: "Sal Mahmood",
-    designation: "",
-    image: image1,
-  },
-  {
-    id: 2,
-    name: "Ammara Chaudhry",
-    designation: "",
-    image: image2,
-  },
+  // {
+  //   id: 1,
+  //   name: "Sal Mahmood",
+  //   designation: "",
+  //   image: image1,
+  // },
+  // {
+  //   id: 2,
+  //   name: "Ammara Chaudhry",
+  //   designation: "",
+  //   image: image2,
+  // },
   {
     id: 3,
     name: "Akmal Ahmed",
@@ -59,7 +59,9 @@ const About = () => {
         <h2 className="bg-red text-[26px] leading-[38px] md:text-3xl lg:text-[44px] lg:leading-[58px] font-medium text-center">
           At Axiom, we are a team
           <br className="block md:hidden" />
-          <span className="inline-flex mr-4 ml-3  w-[90px] h-[35px]">
+          {/* <span className="inline-flex mr-4 ml-3  w-[90] h-[35px]"> */}
+          {/* <span className="inline-flex mr-4 ml-3  w-auto h-[35px]"> */}
+          <span className="inline-flex mr-6 ml-3  w-auto h-[35px]">
             <AnimatedTooltip items={people} />
           </span>
           <br className="hidden md:hidden" />

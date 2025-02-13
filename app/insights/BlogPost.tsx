@@ -138,6 +138,7 @@ const BlogPosts = ({ post, category }: BlogPostsProps) => {
                   width={682}
                   height={431}
                   className="max-h-[431px] object-cover"
+                  style={{ width: 'auto', height: 'auto' }}
                   loading="lazy"
                 />
 

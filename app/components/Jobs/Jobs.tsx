@@ -128,6 +128,7 @@ const Jobs = async () => {
                       src={RightArrow}
                       alt="Right Arrow"
                       className="w-4 h-4"
+                      style={{ width: "auto", height: "auto" }}
                     ></Image>
                   </Link>
                 </div>
@@ -174,6 +175,7 @@ const Jobs = async () => {
                             src={RightArrow}
                             alt="Right Arrow"
                             className="w-4 h-4"
+                            style={{ width: "auto", height: "auto" }}
                           />
                         </Link>
                       </div>
