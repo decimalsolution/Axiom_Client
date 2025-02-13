@@ -2,6 +2,7 @@
 import { backendUrl } from "../../constants/constants";
 import { getLink } from "@/app/services/getLink";
 import LearnMore from "../ui/Learn More/LearnMore";
+// import Image from "next/image";
 
 interface Service {
   title: string;
@@ -182,7 +183,7 @@ export default async function Services() {
                                 </div> */}
                 {/* absolute bottom-6 right-6  */}
 
-                <div className="absolute bottom-6 right-6">
+                <div className="absolute bottom-6 right-6 ">
                   {/* <img src={service.coverImage} alt={service.title} className="w-auto h-auto group-hover:scale-110 duration-300 " /> */}
                   <img
                     src={service.coverImage}
@@ -190,9 +191,18 @@ export default async function Services() {
                     className="w-auto h-auto group-hover:scale-125 group-hover:translate-x-12 group-hover:translate-y-10 duration-500
                     lg:max-h-[200px] max-h-[160px] max-w-[256px]"
                   />
-                  {/* <Image src={service.coverImage} alt={service.title} className="absolute object-contain bottom-6 right-6 pl-12 sm:pl-0" /> */}
-                  {/* <Image src={service.coverImage} alt={service.title} className=" "   /> */}
-                  {/* <Image src={service.coverImage} alt={service.title} width={600} height={600} objectFit="contain" /> */}
+{/* 
+                  <Image
+                    src={service.coverImage}
+                    alt={service.title}
+                    className="lg:max-h-[256px] max-w-[256px] 
+                               min-h-[160px] min-w-[256px]
+                    group-hover:scale-125 group-hover:translate-x-12 group-hover:translate-y-10 duration-500
+                    object-cover"
+                    width={256}
+                    height={160}
+                    style={{width:"auto", height:"auto"}}
+                  /> */}
                 </div>
 
                 {/* ####### this block is hidden on mobile ######## */}

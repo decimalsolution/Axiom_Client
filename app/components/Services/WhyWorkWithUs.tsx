@@ -1,6 +1,7 @@
 import Partner from "@/public/services/Partner.svg";
 import Scale from "@/public/services/Scale.svg";
 import Transparency from "@/public/services/Tranparency.svg";
+import Image from "next/image";
 import Link from "next/link";
 
 const WhyWorkWithUs = () => {
@@ -62,14 +63,20 @@ const WhyWorkWithUs = () => {
         <div className="divide-y-2">
           {/* Offers */}
           {offers.map((offer, index) => (
-            <div key={index} className="flex flex-col justify-center md:justify-start md:items-start items-center text-center md:text-start md:flex-row gap-6 py-[20px]">
+            <div
+              key={index}
+              className="flex flex-col justify-center md:justify-start md:items-start items-center text-center md:text-start md:flex-row gap-6 py-[20px]"
+            >
               <div className="flex-shrink-0 w-12 h-12">
-                <img
+                <Image
                   src={offer.image.src}
                   alt={offer.title}
-                  className="w-full h-full"
+                  width={48}
+                  height={48}
+                  className="w-full h-full object-cover"
                 />
               </div>
+
               <div>
                 <h3 className="text-[32px] leading-[42px] font-semibold">
                   {offer.title}

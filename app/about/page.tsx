@@ -85,7 +85,7 @@ export default async function Page() {
           <Image
             src={Team}
             alt="storyImage"
-            className="mx-auto rounded-3xl border-[3px] border-white  "
+            className="mx-auto rounded-3xl border-[3px] border-white "
           ></Image>
           {/* <img className=" object-cover rounded-3xl border-[3px] border-white" src="https://res.cloudinary.com/ddmanxpsb/image/upload/v1730787467/About_Us_dzqwdx.png" alt="storyImage" /> */}
         </div>
