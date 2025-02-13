@@ -61,18 +61,6 @@ interface Service {
 export default async function Page() {
   let services: Service[] | null = null;
   try {
-    // const response = await axios.get(`${backendUrl}/api/v1/web/services`, {
-    //   headers: {
-    //     "Cache-Control": "public, max-age=60", // This sets a 5-minute cache time
-    //   },
-    // });
-    // // console.log("services links ==== ", response.data);
-    // if (response.data.data) {
-    //   services = response.data.data;
-    // } else {
-    //   console.error("Failed to fetch Services data:", response.statusText);
-    // }
-
     const response = await fetch(`${backendUrl}/api/v1/web/services`, {
       next: {
         revalidate: 60 * 5,
@@ -84,7 +72,6 @@ export default async function Page() {
 
     const data = await response.json();
     services = data.data;
-    // console.log('services ===== ', services)
   } catch (error) {
     console.log("Error fetching Services Data:", error);
   }
@@ -103,7 +90,7 @@ export default async function Page() {
             alt="About Picture"
             width={1920}
             height={650}
-            className="min-h-screen md:min-h-[650px] max-h-[650px] w-full object-fill"
+            className="min-h-screen md:min-h-[650px] max-h-[650px] w-full object-cover"
           />
         </div>
         <div
@@ -189,6 +176,7 @@ export default async function Page() {
                 src={picture}
                 alt="Hands typing on keyboard"
                 fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 className="object-cover"
               />
             </div>

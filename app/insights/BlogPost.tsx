@@ -124,23 +124,25 @@ const BlogPosts = ({ post, category }: BlogPostsProps) => {
           <Link href={`insights/${currentPosts[0].slug}`}>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-5 py-8">
               <div className="left rounded-3xl overflow-hidden relative">
-                {/* <Image
-                  src={currentPosts[0].blogImage}
-                  alt={currentPosts[0].blogTitle}
-                  width={600}
-                  height={300}
-                  layout="responsive"
-                  className="max-h-[400px] object-cover"
-                /> */}
-                <Image
+              <Image
                   src={currentPosts[0].blogImage}
                   alt={currentPosts[0].blogTitle}
                   width={682}
                   height={431}
-                  className="max-h-[431px] object-cover"
-                  style={{ width: 'auto', height: 'auto' }}
-                  loading="lazy"
+                  className="max-h-[400px] object-cover"
                 />
+
+                
+                {/* <Image
+                  src={currentPosts[0].blogImage}
+                  alt={currentPosts[0].blogTitle}
+                  width={682}
+                  height={431}
+                  fill
+                  // className="max-h-[431px] object-cover"
+                  style={{ width: 'auto', height: 'auto',  }}
+                  loading="lazy"
+                /> */}
 
                 <span className="absolute top-6 left-6 bg-white py-[10px] px-[16px] rounded-[8px]">
                   FEATURED

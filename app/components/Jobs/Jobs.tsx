@@ -2,30 +2,9 @@ import { MapPin, Clock } from "lucide-react";
 import RightArrow from "@/public/RightArrow.svg";
 import Link from "next/link";
 import Image from "next/image";
-// import axios from "axios";
+
 import { backendUrl } from "@/app/constants/constants";
 
-// interface JobListing {
-//     title: string;
-//     location: string;
-//     type: string;
-//     applyLink: string;
-// }
-
-// const jobListings: JobListing[] = [
-//     {
-//         title: "Data Engineer",
-//         location: "Houston, New York",
-//         type: "Full-Time",
-//         applyLink: "/",
-//     },
-//     {
-//         title: "Business Analyst",
-//         location: "Houston, New York",
-//         type: "Full-Time",
-//         applyLink: "/",
-//     },
-// ];
 interface Job {
   title: string;
   type: string;
@@ -40,12 +19,6 @@ interface Job {
 const Jobs = async () => {
   let jobs: Job[] | null = null;
   try {
-    // const response = await axios.get(`${backendUrl}/api/v1/jobs`);
-    // if (response.data.data) {
-    //   jobs = response.data.data.reverse();
-    // } else {
-    //   console.error("Failed to fetch jobs data:", response.statusText);
-    // }
     const response = await fetch(`${backendUrl}/api/v1/jobs`, {
       next: {
         revalidate: 60 * 5,
@@ -62,19 +35,53 @@ const Jobs = async () => {
   }
   return (
     <>
-      <section className="py-12 bg-[#EDF3FF] rounded-3xl">
+      <section className="py-12 lg:pt-5 bg-[#EDF3FF] rounded-3xl ">
         <div className="relative">
-          <img
+          {/* <img
             src="https://res.cloudinary.com/ddmanxpsb/image/upload/v1730727057/Vector_2_kn8ozn.png"
             alt=""
             className="absolute left-0"
-          />
-          <img
+          /> */}
+
+          {/* <Image
+            src="https://res.cloudinary.com/ddmanxpsb/image/upload/v1730727057/Vector_2_kn8ozn.png"
+            alt=""
+            className="absolute left-0"
+            height={100}
+            width={100}
+          /> */}
+
+          {/* <img
             src="https://res.cloudinary.com/ddmanxpsb/image/upload/v1730727056/Vector_3_tepnz4.png"
             alt=""
             className="absolute right-0"
+          /> */}
+
+          {/* <Image
+            src="https://res.cloudinary.com/ddmanxpsb/image/upload/v1730727056/Vector_3_tepnz4.png"
+            alt=""
+            width={100} // Adjust to the actual size
+            height={100}
+            className="absolute right-0"
+          /> */}
+        </div>
+
+        <div className="flex justify-between relative">
+          <Image
+            src="/about/job-left-image.png"
+            alt=""
+            width={200}
+            height={200}
+            className=""
+          />
+          <Image
+            src="/about/job-right-image.png"
+            alt=""
+            width={200}
+            height={200}
           />
         </div>
+
         <h3 className="text-2xl md:text-3xl lg:text-[40px] font-semibold text-[#000915] text-center">
           This Could be Your Job
         </h3>

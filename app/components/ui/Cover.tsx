@@ -15,7 +15,7 @@ const Cover: React.FC<CoverProps> = ({
   description,
 }) => {
   return (
-    <div className="relative min-h-screen md:min-h-[650px]cw">
+    <div className="relative min-h-screen md:min-h-[650p]">
       {/* Background Image */}
       <div>
         <Image

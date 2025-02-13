@@ -8,16 +8,6 @@ export default async function Page() {
   // Blog post Data Fatching
   let post = null;
   try {
-    // const response = await axios.get(`${backendUrl}/api/v1/web/blogs`, {
-    //   headers: {
-    //     "Cache-Control": "public, max-age=10", // 60*5=300 Second This sets a 5-minute cache time
-    //   },
-    // });
-    // if (response.data.data) {
-    //   post = response.data.data.reverse();
-    // } else {
-    //   console.error("Failed to fetch blog data:", response.statusText);
-    // }
     const response = await fetch(`${backendUrl}/api/v1/web/blogs`, {
       next: {
         revalidate: 60 * 5,
@@ -35,19 +25,6 @@ export default async function Page() {
   // Category Fatching
   let category = null;
   try {
-    // const response = await axios.get(`${backendUrl}/api/v1/web/services`, {
-    //   headers: {
-    //     "Cache-Control": "public, max-age=10", // 60*5=300 Second This sets a 5-minute cache time
-    //   },
-    // });
-    // if (response.data.data) {
-    //   interface CategoryItem {
-    //     title: string; // Add other properties if needed
-    //   }
-    //   category = response.data.data.map((item: CategoryItem) => item.title);
-    // } else {
-    //   console.error("Failed to fetch category data:", response.statusText);
-    // }
     const response = await fetch(`${backendUrl}/api/v1/web/services`, {
       next: {
         revalidate: 60 * 5,
