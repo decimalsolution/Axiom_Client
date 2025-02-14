@@ -72,13 +72,14 @@ const Jobs = async () => {
             alt=""
             width={200}
             height={200}
-            className=""
+            style={{ width: "auto", height: "auto" }}
           />
           <Image
             src="/about/job-right-image.png"
             alt=""
             width={200}
             height={200}
+            style={{ width: "auto", height: "auto" }}
           />
         </div>
 

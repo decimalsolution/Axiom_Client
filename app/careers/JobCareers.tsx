@@ -20,11 +20,8 @@ const JobCareer = async () => {
   let jobs: Job[] | null = null;
   try {
     const response = await fetch(`${backendUrl}/api/v1/jobs`, {
-      // headers: {
-      //   "Cache-Control": "public, max-age=10", // 60*5=300 Second This sets a 5-minute cache time
-      // },
       next: {
-        revalidate: 60 * 5,
+        revalidate: 300,
       },
     });
     if (!response.ok) {
@@ -34,12 +31,6 @@ const JobCareer = async () => {
     const data = await response.json();
     jobs = data.data;
 
-    // console.log("jobs ===== ", response.data.data);
-    // if (response.data.data) {
-    //   jobs = response.data.data.reverse();
-    // } else {
-    //   console.error("Failed to fetch jobs data:", response.statusText);
-    // }
   } catch (error) {
     console.log("Error fetching jobs data:", error);
   }

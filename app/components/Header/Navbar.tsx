@@ -186,8 +186,8 @@ const Navbar = () => {
                 <Image
                   src={servicespic}
                   alt="Services"
-                  width={800} // Adjust this based on actual size
-                  height={450} // Maintain aspect ratio
+                  width={800}
+                  height={450}
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className="group-hover:scale-110 duration-300"
                 />
