@@ -88,9 +88,9 @@ export default async function Page() {
           <Image
             src={cover}
             alt="About Picture"
-            width={1920}
-            height={650}
-            className="min-h-screen md:min-h-[650px] max-h-[650px] w-full object-cover"
+            // fill
+            className="object-cover"
+            sizes="100vw"
           />
         </div>
         <div

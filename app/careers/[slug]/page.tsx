@@ -6,21 +6,22 @@ import time from "@/public/careers/job/time.svg";
 import ApplyBox from "./ApplyBox";
 import Loading from "@/app/loading";
 
-interface Params {
+interface Job {
+  title: string;
+  location: string;
+  type: string;
+  description: string;
+}
+
+interface PageProps {
   params: Promise<{
     slug: string;
   }>;
 }
-export default async function page({ params }: Params) {
+
+export default async function Page({ params }: PageProps) {
   const { slug } = await params;
 
-  // let post: Post | null = null;
-  interface Job {
-    title: string;
-    location: string;
-    type: string;
-    description: string;
-  }
   let job: Job | null = null;
   try {
     const response = await fetch(`${backendUrl}/api/v1/web/jobs/${slug}`, {
@@ -39,9 +40,10 @@ export default async function page({ params }: Params) {
   if (!job) {
     return <Loading />;
   }
+  
   return (
     <main className="container mx-auto py-5 px-5 mt-[167px] grid lg:grid-cols-[60%,40%] gap-8 space-y-2 lg:space-y-0">
-      <div className="  ">
+      <div className="">
         <Link
           href="/careers"
           className="text-[var(--Blue-Color)] text-lg flex items-center gap-x-2"
@@ -63,29 +65,25 @@ export default async function page({ params }: Params) {
           Back to Careers
         </Link>
         <h2 className="text-[#1E1E1E] text-[44px] leading-[60px] font-semibold mb-[15px] mt-[20px] min-h-[60px] font-sans">
-          {" "}
-          {job ? job.title : "Loading..."}
+          {job.title}
         </h2>
         <div className="flex gap-x-10 items-center text-lg font-semibold">
           <div className="flex items-center gap-x-[10px]">
-            <Image src={location} alt="hhy"></Image>
-            <span className="">{job.location} </span>
+            <Image src={location} alt="Location icon"></Image>
+            <span>{job.location}</span>
           </div>
           <div className="flex items-center gap-x-[10px]">
-            <Image src={time} alt="hhy"></Image>
-            <span className="">{job.type} </span>
+            <Image src={time} alt="Job type icon"></Image>
+            <span>{job.type}</span>
           </div>
         </div>
         <div
           className="text-gray-500 mt-5 post-content"
           dangerouslySetInnerHTML={{
-            __html: job.description
-              ? job.description
-              : "Description not found...",
+            __html: job.description || "Description not found..."
           }}
         ></div>
       </div>
-      {/* <div className="bg-red-200">ggg</div> */}
       <ApplyBox />
     </main>
   );

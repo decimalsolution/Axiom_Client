@@ -21,7 +21,8 @@ const Hero = () => {
             muted
             playsInline
             preload="auto"
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover will-change-transform"
+            style={{ objectFit: "cover", transform: "translateZ(0)" }}
           />
         </div>
         <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-black to-transparent opacity-85"></div>

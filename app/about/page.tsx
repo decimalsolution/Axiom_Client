@@ -111,24 +111,13 @@ export default async function Page() {
             teamMembers.map((member, index) => (
               <div key={index} className="space-y-[30px] px-4 md:px-0 lg:px-0">
                 <div className="relative h-[500px] md:h-[500px] lg:[400px] xl:h-[432px] overflow-hidden">
-                  {/* <img src={member.image} alt={member.name} className="rounded-3xl" /> */}
-                  {/* <Image
-                    src={member.teamMemberImage}
-                    alt={member.teamMemberName}
-                    objectFit="cover"
-                    // layout="fill"
-                    fill
-                    className="rounded-3xl"
-                  /> */}
-
                   <Image
                     src={member.teamMemberImage}
                     alt={member.teamMemberName}
-                    // fill
                     width={338}
                     height={532}
                     style={{ objectFit: "cover" }}
-                    className="h-[532px] w-[338px] rounded-3xl"
+                    className="h-full w-full rounded-3xl"
                   />
 
                   <Link
@@ -141,11 +130,10 @@ export default async function Page() {
                     rel="noopener noreferrer"
                     className="absolute bottom-4 right-4"
                   >
-                    <Image src={Linkedin} alt="Right Arrow" className="" />
+                    <Image src={Linkedin} alt="LinkedIn" className="" />
                   </Link>
-
-                  {/* <Linkedin className="w-6 h-6 text-[#007EBB] mx-auto mt-2" /> */}
                 </div>
+
                 <div className="space-y-2 overflow-hidden">
                   <h3 className="text-[#1E1E1E] font-semibold text-[26px]">
                     {member.teamMemberName}

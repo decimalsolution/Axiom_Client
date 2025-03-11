@@ -129,7 +129,10 @@ const Footer = () => {
           </div>
 
           {/* Bottom Section */}
-          <div className="flex flex-col lg:flex-row md:justify-between flex-wrap items-center gap-10 lg:gap-0 border-y border-gray-800 py-8">
+          <div
+            className="flex flex-col justify-start md:justify-between lg:flex-row flex-wrap lg:items-center 
+          gap-10 lg:gap-0 border-y border-gray-800 py-8 lg:px-[50px] md:px-0 px-[50px]"
+          >
             {/* Logo */}
             <Link href="/" className="text-2xl font-bold">
               <Image
@@ -143,12 +146,12 @@ const Footer = () => {
             </Link>
 
             {/* Social Media Icons */}
-            <div className="flex justify-center items-center gap-6 ">
+            <div className="flex lg:justify-center items-center gap-6 ">
               <Link
                 href={socialMedia.facebook}
                 aria-label="Facebook"
                 className="hover:text-blue-400 transition-colors"
-                onClick={(e) => e.preventDefault()} 
+                onClick={(e) => e.preventDefault()}
               >
                 <Facebook size={26} />
               </Link>
@@ -170,25 +173,21 @@ const Footer = () => {
                 href={socialMedia.youtube}
                 aria-label="Youtube"
                 className="hover:text-blue-400 transition-colors"
-                onClick={(e) => e.preventDefault()} 
+                onClick={(e) => e.preventDefault()}
               >
                 <Youtube size={26} />
               </Link>
-              {/* <Link
-                href={socialMedia.facebook}
-                aria-label="Dribbble"
-                className="hover:text-blue-400 transition-colors"
-              >
-                <Dribbble size={26} />
-              </Link> */}
             </div>
 
-            <div></div>
+            {/* <div></div> */}
           </div>
 
           {/* Copyright and Links */}
-          <div className="mt-8 flex flex-col lg:flex-row lg:items-center md:items-center md:justify-between text-sm text-gray-400">
-            <div className="flex flex-col-reverse md:flex-row lg:flex-row gap-4 mt-4 lg:mt-0 text-center">
+          <div
+            className="mt-8 flex flex-col lg:flex-row lg:items-center md:items-center md:justify-between text-sm 
+          px-10"
+          >
+            <div className="flex flex-row justify-between md:flex-row lg:flex-row gap-4 mt-4 lg:mt-0">
               <p className="mt-0 lg:mt-0 lg:inline-block hidden">
                 Copyright© 2024 Axiom, All Rights Reserved.
               </p>
@@ -200,18 +199,20 @@ const Footer = () => {
                 <Link
                   key={index}
                   href={item.link}
-                  className="hover:text-white transition-colors underline flew underline-offset-2"
+                  className="transition-colors flew underline-offset-2 text-[18px] lg:text-sm leading-[23.81px] font-medium lg:font-normal"
                 >
                   {item.label}
                 </Link>
               ))}
             </div>
-            <p className="mt-4 lg:mt-0 text-center">
-              Agency Partner Interactive | Web Design & Development Agency
-            </p>
-            <p className="mt-4 lg:mt-0 inline-block lg:hidden text-center">
-              Copyright© 2024 Axiom, All Rights Reserved
-            </p>
+            <div className="flex flex-col-reverse text-[14px] leading-[24px] font-normal">
+              <p className="mt-4 lg:mt-0 text-center">
+                Agency Partner Interactive | Web Design & Development Agency
+              </p>
+              <p className="mt-4 lg:mt-0 inline-block lg:hidden text-center">
+                Copyright© 2024 Axiom, All Rights Reserved
+              </p>
+            </div>
           </div>
         </div>
       </div>
