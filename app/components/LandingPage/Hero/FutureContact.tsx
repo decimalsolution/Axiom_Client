@@ -45,6 +45,7 @@ export default function HeroSection() {
           <Button href="/about" value="Learn More" className="mt-5" />
         </div>
       </section>
+
     </>
   );
 }

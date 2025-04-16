@@ -50,9 +50,8 @@ const Hero = () => {
           >
             {/* Axiom is your strategic partner, delivering tailored tech solutions
             to boost efficiency, foster innovation, and drive long-term success. */}
-            Axiom is your strategic partner, delivering tailored tech solutions
-            to boost efficiency, foster innovation, and drive sustainable
-            success.
+            Axiom is your strategic partner, delivering tailored tech solutions to boost efficiency, foster innovation,
+            and drive sustainable success.
           </motion.p>
 
           <motion.div
@@ -73,7 +72,7 @@ const Hero = () => {
         <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 text-white text-center hidden lg:inline-block">
           <p className="text-sm mb-5">Scroll to Explore</p>
           <Link href="#About">
-            {/* <Image src="https://res.cloudinary.com/ddmanxpsb/image/upload/v1730135026/Group_4_1_fpbhf3.png" width={72} height={72} alt="Axiom Logo" className="mx-auto"></Image> */}
+
             <Image
               src={scroll}
               width={72}
