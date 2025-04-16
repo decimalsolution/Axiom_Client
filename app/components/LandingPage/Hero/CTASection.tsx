@@ -39,16 +39,18 @@ export default function AxiomCTASection() {
               className="text-[32px] leading-[42px] font-semibold md:text-3xl lg:text-4xl lg:font-bold text-gray-900 mb-4 md:pr-5
             lg:text-start"
             >
-              Discover Axiom: Your Gateway to Tailored Software Solutions
+              Why AXIOM?
             </h2>
             {/* <h2 className="text-4xl xl:text-[44px] xl:leading-[60px] font-semibold text-gray-900 mb-10 md:pr-5">
               Discover Axiom: Your Gateway to Tailored Software Solutions
             </h2> */}
             <p className="text-[18px] leading-[30px] text-[#454545] mb-10 md:pr-7">
-              Unleash the power of innovation with Axiom, where your vision
-              becomes reality. Our bespoke software solutions are designed to
-              meet your unique needs, driving efficiency and success. Ready to
-              elevate your business? Contact us today!
+              Axiom doesn’t just deliver code; we deliver confidence. Here’s what makes us the right partner for your
+              vision; <br />
+              &#8594; <b> Transparent Pricing, </b> No Hidden Fees <br />
+              &#8594; Ongoing Support, <b>Always Here </b> <br />
+              &#8594; <b>Built to Scale </b> Effortlessly <br />
+              &#8594; Direct <b>Client-Team Communication </b> <br />
             </p>
             {/* <p className="text-lg leading-[30px] text-[#454545] mb-10 md:pr-7">
               Unleash the power of innovation with Axiom, where your vision
@@ -78,7 +80,7 @@ export default function AxiomCTASection() {
               alt="Axiom software dashboard"
               fill
               style={{ objectFit: "cover" }}
-              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" 
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
               className=" "
             />
           </div>
@@ -87,8 +89,12 @@ export default function AxiomCTASection() {
 
       <section className="py-16 bg-white" ref={ref}>
         <div className="container mx-auto px-4">
+          <h2 className="text-[32px] leading-[42px] md:text-3xl lg:text-4xl font-bold text-gray-900 mb-4 md:pr-5 lg:text-start">
+            Our Tech Stack Behind Every Scalable Solution
+          </h2>
+
+          {/* stats and content section  */}
           <div className="grid lg:grid-cols-2 gap-12 items-start">
-            {/* Stats */}
             <div className="bg-blue-50/50 p-8 rounded-3xl space-y-4">
               {stats.map((stat, index) => (
                 <div key={stat.name} className="relative">
@@ -96,17 +102,11 @@ export default function AxiomCTASection() {
                     <motion.div
                       className="absolute top-0 left-0 h-full bg-gradient-to-r from-white to-blue-500 rounded-r-full"
                       initial={{ width: 200 }}
-                      animate={
-                        isInView
-                          ? { width: `${stat.percentage}%` }
-                          : { width: 200 }
-                      }
+                      animate={isInView ? { width: `${stat.percentage}%` } : { width: 200 }}
                       transition={{ duration: 1, delay: index * 0.2 }}
                     >
                       <div className="absolute inset-0 flex items-center justify-between px-4">
-                        <span className="text-gray-800 font-semibold z-10">
-                          {stat.name}
-                        </span>
+                        <span className="text-gray-800 font-semibold z-10">{stat.name}</span>
                         <span className="bg-white text-sm font-semibold text-blue-600 rounded-full px-3 py-1 shadow-sm z-10">
                           {stat.percentage}%
                         </span>
@@ -117,7 +117,6 @@ export default function AxiomCTASection() {
               ))}
             </div>
 
-            {/* Content */}
             {/* <div className="space-y-6 md:px-5">
               <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold leading-tight"> */}
             <div
@@ -131,11 +130,9 @@ export default function AxiomCTASection() {
                 Axiom: Excellence Across Every Solution
               </h2> */}
               <p className="text-gray-600 text-[18px] leading-[30px] pb-10 lg:pb-4 lg:text-start">
-                Axiom offers exceptional services backed by proven expertise:
-                Digital Solutions (87%), Web & App Development (91%), DevOps
-                (90%), Cybersecurity (89%), and Business Process Outsourcing
-                (95%). We simplify complexities and empower growth at every
-                step.
+                Axiom offers exceptional services backed by proven expertise: Digital Solutions (87%), Web & App
+                Development (91%), DevOps (90%), Cybersecurity (89%), and Business Process Outsourcing (95%). We
+                simplify complexities and empower growth at every step.
               </p>
               <Button
                 href="/contact"

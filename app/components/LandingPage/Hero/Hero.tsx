@@ -38,9 +38,9 @@ const Hero = () => {
             transition={{ duration: 0.6, ease: "easeInOut" }}
             className="text-4xl sm:text-5xl md:text-[66px] md:leading-[92px] font-semibold text-white mb-10 "
           >
-            Revolutionize Your
+            Your Anytime, Anywhere
             <br className="md:inline-block hidden" />
-            Operations with Axiom
+            Digital Transformation Partner
           </motion.h1>
           <motion.p
             initial={{ y: 100, opacity: 0 }}
@@ -50,9 +50,9 @@ const Hero = () => {
           >
             {/* Axiom is your strategic partner, delivering tailored tech solutions
             to boost efficiency, foster innovation, and drive long-term success. */}
-            Axiom is your strategic partner, delivering tailored tech solutions
-            to boost efficiency, foster innovation, and drive sustainable
-            success.
+            You can rely on Axiom as a strategic development partner since they provide 
+            customized technology solutions
+            that increase productivity, foster innovation, and propel long-term success.
           </motion.p>
 
           <motion.div

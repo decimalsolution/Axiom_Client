@@ -39,9 +39,9 @@ export default function Industries() {
   return (
     <div className="bg-[#EDF1FA] ">
       <div className="custom-container mx-auto px-4 py-16 md:py-24 border-b border-[#BDCEF2] space-y-10">
-        <div className="text-2xl font-semibold text-center text-[var(--Dark-Gray-Color)] ">
-          We are Partnering with Businesses Across Diverse Sectors
-        </div>
+        <h2 className="text-2xl font-semibold text-center text-[var(--Dark-Gray-Color)] ">
+          Trusted Partner Across the Industries We’ve Successfully Served
+        </h2>
         <div className="relative overflow-hidden  flex items-center  ">
           {/* Fade Effect on both Sides */}
           <div className="absolute top-0 left-0 h-full w-16  bg-gradient-to-r from-[#EDF1FA] to-transparent z-10"></div>

@@ -2,6 +2,7 @@ import { backendUrl } from "../../constants/constants";
 import { getLink } from "@/app/services/getLink";
 import LearnMore from "../ui/Learn More/LearnMore";
 import Image from "next/image";
+import axiosInstance from "@/lib/axios";
 
 interface Service {
   title: string;
@@ -11,66 +12,55 @@ interface Service {
   coverImage: string;
   link?: string;
 }
+
 export default async function Services() {
   let services: Service[] | null = null;
   try {
-    const response = await fetch(`${backendUrl}/api/v1/service`, {
+
+    const response = await fetch(`${backendUrl}/service`, {
       next: {
         revalidate: 300,
       },
     });
+    
     if (!response.ok) {
       console.error("Failed to fetch services data:", response.statusText);
     }
-
+    console.log("responserw : ", response);
     const data = await response.json();
+    console.log("dadasdasdasd : ", data);
     services = data.data;
   } catch (error) {
     console.log("Error fetching Services Data:", error);
   }
 
   if (!services) {
-    return (
-      <div className="text-center text-white text-2xl py-10 bg-red-300">
-        Loading...
-      </div>
-    );
+    return <div className="text-center text-white text-2xl py-10 bg-red-300">Loading...</div>;
   }
+
   return (
     <section className="service-gradient">
       <div className="container mx-auto px-4 py-24 flex flex-col justify-center items-center">
-        <h2 className="text-[var(--Blue-Color)] text-sm font-semibold tracking-wide uppercase mb-4">
-          SERVICES
-        </h2>
-        <h3
+        <h2 className="text-[var(--Blue-Color)] text-xl font-semibold tracking-wide uppercase mb-4">SERVICES</h2>
+        <p
           className="text-[28px] leading-[42px] lg:text-[44px] lg:leading-[60px] mb-12 font-semibold
          text-white text-center mx-0"
         >
-          Provides Custom <br className="md:hidden" /> Software For Optimized{" "}
-          <br className="hidden lg:inline-block md:flex" /> Processes,
-          Innovation, <br className="md:hidden" /> and Growth.
-        </h3>
+           Custom Software Solutions <br className="" /> To Solve Your Business Challenges{" "}
+          {/* <br className="hidden lg:inline-block md:flex" /> Processes, Innovation, <br className="md:hidden" /> and
+          Growth. */}
+        </p>
         <div className="services">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[30px]">
             {services.map((service, index) => (
               <div
                 key={index}
                 className={`relative overflow-hidden p-8 text-white rounded-[20px] shadow-lg min-h-[424px] box-gradient group
-                                ${
-                                  [2, 5, 8].includes(index)
-                                    ? "md:col-span-2"
-                                    : ""
-                                } 
-                                ${
-                                  [2, 3, 8].includes(index)
-                                    ? "lg:col-span-2"
-                                    : ""
-                                } 
+                                ${[2, 5, 8].includes(index) ? "md:col-span-2" : ""} 
+                                ${[2, 3, 8].includes(index) ? "lg:col-span-2" : ""} 
                                 ${index === 5 ? "lg:col-span-1" : ""}`}
               >
-                <h4 className="text-[26px] leading-[34px] font-bold">
-                  {service.title}
-                </h4>
+                <h3 className="text-[26px] leading-[34px] font-bold">{service.title}</h3>
                 <p className="text-[var(--Gray-Color)] text-base mt-7 font-normal text-[17px] leading-[28px]">
                   {service.shortDescription}
                 </p>
@@ -95,7 +85,6 @@ export default async function Services() {
                     alt={service.title}
                     className="w-[256px] h-[160px] group-hover:scale-125 group-hover:translate-x-12 group-hover:translate-y-10 duration-500
                     object-contain"
-
                     width={300}
                     height={200}
                   />
