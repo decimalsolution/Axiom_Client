@@ -106,14 +106,15 @@ export default function Page() {
                     href={project.link as string}
                     className="group block relative overflow-hidden border-2 border-blue-950 shadow-lg hover:shadow-xl transition"
                   >
-                    <Image
+                    {/* <Image
                       src={project.coverImage as string}
                       alt={project.title as string}
                       width={500}
                       height={300}
                       layout="intrinsic"
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
+                    /> */}
+                    <img src={project.coverImage as string} alt={project.title as string} className="object-cover group-hover:scale-105 transition-transform duration-300" />
                     <div className="absolute bottom-0 left-0 right-0 bg-black bg-opacity-60 text-white p-4">
                       <h3 className="text-lg font-semibold">{project.title}</h3>
                       <p className="text-sm line-clamp-2">{project.shortDescription}</p>
