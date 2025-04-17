@@ -38,9 +38,9 @@ const Hero = () => {
             transition={{ duration: 0.6, ease: "easeInOut" }}
             className="text-4xl sm:text-5xl md:text-[66px] md:leading-[92px] font-semibold text-white mb-10 "
           >
-            Revolutionize Your
+            Your Anytime, Anywhere
             <br className="md:inline-block hidden" />
-            Operations with Axiom
+            Digital Transformation Partner
           </motion.h1>
           <motion.p
             initial={{ y: 100, opacity: 0 }}
@@ -50,9 +50,8 @@ const Hero = () => {
           >
             {/* Axiom is your strategic partner, delivering tailored tech solutions
             to boost efficiency, foster innovation, and drive long-term success. */}
-            Axiom is your strategic partner, delivering tailored tech solutions
-            to boost efficiency, foster innovation, and drive sustainable
-            success.
+            You can rely on Axiom as a strategic development partner since they provide customized technology solutions
+            that increase productivity, foster innovation, and propel long-term success.
           </motion.p>
 
           <motion.div
@@ -62,7 +61,7 @@ const Hero = () => {
             className=""
           >
             <Button
-              href="/contact"
+              href="/contact#calendly"
               value="Book a Call"
               // className="mt-5"
             />
@@ -73,7 +72,6 @@ const Hero = () => {
         <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 text-white text-center hidden lg:inline-block">
           <p className="text-sm mb-5">Scroll to Explore</p>
           <Link href="#About">
-            {/* <Image src="https://res.cloudinary.com/ddmanxpsb/image/upload/v1730135026/Group_4_1_fpbhf3.png" width={72} height={72} alt="Axiom Logo" className="mx-auto"></Image> */}
             <Image
               src={scroll}
               width={72}

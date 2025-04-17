@@ -33,7 +33,7 @@ const PostView = async ({ params }: Params) => {
   //  For Current Blog Post from the backend
   let post: Post | null = null;
   try {
-    const response = await fetch(`${backendUrl}/api/v1/web/blogs/${slug}`, {
+    const response = await fetch(`${backendUrl}/web/blogs/${slug}`, {
       next: {
         revalidate: 60 * 5,
       },
@@ -51,7 +51,7 @@ const PostView = async ({ params }: Params) => {
   // For Related Blog Post from the backend
   let relatedpost: Post[] = [];
   try {
-    const response = await fetch(`${backendUrl}/api/v1/blog`, {
+    const response = await fetch(`${backendUrl}/blog`, {
       next: {
         revalidate: 60 * 5,
       },

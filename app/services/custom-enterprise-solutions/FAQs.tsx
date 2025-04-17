@@ -48,7 +48,7 @@ const FAQs = () => {
             your vision to life with expert guidance and support from Axiom!
           </p>
           <Link
-            href="/contact"
+            href="/contact#calendly"
             className="bg-[var(--Blue-Color)] text-lg text-white font-medium py-5 px-6 rounded-md hover:bg-[#011633] transition-colors duration-300"
           >
             Book a Call

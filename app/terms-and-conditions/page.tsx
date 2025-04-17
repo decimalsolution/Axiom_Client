@@ -10,7 +10,7 @@ const page = async () => {
 
   let post: Post | null = null;
   try {
-    const response = await fetch(`${backendUrl}/api/v1/terms-and-conditions`, {
+    const response = await fetch(`${backendUrl}/terms-and-conditions`, {
       next: {
         revalidate: 60 * 5,
       },

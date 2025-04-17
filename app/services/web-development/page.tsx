@@ -271,7 +271,7 @@ export default function Page() {
               </span>
             </h3>
             <Link
-              href="/contact"
+              href="/contact#calendly"
               className="bg-[var(--Blue-Color)] text-lg text-white font-medium py-5 px-6 rounded-md
                hover:bg-[#011633] transition-colors duration-300 hidden md:inline-block"
             >
@@ -291,7 +291,7 @@ export default function Page() {
               websites that not only look stunning but also perform seamlessly.
             </p>
             <Link
-              href="/contact"
+              href="/contact#calendly"
               className="bg-[var(--Blue-Color)] text-lg text-white font-medium py-5 px-6 rounded-md
                hover:bg-[#011633] transition-colors duration-300 md:hidden inline-block"
             >

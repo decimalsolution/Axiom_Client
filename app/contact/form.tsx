@@ -94,7 +94,7 @@ const Form: React.FC<FormProps> = ({ onFormSuccess }) => {
 
     try {
       setLoading(true);
-      const response = await axios.post(`${backendUrl}/api/v1/quote`, formData);
+      const response = await axios.post(`${backendUrl}/quote`, formData);
 
       if (response.status === 201) {
         setLoading(false);
