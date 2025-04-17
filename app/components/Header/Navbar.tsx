@@ -43,6 +43,7 @@ const Navbar = () => {
     "/about",
     "/careers",
     "/insights",
+    "/portfolio",
     "/",
     "/contact",
     "/",
