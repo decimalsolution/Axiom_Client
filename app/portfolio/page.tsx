@@ -80,13 +80,13 @@ export default function Page() {
       />
       <main className="px-4 md:px-8 lg:px-16 py-8">
         {/* Category Filter Row */}
-        <div className="flex justify-center space-x-6 mb-8">
+        <div className="flex justify-center space-x-6 mb-8 flex-wrap">
           {categories.map((category) => (
             <button
               key={category}
               className={`px-4 py-2 text-lg font-semibold transition-colors duration-300
                 ${selectedCategory === category ? "bg-orange-700 text-white" : "bg-gray-200 text-black"}
-                hover:bg-orange-500 hover:text-white rounded`}
+                hover:bg-orange-500 hover:text-white rounded mb-2`}
               onClick={() => handleCategoryClick(category)}
             >
               {category}
@@ -102,16 +102,9 @@ export default function Page() {
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
               {filteredProjects.map((project, index) => (
                 <section key={index} className="mb-12">
-                  {/* Only display category title when it's not "All" */}
-                  {selectedCategory !== "All" && (
-                    <div className="text-center mb-4">
-                      <h2 className="text-2xl font-bold">{project.category?.title}</h2>
-                    </div>
-                  )}
                   <Link
-                    key={index}
                     href={project.link as string}
-                    className="group block relative overflow-hidden border-2 border-orange-700 shadow-lg hover:shadow-xl transition"
+                    className="group block relative overflow-hidden border-2 border-blue-950 shadow-lg hover:shadow-xl transition"
                   >
                     <Image
                       src={project.coverImage as string}
