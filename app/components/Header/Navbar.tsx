@@ -51,8 +51,7 @@ const Navbar = () => {
   ];
 
   // Check if the current route is allowed or starts with '/services'
-  const Light =
-    allowedRoutes.includes(pathname) || pathname.startsWith("/services");
+  const Light = allowedRoutes.includes(pathname) || pathname.startsWith("/services");
 
   const handleClickOutside = (event: MouseEvent) => {
     if (navRef.current && !navRef.current.contains(event.target as Node)) {
@@ -79,9 +78,7 @@ const Navbar = () => {
         <div className="flex items-center justify-between container px-5 mx-auto h-20">
           <Link href="/" className="text-2xl font-bold">
             <Image
-              src={
-                Light ? "/Logo/whitetextlogo.png" : "/Logo/blacktextlogo.png"
-              }
+              src={Light ? "/Logo/whitetextlogo.png" : "/Logo/blacktextlogo.png"}
               width={155}
               height={38}
               alt="Axiom Logo"
@@ -95,11 +92,14 @@ const Navbar = () => {
             }`}
           >
             <li
-              onClick={() => {
-                setServicesMenu(!ServicesMenu);
+              onMouseEnter={() => {
+                setServicesMenu(true); // Open the menu on hover
+              }}
+              onMouseLeave={() => {
+                setServicesMenu(false); // Close the menu when mouse leaves
               }}
               ref={ServicesMenuLiRef}
-              className="hover:hover:text-[var(--Blue-Color)] cursor-pointer py-2 flex items-center"
+              className="hover:text-[var(--Blue-Color)] cursor-pointer py-2 flex items-center"
             >
               Services{" "}
               <ChevronDown
@@ -108,6 +108,7 @@ const Navbar = () => {
                 }`}
               />
             </li>
+
             {NavbarMenu.slice(1).map((item, index) => (
               <li key={index} className=" ">
                 <Link
@@ -137,15 +138,9 @@ const Navbar = () => {
             <button
               aria-label="Mobile Menu"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className={`lg:hidden transition duration-300 ${
-                Light ? "text-white" : "text-black"
-              }`}
+              className={`lg:hidden transition duration-300 ${Light ? "text-white" : "text-black"}`}
             >
-              {isMobileMenuOpen ? (
-                <X className="h-6 w-6" />
-              ) : (
-                <Menu className="h-6 w-6" />
-              )}
+              {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
           </div>
         </div>
@@ -155,9 +150,7 @@ const Navbar = () => {
       <div
         ref={ServicesMenuRef}
         className={`absolute top-20 left-0 right-0 bg-white overflow-hidden transition-all duration-300 ease-in-out z-20 ${
-          ServicesMenu
-            ? "max-h-screen opacity-100 visible"
-            : "max-h-0 opacity-0 invisible"
+          ServicesMenu ? "max-h-screen opacity-100 visible" : "max-h-0 opacity-0 invisible"
         }`}
       >
         <div className="container mx-auto px-4 py-8 grid grid-cols-10 gap-8">
@@ -165,16 +158,9 @@ const Navbar = () => {
           <div className="px-5 col-span-3 ">
             <div className="flex justify-between items-center mb-7">
               <h3 className="text-lg font-bold ">Services</h3>
-              <LearnMore
-                href="/services"
-                value="View All"
-                borderClassName="bg-[var(--Dark-Gray-Color)]"
-              />
+              <LearnMore href="/services" value="View All" borderClassName="bg-[var(--Dark-Gray-Color)]" />
             </div>
-            <Link
-              href="/services"
-              className="inline-block space-y-2 group mb-2"
-            >
+            <Link href="/services" className="inline-block space-y-2 group mb-2">
               <div className="rounded-3xl overflow-hidden">
                 {" "}
                 {/* <Image
@@ -194,11 +180,7 @@ const Navbar = () => {
               </div>
               <p className="font-semibold text-xl">Explore All The Servics</p>
             </Link>
-            <LearnMore
-              href="/services"
-              value="Learn More"
-              borderClassName="bg-[var(--Dark-Gray-Color)]"
-            />
+            <LearnMore href="/services" value="Learn More" borderClassName="bg-[var(--Dark-Gray-Color)]" />
           </div>
 
           {/* Column 2 */}
@@ -207,10 +189,7 @@ const Navbar = () => {
               <div key={index}>
                 <h3 className="text-xl font-bold mb-2 hover:text-[var(--Blue-Color)]">
                   {/* <Link href={getLink(category.title)}>{category.title}</Link> */}
-                  <Link
-                    href={getLink(category.title)}
-                    onClick={() => setServicesMenu(false)}
-                  >
+                  <Link href={getLink(category.title)} onClick={() => setServicesMenu(false)}>
                     {category.title}
                   </Link>
                 </h3>
@@ -241,15 +220,11 @@ const Navbar = () => {
           className={`lg:hidden flex flex-col justify-between ${
             Light ? "bg-white" : "bg-gradient"
           } absolute top-20 left-0 right-0 overflow-hidden transition-all duration-300 ease-in-out z-20 ${
-            isMobileMenuOpen
-              ? "screen-minus-80 opacity-100 visible"
-              : "h-0 opacity-0 invisible"
+            isMobileMenuOpen ? "screen-minus-80 opacity-100 visible" : "h-0 opacity-0 invisible"
           }`}
         >
           <nav
-            className={`container mx-auto  py-4 flex flex-col ${
-              Light ? "text-black" : "text-white"
-            } divide-y-[1px]`}
+            className={`container mx-auto  py-4 flex flex-col ${Light ? "text-black" : "text-white"} divide-y-[1px]`}
           >
             {NavbarMenu.map((item, index) => (
               <div key={index}>
