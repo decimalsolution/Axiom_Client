@@ -16,6 +16,9 @@ const AxiomCTASection = dynamic(
 const FutureContact = dynamic(
   () => import("../components/LandingPage/Hero/FutureContact")
 );
+const WhatIsAxiom = dynamic(
+  () => import("../components/LandingPage/WhatIsAxiom")
+);
 
 const LandingPage = () => {
   return (
@@ -23,6 +26,7 @@ const LandingPage = () => {
       <Hero />
       <About />
       <Services />
+      <WhatIsAxiom />
       <Industries />
       <AxiomValues />
       <AxiomCTASection />

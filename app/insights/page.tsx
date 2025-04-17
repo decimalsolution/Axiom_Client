@@ -8,7 +8,7 @@ export default async function Page() {
   // Blog post Data Fatching
   let post = null;
   try {
-    const response = await fetch(`${backendUrl}/api/v1/web/blogs`, {
+    const response = await fetch(`${backendUrl}/web/blogs`, {
       next: {
         revalidate: 60 * 5,
       },
@@ -19,13 +19,14 @@ export default async function Page() {
 
     const data = await response.json();
     post = data.data;
+    console.log("postt : " , post)
   } catch (error) {
     console.log("Error fetching blog data:", error);
   }
   // Category Fatching
   let category = null;
   try {
-    const response = await fetch(`${backendUrl}/api/v1/web/services`, {
+    const response = await fetch(`${backendUrl}/web/services`, {
       next: {
         revalidate: 60 * 5,
       },

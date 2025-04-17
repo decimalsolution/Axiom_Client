@@ -270,7 +270,7 @@ export default function Page() {
               </span>
             </h3>
             <Link
-              href="/contact"
+              href="/contact#calendly"
               className="bg-[var(--Blue-Color)] text-lg text-white font-medium py-5 px-6 rounded-md hover:bg-[#011633] 
               transition-colors duration-300 md:inline-block lg:inline-block hidden"
             >
@@ -292,7 +292,7 @@ export default function Page() {
           </div>
           <span className="flex justify-center items-center mt-10 md:hidden lg:hidden ">
             <Link
-              href="/contact"
+              href="/contact#calendly"
               className="bg-[var(--Blue-Color)] text-lg text-white font-medium p-5 rounded-md hover:bg-[#011633] 
               transition-colors duration-300 "
             >
@@ -338,7 +338,7 @@ export default function Page() {
                   {service.description}
                 </p>
                 <Link
-                  href="/contact"
+                  href="/contact#calendly"
                   className="inline-flex items-center text-blue-500 hover:text-blue-600 transition-colors"
                 >
                   Book a Call

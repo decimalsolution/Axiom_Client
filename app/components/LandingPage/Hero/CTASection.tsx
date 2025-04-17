@@ -4,7 +4,6 @@ import Link from "next/link";
 import pic from "@/public/CTA/representation.png";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import Button from "@/app/components/ui/Button/Button";
 
 // Import tech icons - using PNG files from the provided paths
 import reactIcon from "@/public/tech/react.png";
@@ -24,6 +23,7 @@ export default function AxiomCTASection() {
   interface Stat {
     name: string;
     percentage: number;
+    color: string;
   }
 
   interface TechIcon {
@@ -39,11 +39,11 @@ export default function AxiomCTASection() {
   }
 
   const stats: Stat[] = [
-    { name: "Digital Solutions", percentage: 87 },
-    { name: "Web & App Development", percentage: 91 },
-    { name: "DevOps Solutions", percentage: 90 },
-    { name: "Cyber Security Solutions", percentage: 89 },
-    { name: "Business Process Outsourcing", percentage: 95 },
+    { name: "Digital Solutions", percentage: 87, color: "#3B82F6" }, // blue-500
+    { name: "Web & App Development", percentage: 91, color: "#2563EB" }, // blue-600
+    { name: "DevOps Solutions", percentage: 90, color: "#1D4ED8" }, // blue-700
+    { name: "Cyber Security Solutions", percentage: 89, color: "#1E40AF" }, // blue-800
+    { name: "Business Process Outsourcing", percentage: 95, color: "#1E3A8A" }, // blue-900
   ];
 
   // Reorganized tech stack icons with better positioning
@@ -88,6 +88,26 @@ export default function AxiomCTASection() {
     }),
   };
 
+  // New circular progress animation
+  const circleVariants = {
+    hidden: (i: number) => ({
+      pathLength: 0,
+      opacity: 0,
+      transition: {
+        pathLength: { delay: i * 0.2, type: "spring", duration: 1.5, bounce: 0 },
+        opacity: { delay: i * 0.2, duration: 0.5 }
+      }
+    }),
+    visible: (i: number) => ({
+      pathLength: 1,
+      opacity: 1,
+      transition: {
+        pathLength: { delay: i * 0.2, type: "spring", duration: 1.5, bounce: 0 },
+        opacity: { delay: i * 0.2, duration: 0.5 }
+      }
+    })
+  };
+
   return (
     <section className="py-16 lg:py-24 px-4 sm:px-6 lg:px-8">
       <div className="container px-4 mx-auto">
@@ -112,7 +132,7 @@ export default function AxiomCTASection() {
               &#8594; Direct <b>Client-Team Communication </b> <br />
             </p>
             <Link
-              href="/contact"
+              href="/contact#calendly"
               className="bg-blue-500 text-white font-semibold py-4 px-8 rounded-md hover:bg-black hover:text-white transition-colors duration-300"
             >
               Book a Call
@@ -235,28 +255,69 @@ export default function AxiomCTASection() {
         </div>
       </section>
 
-      {/* Stats and Content Section */}
-      <div className="grid lg:grid-cols-2 gap-12 items-start">
-        <div className="bg-blue-50/50 p-8 rounded-3xl space-y-4">
-          {stats.map((stat, index) => (
-            <div key={stat.name} className="relative">
-              <div className="h-12 bg-[var(--Gray-Color)] rounded-full">
-                <motion.div
-                  className="absolute top-0 left-0 h-full bg-gradient-to-r from-white to-blue-500 rounded-r-full"
-                  initial={{ width: 200 }}
-                  animate={isInView ? { width: `${stat.percentage}%` } : { width: 200 }}
-                  transition={{ duration: 1, delay: index * 0.2 }}
-                >
-                  <div className="absolute inset-0 flex items-center justify-between px-4">
-                    <span className="text-gray-800 font-semibold z-10">{stat.name}</span>
-                    <span className="bg-white text-sm font-semibold text-blue-600 rounded-full px-3 py-1 shadow-sm z-10">
+      {/* Stats and Content Section - REPLACED WITH CIRCULAR PROGRESS */}
+      <div className="grid lg:grid-cols-2 gap-12 items-start mt-12">
+        {/* Circular Progress Charts */}
+        <div className="bg-blue-50/50 p-8 rounded-3xl">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
+            {stats.map((stat, index) => (
+              <div key={stat.name} className="flex flex-col items-center justify-center text-center">
+                <div className="relative w-32 h-32">
+                  {/* Background Circle */}
+                  <svg className="w-full h-full" viewBox="0 0 100 100">
+                    <circle
+                      cx="50"
+                      cy="50"
+                      r="45"
+                      fill="none"
+                      stroke="#e5e7eb"
+                      strokeWidth="8"
+                    />
+                    {/* Animated Progress Circle */}
+                    <motion.circle
+                      cx="50"
+                      cy="50"
+                      r="45"
+                      fill="none"
+                      stroke={stat.color}
+                      strokeWidth="8"
+                      strokeLinecap="round"
+                      strokeDasharray="283"
+                      strokeDashoffset="0"
+                      transform="rotate(-90 50 50)"
+                      custom={index}
+                      variants={circleVariants}
+                      initial="hidden"
+                      animate={isInView ? "visible" : "hidden"}
+                      style={{
+                        pathLength: stat.percentage / 100,
+                        opacity: 1,
+                      }}
+                    />
+                  </svg>
+                  {/* Percentage Text */}
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <motion.span
+                      className="text-2xl font-bold text-gray-800"
+                      initial={{ opacity: 0, scale: 0.5 }}
+                      animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.5 }}
+                      transition={{ delay: index * 0.2 + 0.5, duration: 0.5 }}
+                    >
                       {stat.percentage}%
-                    </span>
+                    </motion.span>
                   </div>
-                </motion.div>
+                </div>
+                <motion.p
+                  className="mt-3 font-medium text-gray-900"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+                  transition={{ delay: index * 0.2 + 0.7, duration: 0.5 }}
+                >
+                  {stat.name}
+                </motion.p>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
 
         <div
@@ -271,8 +332,21 @@ lg:items-start xl:items-start md:text-start lg:text-start xl:text-start lg:space
             (91%), DevOps (90%), Cybersecurity (89%), and Business Process Outsourcing (95%). We simplify complexities
             and empower growth at every step.
           </p>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            transition={{ delay: 0.5, duration: 0.7 }}
+          >
+            <Link
+              href="/services"
+              className="bg-transparent border-2 border-blue-500 text-blue-500 hover:bg-blue-500 hover:text-white font-medium transition-all duration-300 py-3 px-6 rounded-md inline-flex items-center"
+            >
+              Explore Our Services
+            </Link>
+          </motion.div>
         </div>
       </div>
     </section>
   );
 }
+

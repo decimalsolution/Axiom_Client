@@ -50,8 +50,7 @@ const Hero = () => {
           >
             {/* Axiom is your strategic partner, delivering tailored tech solutions
             to boost efficiency, foster innovation, and drive long-term success. */}
-            You can rely on Axiom as a strategic development partner since they provide 
-            customized technology solutions
+            You can rely on Axiom as a strategic development partner since they provide customized technology solutions
             that increase productivity, foster innovation, and propel long-term success.
           </motion.p>
 
@@ -62,7 +61,7 @@ const Hero = () => {
             className=""
           >
             <Button
-              href="/contact"
+              href="/contact#calendly"
               value="Book a Call"
               // className="mt-5"
             />

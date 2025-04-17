@@ -36,11 +36,7 @@ const Page = () => {
         <div className="custom-container mx-auto grid lg:grid-cols-2 gap-x-12 xl:gap-x-[100px] gap-y-10">
           {isSubmitted ? (
             <div className="custom-container flex flex-col items-center text-center col-span-2 mb-10">
-              <Image
-                src={Thanks}
-                alt="Thanks"
-                className="w-1/2 xl:w-auto"
-              ></Image>
+              <Image src={Thanks} alt="Thanks" className="w-1/2 xl:w-auto"></Image>
               <h2 className="text-6xl md:text-8xl xl:text-[150px] leading-none font-bold">
                 Thank You<span className="text-[var(--Blue-Color)]">.</span>
               </h2>
@@ -48,8 +44,7 @@ const Page = () => {
                 We&apos;ve got your request.
               </h3>
               <p className="text-base md:text-lg mb-4">
-                Thanks for contacting us. Our team will reach out to you as soon
-                as possible.
+                Thanks for contacting us. Our team will reach out to you as soon as possible.
               </p>
               <Link
                 href="/"
@@ -66,46 +61,25 @@ const Page = () => {
                   Let&apos;s Get in Touch
                 </h2>
                 <div className="">
-                  <p className="text-[#7B8CA3] md:text-xl font-semibold mb-5">
-                    Meanwhile you can contact us at:
-                  </p>
+                  <p className="text-[#7B8CA3] md:text-xl font-semibold mb-5">Meanwhile you can contact us at:</p>
                   <div className="space-y-10">
                     <a
                       href="mailto:connect@axiomsolinc.com"
                       className="flex items-center gap-x-[20px] text-xl font-medium text-white hover:text-blue-300 transition-colors"
                     >
-                      <Image
-                        src={Email}
-                        width={24}
-                        height={24}
-                        alt="Email Icon"
-                      />
-                      <u className="underline underline-offset-4 text-[17px] lg:text-xl">
-                        connect@axiomsolinc.com
-                      </u>
+                      <Image src={Email} width={24} height={24} alt="Email Icon" />
+                      <u className="underline underline-offset-4 text-[17px] lg:text-xl">connect@axiomsolinc.com</u>
                     </a>
                     <a
                       href="tel:+19095598113"
                       className="flex items-center gap-x-[20px]  text-[17px] lg:text-xl font-medium text-white
                        hover:text-blue-300 transition-colors"
                     >
-                      <Image
-                        src={Phone}
-                        width={24}
-                        height={24}
-                        alt="Phone Icon"
-                      />
-                      <u className="underline underline-offset-8">
-                        +1 (310) 707-3291
-                      </u>
+                      <Image src={Phone} width={24} height={24} alt="Phone Icon" />
+                      <u className="underline underline-offset-8">+1 (310) 707-3291</u>
                     </a>
                     <div className="flex items-center gap-x-[20px] text-xl font-medium text-white hover:text-blue-300">
-                      <Image
-                        src={Location}
-                        width={24}
-                        height={24}
-                        alt="Location"
-                      />
+                      <Image src={Location} width={24} height={24} alt="Location" />
                       <span className=" text-[17px] lg:text-xl">
                         2768 Sepulveda Blvd#1062
                         <br />
@@ -115,40 +89,18 @@ const Page = () => {
                   </div>
                 </div>
                 <div className="space-y-4 mt-20 text-center lg:text-start">
-                  <p className="text-[#7B8CA3] font-semibold text-xl">
-                    Follow us on:
-                  </p>
+                  <p className="text-[#7B8CA3] font-semibold text-xl">Follow us on:</p>
                   <div className="flex space-x-4 justify-center items-center lg:justify-start lgitems-start">
-                    <a
-                      href={socialMedia.facebook}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Facebook"
-                    >
+                    <a href={socialMedia.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
                       <Facebook className=" hover:text-[#1877F2] cursor-pointer" />
                     </a>
-                    <a
-                      href={socialMedia.twitter}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Twitter"
-                    >
+                    <a href={socialMedia.twitter} target="_blank" rel="noopener noreferrer" aria-label="Twitter">
                       <Twitter className="hover:text-[#1C9BE9] cursor-pointer" />
                     </a>
-                    <a
-                      href={socialMedia.instagram}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Instagram"
-                    >
+                    <a href={socialMedia.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
                       <Instagram className=" hover:text-[#B430D7] cursor-pointer" />
                     </a>
-                    <a
-                      href={socialMedia.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="LinkedIn"
-                    >
+                    <a href={socialMedia.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                       <Linkedin className=" hover:text-[#0270AD] cursor-pointer" />
                     </a>
                   </div>
@@ -171,20 +123,16 @@ const Page = () => {
           <div className="lg:w-[30%] py-20 lg:pl-10 px-5 lg:px-0">
             <div className="space-y-6">
               <h2 className="text-2xl md:text-4xl font-semibold leading-tight text-center lg:text-start">
-                Book Your Discovery <br className="hidden lg:inline-block" />{" "}
-                Call Today
+                Book Your Discovery <br className="hidden lg:inline-block" /> Call Today
               </h2>
               <p className="text-gray-700 text-base md:text-lg  text-center lg:text-start md:px-20 lg:px-0">
-                Take the first step toward innovative, tailored tech solutions
-                with Axiom. Schedule a discovery call with our team to discuss
-                your business needs, goals, and challenges.
+                Take the first step toward innovative, tailored tech solutions with Axiom. Schedule a discovery call
+                with our team to discuss your business needs, goals, and challenges.
               </p>
             </div>
             {/* map web view */}
             <div className="lg:space-y-2 w-full hidden lg:inline-block">
-              <h3 className="text-3xl font-bold text-gray-900 py-6">
-                Where to Find Us?
-              </h3>
+              <h3 className="text-3xl font-bold text-gray-900 py-6">Where to Find Us?</h3>
               <div className="rounded-lg overflow-hidden bg-gray-100 border border-gray-300 h-64 w-full">
                 {/* Embedded Google Map */}
                 {/* <iframe
@@ -209,9 +157,10 @@ const Page = () => {
             </div>
           </div>
 
-          {/* ####### calendly ########### */}
+          {/* ####### calendly Book a call ########### */}
           {/* <div className="calendly-inline-widget flex flex-row" data-url="https://calendly.com/annibaba009/start-your-project-with-axiom" style={{ minWidth: "320px", height: "700px" }}></div> */}
           <div
+            id="calendly"
             className="calendly-inline-widget flex flex-row w-[70%] py-0 min-w-[320px] lg:h-[700px] h-[800px] border text-center lg:border-none"
             data-url="https://calendly.com/connect-axiomsolinc/30min"
           />

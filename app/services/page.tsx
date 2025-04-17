@@ -22,28 +22,28 @@ const stats = [
   },
   {
     id: 2,
-    value: "100+",
+    value: "110+",
     label: (
       <span>
-        Satisfied <br className="lg:hidden" /> Clients
+        Clients <br className="lg:hidden" /> Worldwide
       </span>
     ),
   },
   {
     id: 3,
-    value: "98.9%",
+    value: "98%",
     label: (
       <span>
-        Satisfaction <br className="lg:hidden" /> Rate
+        Client <br className="lg:hidden" /> Retention
       </span>
     ),
   },
   {
     id: 4,
-    value: "900M+",
+    value: "50+",
     label: (
       <span>
-        Candidate <br className="lg:hidden" /> Database
+        Team Of Top <br className="lg:hidden" /> 1% Talent
       </span>
     ),
   },
@@ -61,7 +61,7 @@ interface Service {
 export default async function Page() {
   let services: Service[] | null = null;
   try {
-    const response = await fetch(`${backendUrl}/api/v1/web/services`, {
+    const response = await fetch(`${backendUrl}/web/services`, {
       next: {
         revalidate: 60 * 5,
       },
@@ -72,6 +72,7 @@ export default async function Page() {
 
     const data = await response.json();
     services = data.data;
+    console.log("servicesservices : ", services);
   } catch (error) {
     console.log("Error fetching Services Data:", error);
   }
@@ -94,20 +95,17 @@ export default async function Page() {
           />
         </div>
         <div
-          className="absolute top-0 left-0 w-full h-full flex flex-col justify-center gap-y-3 md:gap-y-5 
+          className="absolute  top-0 left-0 w-full h-full flex flex-col justify-center gap-y-3 md:gap-y-5 
         items-center text-white px-3"
         >
-          <h1 className="text-base font-medium text-center uppercase text-[var(--Blue-Color)]">
-            SERVICES
-          </h1>
+          <h1 className="text-base font-medium text-center uppercase text-[var(--Blue-Color)]">SERVICES</h1>
           <p className="text-center text-3xl md:text-5xl xl:text-6xl xl:leading-[80px] font-medium max-w-[824px]">
             A One Stop Shop for Your Digital Products
           </p>
           <p className="text-center text-lg md:text-xl md:leading-[32px] max-w-2xl">
             {" "}
-            Through our tailored solutions, we harness the power of technology
-            to drive efficiency, innovation, and lasting success for your
-            enterprise.
+            Through our tailored solutions, we harness the power of technology to drive efficiency, innovation, and
+            lasting success for your enterprise.
           </p>
           <div className="mt-2 md:mt-5 flex justify-center">
             <Link
@@ -151,16 +149,13 @@ export default async function Page() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mx-auto">
             <div className="text-center lg:text-start">
               <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold leading-tight">
-                We transform concepts into strong creative execution that&apos;s
-                driven by both form and function.
+                We transform concepts into strong creative execution that&apos;s driven by both form and function.
               </h2>
               <p className="text-gray-600 leading-relaxed mb-10 mt-5">
-                We believe in more than just ideas – we bring them to life with
-                precision and purpose. By blending form with function, we
-                transform your concepts into robust solutions that are not only
-                visually compelling but strategically crafted to drive tangible
-                results. Our expertise ensures that every execution is anchored
-                in creativity and engineered for impact.
+                We believe in more than just ideas – we bring them to life with precision and purpose. By blending form
+                with function, we transform your concepts into robust solutions that are not only visually compelling
+                but strategically crafted to drive tangible results. Our expertise ensures that every execution is
+                anchored in creativity and engineered for impact.
               </p>
 
               <Link
@@ -185,54 +180,31 @@ export default async function Page() {
       </section>
 
       {/* Services Scroll Bar */}
-      <ServicesSrollBar />
+      <ServicesSrollBar services={services} />
 
-      {/* Services */}
+      {/* Services Section with Z-Pattern Layout */}
       <section className="bg-[#000409] relative">
-        <div className=" custom-container mx-auto divide-y-2 divide-[#152B44]">
+        <div className="custom-container mx-auto divide-y-2 divide-[#152B44]">
           {services.map((service, index) => (
             <div
               key={index}
               className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-x-[180px] gap-y-10 items-center py-[60px] xl:py-[120px]"
             >
-              <div className="text-center lg:text-start">
-                <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white">
-                  {service.title}
-                </h2>
-                <p className="leading-relaxed text-[#D1D1D1] mt-5">
-                  {service.description}
-                </p>
+              {/* Text Content - Alternates between left and right */}
+              <div className={`text-center lg:text-start ${index % 2 === 1 ? "lg:order-2" : ""}`}>
+                <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white">{service.title}</h2>
+                <p className="leading-relaxed text-[#D1D1D1] mt-5">{service.description}</p>
                 <Link
                   href={getLink(service.title)}
                   className="inline-flex items-center text-white gap-x-2 hover:text-blue-300 transition-colors mt-10"
                 >
                   Learn more
-                  <Image
-                    src={RightArrow}
-                    alt="Right Arrow"
-                    className=""
-                  ></Image>
+                  <Image src={RightArrow} alt="Right Arrow" />
                 </Link>
               </div>
-              <div className="mx-auto w-[200px] md:w-[260px]">
-                {/* <Image
-                  src={service.homeImage}
-                  alt={service.title}
-                  width={600}
-                  height={600}
-                  className="rounded-3xl"
-                  layout="responsive"
-                  objectFit="contain"
-                /> */}
 
-                {/* <Image
-                  src={service.homeImage}
-                  alt={service.title}
-                  width={600}
-                  height={600}
-                  className="rounded-3xl object-contain w-full h-auto"
-                /> */}
-
+              {/* Image - Alternates between right and left */}
+              <div className={`mx-auto w-[200px] md:w-[260px] ${index % 2 === 1 ? "lg:order-1" : ""}`}>
                 <Image
                   src={service.homeImage}
                   alt={service.title}
@@ -247,9 +219,8 @@ export default async function Page() {
           ))}
         </div>
         <div className="">
-          {/* <div className="bg-blur bg-[var(--Blue-Color)]"></div> */}
-          <div className="absolute bottom-0 right-0  w-[500px] h-[500px] bg-[var(--Blue-Color)] rounded-[50%] opacity-20 blur-[100px]"></div>
-          <div className="absolute top-0 left-0  w-[400px] h-[400px] bg-[var(--Blue-Color)] rounded-[50%] opacity-30 blur-[70px]"></div>
+          <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[var(--Blue-Color)] rounded-[50%] opacity-20 blur-[100px]"></div>
+          <div className="absolute top-0 left-0 w-[400px] h-[400px] bg-[var(--Blue-Color)] rounded-[50%] opacity-30 blur-[70px]"></div>
         </div>
       </section>
 
