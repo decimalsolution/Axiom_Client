@@ -5,4 +5,5 @@ export const NavbarMenu = [
     { name: "Careers", link: "/careers" },
     { name: "Insights", link: "/insights" },
     { name: "FAQs", link: "/faq" },
+    { name: "Contact Us", link: "/contact" },
 ];

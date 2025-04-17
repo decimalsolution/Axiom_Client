@@ -16,19 +16,19 @@ const CompanyStats = () => {
       label: "Years of Experience",
     },
     {
-      value: 100,
+      value: 110,
       suffix: "+",
-      label: "Satisfied Clients",
+      label: "Clients Worldwide",
     },
     {
-      value: 98.9,
+      value: 98,
       suffix: "%",
-      label: "Satisfaction Rate",
+      label: "Client Retention",
     },
     {
-      value: 900,
-      suffix: "M+",
-      label: "Candidate Database",
+      value: 50,
+      suffix: "+",
+      label: "Team of Top 1% Talent",
     },
   ];
 

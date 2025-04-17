@@ -53,6 +53,7 @@ const Navbar = () => {
 
   // Check if the current route is allowed or starts with '/services'
   const Light = allowedRoutes.includes(pathname) || pathname.startsWith("/services");
+  const Light = allowedRoutes.includes(pathname) || pathname.startsWith("/services");
 
   const handleClickOutside = (event: MouseEvent) => {
     if (navRef.current && !navRef.current.contains(event.target as Node)) {
@@ -93,16 +94,15 @@ const Navbar = () => {
             }`}
           >
             <li
-              onMouseEnter={() => {
-                setServicesMenu(true); // Open the menu on hover
-              }}
-              onMouseLeave={() => {
-                setServicesMenu(false); // Close the menu when mouse leaves
-              }}
+              // onClick={() => {
+              //   setServicesMenu(!ServicesMenu);
+              // }}
               ref={ServicesMenuLiRef}
-              className="hover:text-[var(--Blue-Color)] cursor-pointer py-2 flex items-center"
+              onMouseEnter={() => setServicesMenu(true)}
+              onMouseLeave={() => setServicesMenu(false)}
+              className="hover:hover:text-[var(--Blue-Color)] cursor-pointer py-2 flex items-center"
             >
-              Services{" "}
+              <Link href={"/services"}>Services </Link>
               <ChevronDown
                 className={`ml-1 w-4 h-4 cursor-pointer transition-transform duration-300 ${
                   ServicesMenu ? "rotate-180" : ""
@@ -123,10 +123,11 @@ const Navbar = () => {
               </li>
             ))}
           </ul>
+
           <div className="flex items-center space-x-4">
             <div className="md:flex items-center space-x-4 hidden">
               <Link
-                href="/contact"
+                href="/contact#calendly"
                 className={`py-2 px-6 text-lg font-medium ${
                   Light
                     ? "animated-border bg-transparent"
@@ -150,6 +151,8 @@ const Navbar = () => {
       {/* Desktop "ServicesMenu" dropdown */}
       <div
         ref={ServicesMenuRef}
+        onMouseEnter={() => setServicesMenu(true)} // Add this line
+        onMouseLeave={() => setServicesMenu(false)} // Add this line
         className={`absolute top-20 left-0 right-0 bg-white overflow-hidden transition-all duration-300 ease-in-out z-20 ${
           ServicesMenu ? "max-h-screen opacity-100 visible" : "max-h-0 opacity-0 invisible"
         }`}
@@ -195,17 +198,20 @@ const Navbar = () => {
                   </Link>
                 </h3>
                 <ul className="space-y-2">
-                  {category.links.map((link, index) => (
-                    <li key={index}>
-                      <Link
-                        href={link.href}
-                        onClick={() => setServicesMenu(false)}
-                        className="hover:text-[var(--Blue-Color)]"
-                      >
-                        {link.text}
-                      </Link>
-                    </li>
-                  ))}
+                  {category.links.map((link, index) => {
+                    console.log("link : ", link);
+                    return (
+                      <li key={index}>
+                        <Link
+                          href={link.href}
+                          onClick={() => setServicesMenu(false)}
+                          className="hover:text-[var(--Blue-Color)]"
+                        >
+                          {link.text}
+                        </Link>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
               // <CategoryCard key={index} title={category.title} links={category.links} />

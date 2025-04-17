@@ -16,6 +16,7 @@ const LandingPage = () => {
       <Hero />
       <About />
       <Services />
+      <WhatIsAxiom />
       <Industries />
       <AxiomValues />
       <AxiomCTASection />

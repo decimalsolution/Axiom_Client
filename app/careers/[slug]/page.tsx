@@ -24,7 +24,7 @@ export default async function Page({ params }: PageProps) {
 
   let job: Job | null = null;
   try {
-    const response = await fetch(`${backendUrl}/api/v1/web/jobs/${slug}`, {
+    const response = await fetch(`${backendUrl}/web/jobs/${slug}`, {
       next: { revalidate: 300 },
     });
     if (!response.ok) {

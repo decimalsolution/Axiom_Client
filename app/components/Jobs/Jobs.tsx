@@ -19,7 +19,7 @@ interface Job {
 const Jobs = async () => {
   let jobs: Job[] | null = null;
   try {
-    const response = await fetch(`${backendUrl}/api/v1/jobs`, {
+    const response = await fetch(`${backendUrl}/jobs`, {
       next: {
         revalidate: 60 * 5,
       },
