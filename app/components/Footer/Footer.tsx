@@ -50,7 +50,11 @@ const Footer = () => {
               Let&apos;s see how we may assist you and let your project soar.
             </p>
             <div className="mt-6">
-              <Button href="/contact" value="Book a Call" />
+            <Button
+              href="/contact#calendly"
+              value="Book a Call"
+              // className="mt-5"
+            />
             </div>
           </div>
         </div>

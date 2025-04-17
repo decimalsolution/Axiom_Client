@@ -51,7 +51,7 @@ const WhyWorkWithUs = () => {
               book a discovery call.
             </p>
             <Link
-              href="/contact"
+              href="/contact#calendly"
               className="bg-blue-500 hover:bg-blue-600 text-white px-6 py-5 rounded-md transition-colors text-lg font-medium"
             >
               Book a Call

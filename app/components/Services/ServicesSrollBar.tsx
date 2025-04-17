@@ -6,18 +6,20 @@ import Image from "next/image";
 import { getLink } from "@/app/services/getLink";
 import Link from "next/link";
 
-const services = [
-  "Digital Solutions",
-  "DevOps Solutions",
-  "Mobile App Development",
-  // "Game Development",
-  "Data Management",
-  "Web Development",
-  "Cybersecurity Service",
-  "Cloud Services",
-];
-const ServicesSrollBar = () => {
+// const services = [
+//   "Digital Solutions",
+//   "DevOps Solutions",
+//   "Mobile App Development",
+//   // "Game Development",
+//   "Data Management",
+//   "Web Development",
+//   "Cybersecurity Service",
+//   "Cloud Services",
+// ];
+const ServicesSrollBar = ({services}: any) => {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+  console.log("adasdservicess : " , services)
 
   const scroll = (direction: "left" | "right") => {
     if (scrollContainerRef.current) {
@@ -49,13 +51,13 @@ const ServicesSrollBar = () => {
 
           <div ref={scrollContainerRef} className="flex-1 overflow-hidden">
             <div className="flex gap-8 transition-transform duration-300">
-              {services.map((service, index) => (
+              {services.map((service: any, index: number) => (
                 <Link
                   key={index}
-                  href={getLink(service)}
+                  href={getLink(service.title)}
                   className={`text-white text-lg font-semibold  whitespace-nowrap px-4 py-2 rounded-md transition-colors `}
                 >
-                  {service}
+                  {service.title}
                 </Link>
               ))}
             </div>

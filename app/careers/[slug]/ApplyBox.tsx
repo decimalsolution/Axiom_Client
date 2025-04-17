@@ -130,7 +130,7 @@ const ApplyBox = () => {
     try {
       setLoading(true);
       const response = await axios.post(
-        `${backendUrl}/api/v1/jobApplications`,
+        `${backendUrl}/jobApplications`,
         formData
       );
 
