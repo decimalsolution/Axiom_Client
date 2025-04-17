@@ -13,6 +13,7 @@ interface Projects {
   category: String;
   coverImage: String;
 }
+
 export default async function Page() {
   const fetchProjects = async (): Promise<Projects[]> => {
     try {
@@ -53,19 +54,20 @@ export default async function Page() {
         {Object.entries(groupedProjects).map(([category, projects]) => (
           <section key={category} className="mb-12">
             <h2 className="text-2xl font-bold mb-4 text-center">{category}</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
               {projects.map((project, index) => (
                 <Link
                   key={index}
                   href={project.link as string}
-                  className="group block relative overflow-hidden border-3 border-red-700  shadow-lg hover:shadow-xl transition"
+                  className="group block relative overflow-hidden border-2
+                   border-orange-700 shadow-lg hover:shadow-xl transition"
                 >
                   <Image
                     src={project.coverImage as string}
                     alt={project.title as string}
                     width={500}
                     height={300}
-                    layout="responsive"
+                    layout="intrinsic"
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="absolute bottom-0 left-0 right-0 bg-black bg-opacity-60 text-white p-4">
