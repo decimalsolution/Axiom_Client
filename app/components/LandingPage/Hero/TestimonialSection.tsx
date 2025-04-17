@@ -1,14 +1,17 @@
 "use client";
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
+import Swiper from "swiper";
+import "swiper/css";
 import { backendUrl } from "@/app/constants/constants";
 import Loading from "@/app/loading";
 
-export default function TestimonialSection() {
+const TestimonialSlider = () => {
   const [testimonials, setTestimonials]: any = useState([]);
   const [loading, setLoading] = useState(true);
   const [currentTestimonialIndex, setCurrentTestimonialIndex] = useState(0);
 
   useEffect(() => {
+    // Fetch data from your API
     const fetchTestimonials = async () => {
       try {
         const response = await fetch(`${backendUrl}/api/v1/web/testimonial`);
@@ -25,55 +28,96 @@ export default function TestimonialSection() {
     };
 
     fetchTestimonials();
+  }, []);
 
-    const interval = setInterval(() => {
-      setCurrentTestimonialIndex((prevIndex) => (prevIndex + 1) % testimonials.length);
-    }, 4000); // Change testimonial every 4 seconds
+  useEffect(() => {
+    // Initialize Swiper when component mounts
+    const swiperInstance = new Swiper(".mySwiper", {
+      slidesPerView: 1,
+      spaceBetween: 32,
+      loop: true,
+      centeredSlides: true,
+      pagination: {
+        el: ".swiper-pagination",
+        clickable: true,
+      },
+      autoplay: {
+        delay: 2500,
+        disableOnInteraction: false,
+      },
+      breakpoints: {
+        640: {
+          slidesPerView: 1,
+          spaceBetween: 32,
+        },
+        768: {
+          slidesPerView: 2,
+          spaceBetween: 32,
+        },
+        1024: {
+          slidesPerView: 3,
+          spaceBetween: 32,
+        },
+      },
+    });
 
-    return () => clearInterval(interval);
-  }, [backendUrl, testimonials.length]);
+    // Cleanup function to destroy the swiper instance when the component unmounts or changes
+    return () => {
+      swiperInstance.destroy();
+    };
+  }, [testimonials]); // Dependency array ensures the swiper is initialized only when testimonials data is available
 
   if (loading) {
-    return <Loading />;
+    return (
+      <div className="text-center text-gray-500 text-xl py-10">
+        <Loading />
+      </div>
+    );
   }
 
   return (
-    <section className="relative w-full py-16 bg-gray-50">
-      <div className="container mx-auto px-4">
-        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-12 text-center">What Our Clients Say</h2>
+    <section className="py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-16">
+          <span className="text-sm text-gray-500 font-medium text-center block mb-2">TESTIMONIAL</span>
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-12 text-center">What Our Clients Say</h2>
+        </div>
 
-        {/* Card Container with Sliding Effect */}
-        <div className="relative max-w-4xl mx-auto bg-white p-8 md:p-12 rounded-xl shadow-md overflow-hidden">
-          <div
-            className="transition-transform duration-500 ease-in-out"
-            style={{ transform: `translateX(-${currentTestimonialIndex * 100}%)` }}
-          >
+        <div className="swiper mySwiper">
+          <div className="swiper-wrapper w-max">
             {testimonials.map((testimonial: any, index: any) => (
-              <div key={index} className="flex flex-col md:flex-row justify-between items-start md:items-center">
-                {/* Left side: Title, Name, and Designation */}
-                <div className="md:w-1/2 flex flex-col md:flex-row justify-start items-start md:items-center">
-                  <div className="w-16 h-16 mb-4 md:mb-0">
-                    <img
-                      src={testimonial.image}
-                      alt={testimonial.name}
-                      className="w-full h-full rounded-full object-cover"
-                    />
+              <div className="swiper-slide" key={index}>
+                <div className="group bg-white border border-solid border-gray-300 rounded-xl p-6 transition-all duration-500 w-full mx-auto hover:border-indigo-600 hover:shadow-sm">
+                  <div className="">
+                    <div className="flex items-center mb-7 gap-2 text-amber-500 transition-all duration-500">
+                      <svg className="w-5 h-5" viewBox="0 0 18 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M8.10326 1.31699C8.47008 0.57374 9.52992 0.57374 9.89674 1.31699L11.7063 4.98347C11.8519 5.27862 12.1335 5.48319 12.4592 5.53051L16.5054 6.11846C17.3256 6.23765 17.6531 7.24562 17.0596 7.82416L14.1318 10.6781C13.8961 10.9079 13.7885 11.2389 13.8442 11.5632L14.5353 15.5931C14.6754 16.41 13.818 17.033 13.0844 16.6473L9.46534 14.7446C9.17402 14.5915 8.82598 14.5915 8.53466 14.7446L4.91562 16.6473C4.18199 17.033 3.32456 16.41 3.46467 15.5931L4.15585 11.5632C4.21148 11.2389 4.10393 10.9079 3.86825 10.6781L0.940384 7.82416C0.346867 7.24562 0.674378 6.23765 1.4946 6.11846L5.54081 5.53051C5.86652 5.48319 6.14808 5.27862 6.29374 4.98347L8.10326 1.31699Z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                      <span className="text-base font-semibold text-indigo-600">4.9</span>
+                    </div>
+                    <p className="text-base text-gray-600 leading-6 transition-all duration-500 pb-8 group-hover:text-gray-800">
+                      {testimonial.testimonial}
+                    </p>
                   </div>
-                  <div className="ml-4">
-                    <h4 className="font-bold text-gray-900 text-lg">{testimonial.name}</h4>
-                    <p className="text-gray-600">{testimonial.designation}</p>
+                  <div className="flex items-center gap-5 border-t border-solid border-gray-200 pt-5">
+                    <img className="rounded-full h-10 w-10 object-cover" src={testimonial.image} alt="avatar" />
+                    <div className="block">
+                      <h5 className="text-gray-900 font-medium transition-all duration-500 mb-1">{testimonial.name}</h5>
+                      <span className="text-sm leading-4 text-gray-500">{testimonial.designation}</span>
+                    </div>
                   </div>
-                </div>
-
-                {/* Right side: Quote */}
-                <div className="md:w-1/2 flex justify-start">
-                  <blockquote className="text-lg md:text-xl italic text-gray-700">{testimonial.testimonial}</blockquote>
                 </div>
               </div>
             ))}
           </div>
+          <div className="swiper-pagination"></div>
         </div>
       </div>
     </section>
   );
-}
+};
+
+export default TestimonialSlider;
