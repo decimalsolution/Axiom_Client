@@ -1,5 +1,5 @@
 "use client";
-import Image from "next/image";
+// import Image from "next/image";
 import Link from "next/link";
 import { backendUrl } from "../constants/constants";
 import Cover from "@/app/components/ui/Cover";
@@ -42,9 +42,9 @@ export default function Page() {
         setProjects(fetchedProjects);
 
         // Get unique categories
-        const categoryList = [
+        const categoryList: string[] = [
           "All",
-          ...(Array.from(new Set(fetchedProjects.map((project: any) => project.category?.title))) as string[]),
+          ...(Array.from(new Set(fetchedProjects.map((project: Projects) => project.category?.title))) as string[]),
         ];
         setCategories(categoryList);
 

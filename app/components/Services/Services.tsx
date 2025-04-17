@@ -2,7 +2,7 @@ import { backendUrl } from "../../constants/constants";
 import { getLink } from "@/app/services/getLink";
 import LearnMore from "../ui/Learn More/LearnMore";
 import Image from "next/image";
-import axiosInstance from "@/lib/axios";
+// import axiosInstance from "@/lib/axios";
 
 interface Service {
   title: string;
@@ -22,7 +22,7 @@ export default async function Services() {
         revalidate: 300,
       },
     });
-    
+
     if (!response.ok) {
       console.error("Failed to fetch services data:", response.statusText);
     }
@@ -56,8 +56,8 @@ export default async function Services() {
               <div
                 key={index}
                 className={`relative overflow-hidden p-8 text-white rounded-[20px] shadow-lg min-h-[424px] box-gradient group
-                                ${[2, 5, 8].includes(index) ? "md:col-span-2" : ""} 
-                                ${[2, 3, 8].includes(index) ? "lg:col-span-2" : ""} 
+                                ${[2, 5, 8].includes(index) ? "md:col-span-2" : ""}
+                                ${[2, 3, 8].includes(index) ? "lg:col-span-2" : ""}
                                 ${index === 5 ? "lg:col-span-1" : ""}`}
               >
                 <h3 className="text-[26px] leading-[34px] font-bold">{service.title}</h3>

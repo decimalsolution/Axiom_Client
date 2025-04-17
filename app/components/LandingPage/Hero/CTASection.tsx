@@ -1,5 +1,5 @@
 "use client";
-import Image from "next/image";
+import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
 import pic from "@/public/CTA/representation.png";
 import { motion, useInView } from "framer-motion";
@@ -27,7 +27,7 @@ export default function AxiomCTASection() {
   }
 
   interface TechIcon {
-    icon: any;
+    icon:StaticImageData;
     alt: string;
     position: {
       top?: string;
@@ -95,17 +95,17 @@ export default function AxiomCTASection() {
       opacity: 0,
       transition: {
         pathLength: { delay: i * 0.2, type: "spring", duration: 1.5, bounce: 0 },
-        opacity: { delay: i * 0.2, duration: 0.5 }
-      }
+        opacity: { delay: i * 0.2, duration: 0.5 },
+      },
     }),
     visible: (i: number) => ({
       pathLength: 1,
       opacity: 1,
       transition: {
         pathLength: { delay: i * 0.2, type: "spring", duration: 1.5, bounce: 0 },
-        opacity: { delay: i * 0.2, duration: 0.5 }
-      }
-    })
+        opacity: { delay: i * 0.2, duration: 0.5 },
+      },
+    }),
   };
 
   return (
@@ -124,7 +124,7 @@ export default function AxiomCTASection() {
               Why AXIOM?
             </h2>
             <p className="text-[18px] leading-[30px] text-[#454545] mb-10 md:pr-7">
-              Axiom doesn't just deliver code; we deliver confidence. Here's what makes us the right partner for your
+              Axiom doesn&apos;t just deliver code; we deliver confidence. Here&apos;s what makes us the right partner for your
               vision; <br />
               &#8594; <b> Transparent Pricing, </b> No Hidden Fees <br />
               &#8594; Ongoing Support, <b>Always Here </b> <br />
@@ -265,14 +265,7 @@ export default function AxiomCTASection() {
                 <div className="relative w-32 h-32">
                   {/* Background Circle */}
                   <svg className="w-full h-full" viewBox="0 0 100 100">
-                    <circle
-                      cx="50"
-                      cy="50"
-                      r="45"
-                      fill="none"
-                      stroke="#e5e7eb"
-                      strokeWidth="8"
-                    />
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="#e5e7eb" strokeWidth="8" />
                     {/* Animated Progress Circle */}
                     <motion.circle
                       cx="50"
@@ -349,4 +342,3 @@ lg:items-start xl:items-start md:text-start lg:text-start xl:text-start lg:space
     </section>
   );
 }
-

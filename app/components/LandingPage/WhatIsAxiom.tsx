@@ -1,7 +1,7 @@
 "use client";
 // components/LandingPage/Hero/AxiomPromo.tsx
 import { useState } from "react";
-import AxiomPromoThumbnail from "../../../public/Axiom-Promo-Thumbnail.png"
+// import AxiomPromoThumbnail from "../../../public/Axiom-Promo-Thumbnail.png"
 // import AxiomPromoVedio from "./Axiom-Promo-Video.mp4"
 
 
@@ -21,7 +21,7 @@ const AxiomPromo: React.FC<AxiomPromoProps> = ({ className = "" }) => {
           </h2>
           <div className="w-24 h-1 bg-[var(--Blue-Color)] rounded-full mb-6"></div>
           <p className="text-center text-lg text-gray-700 max-w-2xl">
-            Discover how we're transforming businesses through innovative solutions and expert consultation.
+            Discover how we&apos;re transforming businesses through innovative solutions and expert consultation.
           </p>
         </div>
 

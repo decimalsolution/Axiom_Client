@@ -1,34 +1,34 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
-import { AnimatedTooltip } from "@/components/ui/animated-tooltip";
+// import { AnimatedTooltip } from "@/components/ui/animated-tooltip";
 import Image from "next/image";
 // import image1 from "../../../public/image3.png";
 // import image2 from "../../../public/image2.png";
-import image3 from "../../../public/image1.png";
-import bulb from "../../../public/bulb.png";
+// import image3 from "../../../public/image1.png";
+// import bulb from "../../../public/bulb.png";
 import CompanyStats from "./CompanyStats";
 
-const people = [
-  // {
-  //   id: 1,
-  //   name: "Sal Mahmood",
-  //   designation: "",
-  //   image: image1,
-  // },
-  // {
-  //   id: 2,
-  //   name: "Ammara Chaudhry",
-  //   designation: "",
-  //   image: image2,
-  // },
-  {
-    id: 3,
-    name: "Akmal Ahmed",
-    designation: "",
-    image: image3,
-  },
-];
+// const people = [
+//   // {
+//   //   id: 1,
+//   //   name: "Sal Mahmood",
+//   //   designation: "",
+//   //   image: image1,
+//   // },
+//   // {
+//   //   id: 2,
+//   //   name: "Ammara Chaudhry",
+//   //   designation: "",
+//   //   image: image2,
+//   // },
+//   {
+//     id: 3,
+//     name: "Akmal Ahmed",
+//     designation: "",
+//     image: image3,
+//   },
+// ];
 
 const About = () => {
   return (

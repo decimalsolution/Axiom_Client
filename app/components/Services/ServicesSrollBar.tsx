@@ -16,7 +16,15 @@ import Link from "next/link";
 //   "Cybersecurity Service",
 //   "Cloud Services",
 // ];
-const ServicesSrollBar = ({services}: any) => {
+interface Service {
+  title: string;
+}
+
+interface ServicesScrollBarProps {
+  services: Service[];
+}
+
+const ServicesSrollBar = ({ services }: ServicesScrollBarProps) => {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   console.log("adasdservicess : " , services)
@@ -51,7 +59,7 @@ const ServicesSrollBar = ({services}: any) => {
 
           <div ref={scrollContainerRef} className="flex-1 overflow-hidden">
             <div className="flex gap-8 transition-transform duration-300">
-              {services.map((service: any, index: number) => (
+              {services.map((service, index: number) => (
                 <Link
                   key={index}
                   href={getLink(service.title)}

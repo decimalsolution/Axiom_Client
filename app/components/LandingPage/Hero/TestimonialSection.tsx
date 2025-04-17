@@ -6,7 +6,14 @@ import { backendUrl } from "@/app/constants/constants";
 import Loading from "@/app/loading";
 
 const TestimonialSlider = () => {
-  const [testimonials, setTestimonials]: any = useState([]);
+  interface Testimonial {
+    image: string;
+    name: string;
+    designation: string;
+    testimonial: string;
+  }
+
+  const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
   const [loading, setLoading] = useState(true);
   const [isClient, setIsClient] = useState(false); // Track client-side rendering
   const [currentTestimonialIndex, setCurrentTestimonialIndex] = useState(0); // Track active testimonial
@@ -91,7 +98,7 @@ const TestimonialSlider = () => {
 
         <div className="swiper mySwiper">
           <div className="swiper-wrapper">
-            {testimonials.map((testimonial: any, index: any) => (
+            {testimonials.map((testimonial, index) => (
               <div
                 className={`swiper-slide ${
                   currentTestimonialIndex === index ? "swiper-slide-active border-indigo-600 shadow-lg" : ""

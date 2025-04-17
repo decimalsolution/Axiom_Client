@@ -1,6 +1,6 @@
 // utils/axios.ts
 import axios from 'axios';
-import { backendUrl } from '@/app/constants/constants';
+// import { backendUrl } from '@/app/constants/constants';
 
 const axiosInstance = axios.create({
   baseURL: process.env.NEXT_PUBLIC_BACKEND_URL,      // e.g. "https://api.example.com"
