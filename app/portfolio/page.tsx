@@ -42,7 +42,10 @@ export default function Page() {
         setProjects(fetchedProjects);
 
         // Get unique categories
-        const categoryList = ["All", ...Array.from(new Set(fetchedProjects.map((project: any) => project.category?.title))) as string[]];
+        const categoryList = [
+          "All",
+          ...(Array.from(new Set(fetchedProjects.map((project: any) => project.category?.title))) as string[]),
+        ];
         setCategories(categoryList);
 
         // Initially display all projects
@@ -96,12 +99,15 @@ export default function Page() {
           {filteredProjects.length === 0 ? (
             <p>No projects found for this category.</p>
           ) : (
-            filteredProjects.map((project, index) => (
-              <section key={index} className="mb-12">
-                <div className="text-center mb-4">
-                  <h2 className="text-2xl font-bold">{project.category?.title}</h2>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+              {filteredProjects.map((project, index) => (
+                <section key={index} className="mb-12">
+                  {/* Only display category title when it's not "All" */}
+                  {selectedCategory !== "All" && (
+                    <div className="text-center mb-4">
+                      <h2 className="text-2xl font-bold">{project.category?.title}</h2>
+                    </div>
+                  )}
                   <Link
                     key={index}
                     href={project.link as string}
@@ -120,9 +126,9 @@ export default function Page() {
                       <p className="text-sm line-clamp-2">{project.shortDescription}</p>
                     </div>
                   </Link>
-                </div>
-              </section>
-            ))
+                </section>
+              ))}
+            </div>
           )}
         </div>
       </main>
