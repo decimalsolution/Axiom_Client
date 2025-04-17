@@ -9,7 +9,7 @@ const AxiomValues = dynamic(() => import("../components/LandingPage/Hero/AxiomVa
 const AxiomCTASection = dynamic(() => import("../components/LandingPage/Hero/CTASection"));
 const FutureContact = dynamic(() => import("../components/LandingPage/Hero/FutureContact"));
 const TestimonialSection = dynamic(() => import("../components/LandingPage/Hero/TestimonialSection"));
-
+const WhatIsAxiom = dynamic(() => import("../components/LandingPage/WhatIsAxiom"));
 const LandingPage = () => {
   return (
     <>

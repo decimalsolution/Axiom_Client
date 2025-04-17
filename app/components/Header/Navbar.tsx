@@ -53,7 +53,6 @@ const Navbar = () => {
 
   // Check if the current route is allowed or starts with '/services'
   const Light = allowedRoutes.includes(pathname) || pathname.startsWith("/services");
-  const Light = allowedRoutes.includes(pathname) || pathname.startsWith("/services");
 
   const handleClickOutside = (event: MouseEvent) => {
     if (navRef.current && !navRef.current.contains(event.target as Node)) {
