@@ -95,16 +95,17 @@ export default function Page() {
                     setActiveIndex(index);
                     setIsModalOpen(true);
                   }}
-                  className="group block relative overflow-hidden border-2 border-blue-950 shadow-lg hover:shadow-xl transition cursor-pointer"
+                  className="group relative overflow-hidden border-4 border-orange-500 shadow-lg hover:shadow-xl transition cursor-pointer"
                 >
                   <img
                     src={project.coverImage}
                     alt={project.title}
-                    className="object-cover transition-transform duration-500 group-hover:-translate-y-48"
+                    className=" object-cover transform transition-transform duration-1000 group-hover:-translate-y-48 group-hover:opacity-50"
                   />
-                  <div className="absolute bottom-0 left-0 right-0 bg-black bg-opacity-60 text-white p-4">
-                    <h3 className="text-lg font-semibold">{project.title}</h3>
-                    <p className="text-sm line-clamp-2">{project.shortDescription}</p>
+
+                  {/* Centered Overlay */}
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/35 opacity-0 group-hover:opacity-75 transition-opacity duration-500">
+                    <h3 className="text-xl md:text-2xl font-bold text-white text-center px-4">{project.title}</h3>
                   </div>
                 </div>
               </section>
