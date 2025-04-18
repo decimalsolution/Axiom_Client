@@ -6,18 +6,18 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 
 // Import tech icons - using PNG files from the provided paths
-import reactIcon from "@/public/tech/react.png";
-import angularIcon from "@/public/tech/angular.png";
-import vueIcon from "@/public/tech/vue.png";
+import reactIcon from "@/public/tech/react2.png";
+import nodeIcon from "@/public/tech/nodejs.png";
+import expressIcon from "@/public/tech/express.png";
 import jsIcon from "@/public/tech/js.png";
 import sassIcon from "@/public/tech/sass.png";
-import atlassianIcon from "@/public/tech/atlassian2.png";
-import wordpressIcon from "@/public/tech/wordpress.png";
-import laravelIcon from "@/public/tech/laravel.png";
-import shopifyIcon from "@/public/tech/shopify.png";
+import typescriptIcon from "@/public/tech/typescript.png";
+import mongodbIcon from "@/public/tech/mongodb2.png";
+import flutterIcon from "@/public/tech/flutter.png";
+import nextJsIcon from "@/public/tech/nextjs.png";
 import githubIcon from "@/public/tech/github.png";
 import bootstrapIcon from "@/public/tech/bootstrap.png";
-import joomlaIcon from "@/public/tech/joomla.png";
+import sqlIcon from "@/public/tech/sql.png";
 
 export default function AxiomCTASection() {
   interface Stat {
@@ -27,7 +27,7 @@ export default function AxiomCTASection() {
   }
 
   interface TechIcon {
-    icon:StaticImageData;
+    icon: StaticImageData;
     alt: string;
     position: {
       top?: string;
@@ -50,21 +50,21 @@ export default function AxiomCTASection() {
   // Left side icons
   const leftIcons: TechIcon[] = [
     { icon: reactIcon, alt: "React", position: { top: "15%", left: "15%" }, size: "64px" },
-    { icon: laravelIcon, alt: "Laravel", position: { top: "32%", left: "8%" }, size: "64px" },
+    { icon: flutterIcon, alt: "Laravel", position: { top: "32%", left: "8%" }, size: "64px" },
     { icon: jsIcon, alt: "JavaScript", position: { top: "50%", left: "15%" }, size: "64px" },
-    { icon: vueIcon, alt: "Vue", position: { top: "68%", left: "12%" }, size: "64px" },
+    { icon: expressIcon, alt: "Vue", position: { top: "68%", left: "12%" }, size: "64px" },
     { icon: bootstrapIcon, alt: "Bootstrap", position: { top: "85%", left: "22%" }, size: "60px" },
-    { icon: atlassianIcon, alt: "Jira", position: { top: "50%", left: "25%" }, size: "60px" },
+    { icon: typescriptIcon, alt: "Jira", position: { top: "50%", left: "25%" }, size: "60px" },
   ];
 
   // Right side icons
   const rightIcons: TechIcon[] = [
-    { icon: wordpressIcon, alt: "WordPress", position: { top: "15%", right: "15%" }, size: "64px" },
-    { icon: angularIcon, alt: "Angular", position: { top: "32%", right: "8%" }, size: "64px" },
+    { icon: mongodbIcon, alt: "WordPress", position: { top: "15%", right: "15%" }, size: "64px" },
+    { icon: nodeIcon, alt: "Angular", position: { top: "32%", right: "8%" }, size: "64px" },
     { icon: githubIcon, alt: "GitHub", position: { top: "50%", right: "15%" }, size: "64px" },
     { icon: sassIcon, alt: "Sass", position: { top: "68%", right: "12%" }, size: "64px" },
-    { icon: shopifyIcon, alt: "Shopify", position: { top: "85%", right: "22%" }, size: "60px" },
-    { icon: joomlaIcon, alt: "Joomla", position: { top: "50%", right: "25%" }, size: "60px" },
+    { icon: nextJsIcon, alt: "Shopify", position: { top: "85%", right: "22%" }, size: "60px" },
+    { icon: sqlIcon, alt: "Joomla", position: { top: "50%", right: "25%" }, size: "60px" },
   ];
 
   const ref = useRef(null);
@@ -124,8 +124,8 @@ export default function AxiomCTASection() {
               Why AXIOM?
             </h2>
             <p className="text-[18px] leading-[30px] text-[#454545] mb-10 md:pr-7">
-              Axiom doesn&apos;t just deliver code; we deliver confidence. Here&apos;s what makes us the right partner for your
-              vision; <br />
+              Axiom doesn&apos;t just deliver code; we deliver confidence. Here&apos;s what makes us the right partner
+              for your vision; <br />
               &#8594; <b> Transparent Pricing, </b> No Hidden Fees <br />
               &#8594; Ongoing Support, <b>Always Here </b> <br />
               &#8594; <b>Built to Scale </b> Effortlessly <br />
@@ -238,14 +238,15 @@ export default function AxiomCTASection() {
 
             {/* Central Content */}
             <div className="text-center relative z-20 max-w-xl mx-auto">
-              <p className="text-orange-500 font-medium mb-2">Technologies we work on</p>
+              <p className="text-[var(--Blue-Color)] font-medium mb-2">Technologies we work on</p>
+
               <h3 className="text-[32px] leading-[42px] md:text-3xl lg:text-3xl font-bold text-gray-900 mb-6">
                 Our Development Stack
               </h3>
               <div className="flex justify-center">
                 <Link
-                  href="/tech-stack"
-                  className="bg-blue-500 text-white font-medium py-3 px-6 rounded-md hover:bg-blue-600 transition-colors duration-300 inline-flex items-center"
+                  href="#"
+                  className="bg-[var(--Blue-Color)] text-white font-medium py-3 px-6 rounded-md hover:bg-blue-600 transition-colors duration-300 inline-flex items-center"
                 >
                   View all Development Stack
                 </Link>
