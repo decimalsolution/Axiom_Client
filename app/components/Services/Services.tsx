@@ -2,7 +2,7 @@ import { backendUrl } from "../../constants/constants";
 import { getLink } from "@/app/services/getLink";
 import LearnMore from "../ui/Learn More/LearnMore";
 import Image from "next/image";
-import Link from "next/link";
+// import Link from "next/link";
 // import axiosInstance from "@/lib/axios";
 
 interface Service {
@@ -27,7 +27,7 @@ const ContactCTA = ({ isLastItem }: { isLastItem: boolean }) => {
     >
       <h3 className="text-[26px] leading-[34px] font-bold">Need Custom Solutions?</h3>
       <p className="text-[var(--Gray-Color)] text-base mt-7 font-normal text-[17px] leading-[28px]">
-        Let's discuss how we can create tailored software solutions to address your specific business challenges.
+        Let&aops;s discuss how we can create tailored software solutions to address your specific business challenges.
       </p>
       <div className="absolute bottom-6">
         {/* <Link href="/contact" className="inline-flex items-center text-[var(--Blue-Color)] font-medium text-[18px]">
