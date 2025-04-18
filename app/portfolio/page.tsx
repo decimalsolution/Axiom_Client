@@ -1,11 +1,8 @@
 "use client";
-// import Image from "next/image";
-import Link from "next/link";
+import { useState, useEffect } from "react";
 import { backendUrl } from "../constants/constants";
 import Cover from "@/app/components/ui/Cover";
-import { useState, useEffect } from "react";
 
-// Define Category and Projects interfaces
 interface Category {
   title: string;
 }
@@ -22,12 +19,11 @@ interface Projects {
 export default function Page() {
   const [projects, setProjects] = useState<Projects[]>([]);
   const [filteredProjects, setFilteredProjects] = useState<Projects[]>([]);
-  const [categories, setCategories] = useState<string[]>([]); // Store category titles for filtering
+  const [categories, setCategories] = useState<string[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
-  // Fetching the projects inside useEffect
   useEffect(() => {
     const fetchProjects = async () => {
       try {
@@ -40,17 +36,12 @@ export default function Page() {
         const data = await response.json();
         const fetchedProjects = data.data || [];
 
-        // Set projects
         setProjects(fetchedProjects);
-
-        // Get unique categories
         const categoryList: string[] = [
           "All",
           ...(Array.from(new Set(fetchedProjects.map((project: Projects) => project.category?.title))) as string[]),
         ];
         setCategories(categoryList);
-
-        // Initially display all projects
         setFilteredProjects(fetchedProjects);
       } catch (error) {
         console.error("Error fetching Projects:", error);
@@ -58,18 +49,13 @@ export default function Page() {
     };
 
     fetchProjects();
-  }, []); // Empty dependency array to run only once on mount
+  }, []);
 
-  // Handle category selection (filtering)
   const handleCategoryClick = (category: string) => {
     setSelectedCategory(category);
-
-    if (category === "All") {
-      setFilteredProjects(projects); // Show all projects
-    } else {
-      const filtered = projects.filter((project) => project.category?.title === category);
-      setFilteredProjects(filtered); // Filter projects by category
-    }
+    setFilteredProjects(
+      category === "All" ? projects : projects.filter((project) => project.category?.title === category)
+    );
   };
 
   return (
@@ -80,15 +66,16 @@ export default function Page() {
         subtitle="Our Recent Work"
         description="Transform your online presence with our expert Website Design & Development, Website Maintenance, Social Media Management & Social Media Marketing, and Landing Page Designs."
       />
+
       <main className="px-4 md:px-8 lg:px-16 py-8">
-        {/* Category Filter Row */}
+        {/* Category Filter */}
         <div className="flex justify-center space-x-6 mb-8 flex-wrap">
           {categories.map((category) => (
             <button
               key={category}
               className={`px-3 py-1 text-sm sm:text-base font-semibold transition-colors duration-300
-                ${selectedCategory === category ? "bg-orange-700 text-white" : "bg-gray-200 text-black"}
-                hover:bg-orange-500 hover:text-white rounded mb-2`}
+              ${selectedCategory === category ? "bg-orange-700 text-white" : "bg-gray-200 text-black"}
+              hover:bg-orange-500 hover:text-white rounded mb-2`}
               onClick={() => handleCategoryClick(category)}
             >
               {category}
@@ -96,43 +83,68 @@ export default function Page() {
           ))}
         </div>
 
-        {/* Display Projects */}
-        <div>
-          {filteredProjects.length === 0 ? (
-            <p>No projects found for this category.</p>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-              {filteredProjects.map((project, index) => (
-                <section key={index} className="mb-12">
-                  <Link
-                    href={project.link as string}
-                    className="group block relative overflow-hidden border-2 border-blue-950 shadow-lg hover:shadow-xl transition"
-                  >
-                    {/* <Image
-                      src={project.coverImage as string}
-                      alt={project.title as string}
-                      width={500}
-                      height={300}
-                      layout="intrinsic"
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
-                    /> */}
-
-                    <img
-                      src={project.coverImage as string}
-                      alt={project.title as string}
-                      className="object-cover transition-transform duration-500 group-hover:-translate-y-48"
-                    />
-                    <div className="absolute bottom-0 left-0 right-0 bg-black bg-opacity-60 text-white p-4">
-                      <h3 className="text-lg font-semibold">{project.title}</h3>
-                      <p className="text-sm line-clamp-2">{project.shortDescription}</p>
-                    </div>
-                  </Link>
-                </section>
-              ))}
-            </div>
-          )}
-        </div>
+        {/* Project Cards */}
+        {filteredProjects.length === 0 ? (
+          <p>No projects found for this category.</p>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {filteredProjects.map((project, index) => (
+              <section key={index} className="mb-12">
+                <div
+                  onClick={() => {
+                    setActiveIndex(index);
+                    setIsModalOpen(true);
+                  }}
+                  className="group block relative overflow-hidden border-2 border-blue-950 shadow-lg hover:shadow-xl transition cursor-pointer"
+                >
+                  <img
+                    src={project.coverImage}
+                    alt={project.title}
+                    className="object-cover transition-transform duration-500 group-hover:-translate-y-48"
+                  />
+                  <div className="absolute bottom-0 left-0 right-0 bg-black bg-opacity-60 text-white p-4">
+                    <h3 className="text-lg font-semibold">{project.title}</h3>
+                    <p className="text-sm line-clamp-2">{project.shortDescription}</p>
+                  </div>
+                </div>
+              </section>
+            ))}
+          </div>
+        )}
       </main>
+
+      {/* Modal View */}
+      {isModalOpen && activeIndex !== null && (
+        <div className="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50">
+          {/* Close Button */}
+          <button className="absolute top-4 right-4 text-white text-3xl" onClick={() => setIsModalOpen(false)}>
+            &times;
+          </button>
+
+          {/* Left Arrow */}
+          <button
+            className="absolute left-4 text-white text-4xl px-2"
+            onClick={() => setActiveIndex((prev) => (prev! > 0 ? prev! - 1 : prev))}
+          >
+            &#8592;
+          </button>
+
+          {/* Full Image */}
+          <img
+            src={filteredProjects[activeIndex].coverImage}
+            alt={filteredProjects[activeIndex].title}
+            className="max-w-[90vw] max-h-[80vh] object-contain"
+          />
+
+          {/* Right Arrow */}
+          <button
+            className="absolute right-4 text-white text-4xl px-2"
+            onClick={() => setActiveIndex((prev) => (prev! < filteredProjects.length - 1 ? prev! + 1 : prev))}
+          >
+            &#8594;
+          </button>
+        </div>
+      )}
     </>
   );
 }
