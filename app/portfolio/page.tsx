@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import { backendUrl } from "../constants/constants";
 import Cover from "@/app/components/ui/Cover";
+import CTASection from "../components/LandingPage/Hero/CTASection";
 
 interface Category {
   title: string;
@@ -87,24 +88,25 @@ export default function Page() {
         {filteredProjects.length === 0 ? (
           <p>No projects found for this category.</p>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-6 space-y-6">
             {filteredProjects.map((project, index) => (
-              <section key={index} className="mb-12">
+              <section key={index} className="mb-12 break-inside-avoid">
                 <div
                   onClick={() => {
                     setActiveIndex(index);
                     setIsModalOpen(true);
                   }}
-                  className="group block relative overflow-hidden border-2 border-blue-950 shadow-lg hover:shadow-xl transition cursor-pointer"
+                  className="group relative overflow-hidden  border-4 border-blue-600 shadow-lg hover:shadow-xl transition cursor-pointer"
                 >
                   <img
                     src={project.coverImage}
                     alt={project.title}
-                    className="object-cover transition-transform duration-500 group-hover:-translate-y-48"
+                    className=" object-cover transform transition-transform duration-1000 ease-in-out group-hover:-translate-y-48 group-hover:opacity-50"
                   />
-                  <div className="absolute bottom-0 left-0 right-0 bg-black bg-opacity-60 text-white p-4">
-                    <h3 className="text-lg font-semibold">{project.title}</h3>
-                    <p className="text-sm line-clamp-2">{project.shortDescription}</p>
+
+                  {/* Centered Overlay */}
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/45 opacity-0 group-hover:opacity-75 transition-opacity duration-500">
+                    <h3 className="text-xl md:text-2xl font-bold text-white text-center px-4">{project.title}</h3>
                   </div>
                 </div>
               </section>
@@ -145,6 +147,7 @@ export default function Page() {
           </button>
         </div>
       )}
+      <CTASection />
     </>
   );
 }
