@@ -24,6 +24,8 @@ export default function Page() {
   const [filteredProjects, setFilteredProjects] = useState<Projects[]>([]);
   const [categories, setCategories] = useState<string[]>([]); // Store category titles for filtering
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   // Fetching the projects inside useEffect
   useEffect(() => {
@@ -114,7 +116,12 @@ export default function Page() {
                       layout="intrinsic"
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
                     /> */}
-                    <img src={project.coverImage as string} alt={project.title as string} className="object-cover group-hover:scale-105 transition-transform duration-300" />
+
+                    <img
+                      src={project.coverImage as string}
+                      alt={project.title as string}
+                      className="object-cover transition-transform duration-500 group-hover:-translate-y-48"
+                    />
                     <div className="absolute bottom-0 left-0 right-0 bg-black bg-opacity-60 text-white p-4">
                       <h3 className="text-lg font-semibold">{project.title}</h3>
                       <p className="text-sm line-clamp-2">{project.shortDescription}</p>
