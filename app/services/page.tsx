@@ -50,6 +50,7 @@ const stats = [
 ];
 
 interface Service {
+  _id:string;
   title: string;
   shortDescription: string;
   description: string;
@@ -61,7 +62,7 @@ interface Service {
 export default async function Page() {
   let services: Service[] | null = null;
   try {
-    const response = await fetch(`${backendUrl}/web/services`, {
+    const response = await fetch(`${backendUrl}/api/v1/web/services`, {
       next: {
         revalidate: 60 * 5,
       },
@@ -195,7 +196,7 @@ export default async function Page() {
                 <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white">{service.title}</h2>
                 <p className="leading-relaxed text-[#D1D1D1] mt-5">{service.description}</p>
                 <Link
-                  href={getLink(service.title)}
+                  href={`/services/${service._id}`}
                   className="inline-flex items-center text-white gap-x-2 hover:text-blue-300 transition-colors mt-10"
                 >
                   Learn more
@@ -229,3 +230,4 @@ export default async function Page() {
     </>
   );
 }
+

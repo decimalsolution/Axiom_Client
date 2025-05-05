@@ -3,6 +3,7 @@ import React, { useRef } from "react";
 import RightArrow from "../../../public/RightArrow.svg";
 import LeftArrow from "../../../public/LeftArrow.svg";
 import Image from "next/image";
+import { backendUrl } from "../../constants/constants";
 import { getLink } from "@/app/services/getLink";
 import Link from "next/link";
 
@@ -18,6 +19,7 @@ import Link from "next/link";
 // ];
 interface Service {
   title: string;
+  _id:string;
 }
 
 interface ServicesScrollBarProps {
@@ -62,7 +64,7 @@ const ServicesSrollBar = ({ services }: ServicesScrollBarProps) => {
               {services.map((service, index: number) => (
                 <Link
                   key={index}
-                  href={getLink(service.title)}
+                  href={`/services/${service._id}`}
                   className={`text-white text-lg font-semibold  whitespace-nowrap px-4 py-2 rounded-md transition-colors `}
                 >
                   {service.title}

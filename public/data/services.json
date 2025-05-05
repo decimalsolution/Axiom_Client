@@ -1,0 +1,35 @@
+{
+    "heading": "Our Web Development Services",
+    "description": "With a focus on modern technologies and best practices, we ensure that every website we build is secure, responsive, and designed to drive measurable results.",
+    "services": [
+      {
+        "id": 1,
+        "icon": "https://static.vecteezy.com/system/resources/previews/010/703/146/non_2x/web-internet-globe-website-icon-in-clipart-style-vector.jpg", 
+        "title": "CMS Development",
+        "description": "Our CMS development focuses on scalability, security, and ease of use, so you can concentrate on delivering valuable content and driving engagement. With Axiom's expertise, managing your website becomes a streamlined, efficient process that adapts as your business grows.",
+        "link": "/book/custom-web-design"
+      },
+      {
+        "id": 2,
+        "icon": "https://static.vecteezy.com/system/resources/previews/010/703/146/non_2x/web-internet-globe-website-icon-in-clipart-style-vector.jpg", 
+        "title": "E-Commerce Development",
+        "description": "Whether you need a custom-built e-commerce site or integration with platforms like Shopify, WooCommerce, or Magento, our solutions are designed to enhance your digital storefront, attract more customers, and drive revenue.",
+        "link": "/book/ecommerce-development"
+      },
+      {
+        "id": 3,
+        "icon": "https://static.vecteezy.com/system/resources/previews/010/703/146/non_2x/web-internet-globe-website-icon-in-clipart-style-vector.jpg", 
+        "title": "SEO Optimization",
+        "description": "Improve your search engine ranking and drive more organic traffic.",
+        "link": "/book/seo-optimization"
+      },
+      {
+        "id": 4,
+        "icon": "https://static.vecteezy.com/system/resources/previews/010/703/146/non_2x/web-internet-globe-website-icon-in-clipart-style-vector.jpg", 
+        "title": "Website Maintenance",
+        "description": "Keep your site updated, secure, and running smoothly around the clock.",
+        "link": "/book/website-maintenance"
+      }
+    ]
+  }
+  
