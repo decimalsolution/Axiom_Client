@@ -77,7 +77,7 @@ const Footer = () => {
               <div className="flex lg:justify-center items-center gap-6 ">
                 {socialMedia?.facebook ? (
                   <Link
-                    href={socialMedia.facebook || "#"} // Fallback if facebook is missing
+                    href={socialMedia?.facebook || "#"} // Fallback if facebook is missing
                     aria-label="Facebook"
                     className="hover:text-blue-400 transition-colors"
                   >
@@ -87,7 +87,7 @@ const Footer = () => {
 
                 {socialMedia?.instagram ? (
                   <Link
-                    href={socialMedia.instagram || "#"} // Fallback if instagram is missing
+                    href={socialMedia?.instagram || "#"} // Fallback if instagram is missing
                     aria-label="Instagram"
                     className="hover:text-blue-400 transition-colors"
                   >
@@ -97,7 +97,7 @@ const Footer = () => {
 
                 {socialMedia?.linkedin ? (
                   <Link
-                    href={socialMedia.linkedin || "#"} // Fallback if linkedin is missing
+                    href={socialMedia?.linkedin || "#"} // Fallback if linkedin is missing
                     aria-label="LinkedIn"
                     className="hover:text-blue-400 transition-colors"
                   >
@@ -107,7 +107,7 @@ const Footer = () => {
 
                 {socialMedia?.youtube ? (
                   <Link
-                    href={socialMedia.youtube || "#"} // Fallback if youtube is missing
+                    href={socialMedia?.youtube || "#"} // Fallback if youtube is missing
                     aria-label="YouTube"
                     className="hover:text-blue-400 transition-colors"
                   >
