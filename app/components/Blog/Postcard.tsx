@@ -45,7 +45,7 @@ const PostCard: React.FC<PostCardProps> = (props) => {
               </p>
               {/* Title */}
               <h3
-                className="posttitle mt-2 text-xl sm:text-[24px] sm:leading-[31.75px] h-16 font-semibold line-clamp-2 text-[#1E1E1E] 
+                className="posttitle mt-2 text-xl sm:text-[24px] sm:leading-[31.75px] h-16 font-semibold line-clamp-2 text-[#1E1E1E]
               duration-300 hover:text-[var(--Blue-Color)]"
               >
                 {props.title}
