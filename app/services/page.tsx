@@ -5,7 +5,6 @@ import { backendUrl } from "../constants/constants";
 // import axios from "axios";
 import RightArrow from "@/public/RightArrow.svg";
 import WhyWorkWithUs from "../components/Services/WhyWorkWithUs";
-import { getLink } from "./getLink";
 import Loading from "../loading";
 import picture from "@/public/services/services.png";
 import cover from "@/public/about/cover.png";
@@ -96,7 +95,7 @@ export default async function Page() {
           />
         </div>
         <div
-          className="absolute  top-0 left-0 w-full h-full flex flex-col justify-center gap-y-3 md:gap-y-5 
+          className="absolute  top-0 left-0 w-full h-full flex flex-col justify-center gap-y-3 md:gap-y-5
         items-center text-white px-3"
         >
           <h1 className="text-base font-medium text-center uppercase text-[var(--Blue-Color)]">SERVICES</h1>

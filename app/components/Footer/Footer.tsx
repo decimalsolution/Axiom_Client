@@ -20,7 +20,19 @@ import useSocialMedia from "@/components/utils/aboutUs";
 
 const Footer = () => {
   const [showButton, setShowButton] = useState(false);
-  const { socialMedia, loading, error }: any = useSocialMedia(); // Call the hook
+  // Define the expected type for socialMedia
+  type SocialMedia = {
+    facebook?: string;
+    instagram?: string;
+    linkedin?: string;
+    youtube?: string;
+  };
+
+  const { socialMedia, loading, error } = useSocialMedia() as {
+    socialMedia: SocialMedia | null;
+    loading: boolean;
+    error: string | null;
+  }; // Call the hook
 
   useEffect(() => {
     const handleScroll = () => {

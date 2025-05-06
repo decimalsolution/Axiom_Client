@@ -105,7 +105,7 @@ export default function WebProcessSection() {
           <div>Error loading ...</div>
         ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 relative">
-            {data?.steps.map((step, index) => (
+            {data?.steps.map((step) => (
               <div
                 key={step._id}
                 className="relative z-50 text-center lg:text-start flex flex-col justify-center items-center

@@ -53,8 +53,8 @@ export default async function Page() {
       <Cover
         coverImage="/about/cover.png"
         title="Insights"
-        subtitle="Updates, Insights and Tips"
-        description="Stay ahead with Axiom as we bring you the latest updates, insightful perspectives, and practical tips."
+        subTitle="Updates, Insights and Tips"
+        shortDescription="Stay ahead with Axiom as we bring you the latest updates, insightful perspectives, and practical tips."
       />
 
       <BlogPosts post={post || []} category={category} />

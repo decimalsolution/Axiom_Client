@@ -3,8 +3,6 @@ import React, { useRef } from "react";
 import RightArrow from "../../../public/RightArrow.svg";
 import LeftArrow from "../../../public/LeftArrow.svg";
 import Image from "next/image";
-import { backendUrl } from "../../constants/constants";
-import { getLink } from "@/app/services/getLink";
 import Link from "next/link";
 
 // const services = [

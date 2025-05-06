@@ -13,7 +13,16 @@ import useSocialMedia from "@/components/utils/aboutUs";
 
 const Page = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const { socialMedia, loading, error }: any = useSocialMedia(); // Call the hook
+  const { socialMedia, loading, error } = useSocialMedia() as unknown as {
+    socialMedia: {
+      facebook?: string;
+      twitter?: string;
+      instagram?: string;
+      linkedin?: string;
+    };
+    loading: boolean;
+    error: string | null;
+  }; // Call the hook
 
   useEffect(() => {
     const script = document.createElement("script");

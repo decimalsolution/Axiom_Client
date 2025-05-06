@@ -52,8 +52,12 @@ export default async function Services() {
     }
     const data = await response.json();
     services = data.data;
-  } catch (error: any) {
-    console.error("Error fetching Services Data:", error.message);
+  } catch (error) {
+    if (error instanceof Error) {
+      console.error("Error fetching Services Data:", error.message);
+    } else {
+      console.error("Error fetching Services Data:", error);
+    }
   }
 
   if (!services) {

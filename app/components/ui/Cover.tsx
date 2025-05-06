@@ -5,15 +5,11 @@ interface CoverProps {
   coverImage: string;
   title: string;
   subTitle: string;
+  // description: string;
   shortDescription: string;
 }
 
-const Cover: React.FC<CoverProps> = ({
-  coverImage,
-  title,
-  subTitle,
-  shortDescription,
-}) => {
+const Cover: React.FC<CoverProps> = ({ coverImage, title, subTitle, shortDescription }) => {
   return (
     <div className="relative min-h-screen md:min-h-[650p]">
       {/* Background Image */}
@@ -28,15 +24,11 @@ const Cover: React.FC<CoverProps> = ({
       </div>
       {/* Content */}
       <div className="absolute top-0 left-0 w-full h-full flex flex-col justify-center items-center text-white px-5">
-        <h1 className="text-base font-medium text-center uppercase text-[var(--Blue-Color)]">
-          {title}
-        </h1>
+        <h1 className="text-base font-medium text-center uppercase text-[var(--Blue-Color)]">{title}</h1>
         <p className="text-center text-2xl md:text-4xl lg:text-6xl leading-[40px] lg:leading-[72px] font-semibold max-w-[884px] mt-[10px] mb-[20px]">
           {subTitle}
         </p>
-        <p className="text-center text-lg md:text-xl md:leading-[32px] max-w-2xl">
-          {shortDescription}
-        </p>
+        <p className="text-center text-lg md:text-xl md:leading-[32px] max-w-2xl">{shortDescription}</p>
       </div>
     </div>
   );

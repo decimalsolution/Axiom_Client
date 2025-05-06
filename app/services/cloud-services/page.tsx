@@ -256,8 +256,8 @@ export default function Page() {
       <Cover
         coverImage="/about/cover.png"
         title="Cloud Services"
-        subtitle="Custom-Built Websites for Modern Businesses"
-        description="We offer a comprehensive suite of web development services designed to meet your unique needs."
+        subTitle="Custom-Built Websites for Modern Businesses"
+      shortDescription="We offer a comprehensive suite of web development services designed to meet your unique needs."
       />
 
       <section className="custom-container mx-auto mb-20">
@@ -272,7 +272,7 @@ export default function Page() {
             </h3>
             <Link
               href="/contact#calendly"
-              className="bg-[var(--Blue-Color)] text-lg text-white font-medium py-5 px-6 rounded-md 
+              className="bg-[var(--Blue-Color)] text-lg text-white font-medium py-5 px-6 rounded-md
               hover:bg-[#011633] transition-colors duration-300 hidden md:inline-block lg:inline-block"
             >
               Book a Call
@@ -293,7 +293,7 @@ export default function Page() {
             <div className="inline-block md:hidden lg:hidden justify-center items-center pb-2 pt-10">
               <Link
                 href="/contact#calendly"
-                className="bg-[var(--Blue-Color)] text-lg text-white font-medium py-5 px-6 rounded-md 
+                className="bg-[var(--Blue-Color)] text-lg text-white font-medium py-5 px-6 rounded-md
               hover:bg-[#011633] transition-colors duration-300 "
               >
                 Book a Call

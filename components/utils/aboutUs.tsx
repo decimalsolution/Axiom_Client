@@ -28,8 +28,8 @@ const useSocialMedia = () => {
         } else {
           setError("No data available.");
         }
-      } catch (error: any) {
-        setError(error.message);
+      } catch (error) {
+        setError(error instanceof Error ? error.message : "An unknown error occurred");
         console.error("Error fetching contact info:", error); // Log any errors
       } finally {
         setLoading(false);
