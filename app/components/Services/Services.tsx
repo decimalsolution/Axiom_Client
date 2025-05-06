@@ -2,9 +2,6 @@ import { backendUrl } from "../../constants/constants";
 import { getLink } from "@/app/services/getLink";
 import LearnMore from "../ui/Learn More/LearnMore";
 import Image from "next/image";
-// import Link from "next/link";
-// import axiosInstance from "@/lib/axios";
-
 interface Service {
   title: string;
   shortDescription: string;
@@ -13,10 +10,6 @@ interface Service {
   coverImage: string;
   link?: string;
 }
-
-// ${[2, 5, 8].includes(index) ? "md:col-span-2" : ""}
-//                                 ${[2, 3, 8].includes(index) ? "lg:col-span-2" : ""}
-//                                 ${index === 5 ? "lg:col-span-1" : ""}`}
 
 // CTA Component to fill empty space
 const ContactCTA = ({ isLastItem }: { isLastItem: boolean }) => {
@@ -30,18 +23,6 @@ const ContactCTA = ({ isLastItem }: { isLastItem: boolean }) => {
         Let&aops;s discuss how we can create tailored software solutions to address your specific business challenges.
       </p>
       <div className="absolute bottom-6">
-        {/* <Link href="/contact" className="inline-flex items-center text-[var(--Blue-Color)] font-medium text-[18px]">
-          Contact us
-          <svg
-            className="ml-2 w-5 h-5"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-          </svg>
-        </Link> */}
         <LearnMore href="/contact" value="Contact us" borderClassName="bg-[var(--Blue-Color)]" />
       </div>
       <div className="absolute bottom-6 right-6 flex justify-end items-end">
@@ -60,19 +41,19 @@ const ContactCTA = ({ isLastItem }: { isLastItem: boolean }) => {
 export default async function Services() {
   let services: Service[] | null = null;
   try {
-    const response = await fetch(`${backendUrl}/service`, {
+    const response = await fetch(`${backendUrl}/api/v1/web/services`, {
       next: {
         revalidate: 300,
       },
     });
 
     if (!response.ok) {
-      console.error("Failed to fetch services data:", response.statusText);
+      throw new Error(`Failed to fetch services data: ${response.statusText}`);
     }
     const data = await response.json();
     services = data.data;
-  } catch (error) {
-    console.log("Error fetching Services Data:", error);
+  } catch (error: any) {
+    console.error("Error fetching Services Data:", error.message);
   }
 
   if (!services) {
