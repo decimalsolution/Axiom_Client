@@ -12,18 +12,16 @@ import {
 import Link from "next/link";
 
 interface Faq {
-  id: number;
+  _id: string;
   question: string;
   answer: string;
 }
 
-interface FaqsData {
-  faqs: Faq[];
-}
+
 
 
 const FAQs = () => {
-  const [data, setData] = useState<FaqsData>({ faqs: [] });
+  const [data, setData] = useState<Faq[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [Error, setError] = useState<boolean>(false);
 
@@ -31,8 +29,8 @@ const FAQs = () => {
     const fetchdata = async () => {
       try {
         setLoading(true);
-        const response = await axios.get<FaqsData>(`/public/data/faqs.json`);
-        setData(response.data);
+        const response = await axios(`${backendUrl}/api/v1/web/faq`);
+        setData(response.data.data);
         setLoading(false);
       } catch (error) {
         console.error("Error fetching web features:", error);
@@ -96,7 +94,7 @@ const FAQs = () => {
           </Link>
         </div>
 {loading ? (<Accordion type="single" collapsible className="w-full space-y-4">
-          {data.faqs.map((faq, index) => (
+          {data.map((faq, index) => (
             <AccordionItem
               key={index}
               value={`item-${index}`}
@@ -112,7 +110,7 @@ const FAQs = () => {
           ))}
         </Accordion>): !Error && data ? (
           <Accordion type="single" collapsible className="w-full space-y-4">
-          {data.faqs.map((faq, index) => (
+          {data.map((faq, index) => (
             <AccordionItem
               key={index}
               value={`item-${index}`}
@@ -128,7 +126,7 @@ const FAQs = () => {
           ))}
         </Accordion>
         ):(
-          <div>error finding ...</div>
+          <div>Error finding ...</div>
         )}
        
       </section>
