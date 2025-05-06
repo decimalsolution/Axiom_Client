@@ -12,8 +12,7 @@ const page = async () => {
 
   let post: Post | null = null;
   try {
-
-    const response = await fetch(`${backendUrl}/privacy-policy`, {
+    const response = await fetch(`${backendUrl}/api/v1/web/privacy-policy`, {
       next: {
         revalidate: 60 * 5,
       },
@@ -30,10 +29,7 @@ const page = async () => {
 
   return (
     <div className="mt-[120px] mb-10 xl:mt-[168px] max-w-[950px] mx-auto px-4  post-content">
-      <div
-        dangerouslySetInnerHTML={{ __html: post?.policyTitle || "" }}
-        className="text-[60px]"
-      />
+      <div dangerouslySetInnerHTML={{ __html: post?.policyTitle || "" }} className="text-[60px]" />
       {/* <p>{formattedDate}</p> */}
       <div dangerouslySetInnerHTML={{ __html: post?.policyData || "" }} />
     </div>

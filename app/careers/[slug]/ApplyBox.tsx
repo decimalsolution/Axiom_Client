@@ -10,7 +10,6 @@ import Image from "next/image";
 import { X } from "lucide-react";
 import Link from "next/link";
 
-
 const ApplyBox = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [formData, setFormData] = useState({
@@ -92,8 +91,7 @@ const ApplyBox = () => {
         const url = await uploadSingleFile({
           file: selectedFile,
           folderName: "resumes",
-          setProgress: (progress: number) =>
-            console.log("Upload progress:", progress),
+          setProgress: (progress: number) => console.log("Upload progress:", progress),
         });
         // console.log("Uploaded file URL:", url);
         setFormData((prev) => ({ ...prev, resume: url }));
@@ -129,10 +127,7 @@ const ApplyBox = () => {
 
     try {
       setLoading(true);
-      const response = await axios.post(
-        `${backendUrl}/jobApplications`,
-        formData
-      );
+      const response = await axios.post(`${backendUrl}/api/v1/web/jobApplications`, formData);
 
       if (response.status === 201) {
         setLoading(false);
@@ -163,12 +158,9 @@ const ApplyBox = () => {
         <h2 className="text-6xl  leading-none font-bold">
           Thank You<span className="text-[var(--Blue-Color)]">.</span>
         </h2>
-        <h3 className="text-2xl  font-semibold mt-6">
-          We&apos;ve got your Application.
-        </h3>
+        <h3 className="text-2xl  font-semibold mt-6">We&apos;ve got your Application.</h3>
         <p className="text-[#454545] text-lg mb-6 mt-4">
-          Thanks for Applied. Our team will reach out to you as soon as
-          possible.
+          Thanks for Applied. Our team will reach out to you as soon as possible.
         </p>
         <Link
           href="/careers"
@@ -183,9 +175,7 @@ const ApplyBox = () => {
   return (
     <div className="bg-[#EDF3FF] rounded-3xl p-10 h-fit">
       <form onSubmit={handleSubmit} className="space-y-6">
-        <h3 className="font-semibold text-[26px] text-[#1E1E1E]">
-          Apply for this Job
-        </h3>
+        <h3 className="font-semibold text-[26px] text-[#1E1E1E]">Apply for this Job</h3>
         {/* Resume Dropzone */}
         <div
           {...getRootProps()}
@@ -194,11 +184,7 @@ const ApplyBox = () => {
           <input {...getInputProps()} />
           {resume ? (
             <div className="flex items-center justify-between">
-              <p
-                className={
-                  uploadingResume ? "text-yellow-500" : "text-green-500"
-                }
-              >
+              <p className={uploadingResume ? "text-yellow-500" : "text-green-500"}>
                 {uploadingResume ? "Uploading: " : "Selected file: "}
                 {resume.name}
               </p>
@@ -218,16 +204,17 @@ const ApplyBox = () => {
             <div className="space-y-[10px] cursor-pointer">
               <p className="underline underline-offset-4 flex justify-center gap-x-2 font-semibold text-[var(--Blue-Color)]">
                 {/* <Image src={upload} alt="upload"></Image> */}
-                <Image src={upload} alt="upload" width={16} height={16} style={{ width: 'auto', height: 'auto' }}></Image>
-
+                <Image
+                  src={upload}
+                  alt="upload"
+                  width={16}
+                  height={16}
+                  style={{ width: "auto", height: "auto" }}
+                ></Image>
                 Upload resume
               </p>
-              <p>
-                10mb max file size (Allowed file types are .doc, .pdf, .docx,)
-              </p>
-              {errors.resume && (
-                <p className="text-red-500 text-sm mt-1">{errors.resume}</p>
-              )}
+              <p>10mb max file size (Allowed file types are .doc, .pdf, .docx,)</p>
+              {errors.resume && <p className="text-red-500 text-sm mt-1">{errors.resume}</p>}
             </div>
           )}
         </div>
@@ -247,16 +234,12 @@ const ApplyBox = () => {
             <label
               htmlFor="FirstName"
               className={`absolute left-3 top-2 text-sm text-gray-400 transition-all duration-200 transform ${
-                formData.FirstName
-                  ? "-translate-y-6 scale-90 text-blue-500"
-                  : ""
+                formData.FirstName ? "-translate-y-6 scale-90 text-blue-500" : ""
               } peer-focus:-translate-y-6 peer-focus:scale-90 peer-focus:text-blue-500`}
             >
               First Name*
             </label>
-            {errors.FirstName && (
-              <p className="text-red-500 text-sm mt-1">{errors.FirstName}</p>
-            )}
+            {errors.FirstName && <p className="text-red-500 text-sm mt-1">{errors.FirstName}</p>}
           </div>
 
           {/* Last Name */}
@@ -278,9 +261,7 @@ const ApplyBox = () => {
             >
               Last Name*
             </label>
-            {errors.LastName && (
-              <p className="text-red-500 text-sm mt-1">{errors.LastName}</p>
-            )}
+            {errors.LastName && <p className="text-red-500 text-sm mt-1">{errors.LastName}</p>}
           </div>
 
           {/* Email Field */}
@@ -302,9 +283,7 @@ const ApplyBox = () => {
             >
               Email*
             </label>
-            {errors.email && (
-              <p className="text-red-500 text-sm mt-1">{errors.email}</p>
-            )}
+            {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
           </div>
 
           {/* Phone Field */}
@@ -321,18 +300,12 @@ const ApplyBox = () => {
             <label
               htmlFor="contactNumber"
               className={`absolute left-3 top-2 text-sm text-gray-400 transition-all duration-200 transform ${
-                formData.contactNumber
-                  ? "-translate-y-6 scale-90 text-blue-500"
-                  : ""
+                formData.contactNumber ? "-translate-y-6 scale-90 text-blue-500" : ""
               } peer-focus:-translate-y-6 peer-focus:scale-90 peer-focus:text-blue-500`}
             >
               Phone*
             </label>
-            {errors.contactNumber && (
-              <p className="text-red-500 text-sm mt-1">
-                {errors.contactNumber}
-              </p>
-            )}
+            {errors.contactNumber && <p className="text-red-500 text-sm mt-1">{errors.contactNumber}</p>}
           </div>
         </div>
 
@@ -342,11 +315,7 @@ const ApplyBox = () => {
           className="bg-[var(--Blue-Color)] hover:bg-[#011633] w-full text-lg text-white font-medium py-3 px-6 rounded-md hover:text-white transition-colors duration-300"
           disabled={loading || uploadingResume}
         >
-          {uploadingResume
-            ? "Uploading Resume..."
-            : loading
-            ? "Submitting..."
-            : "Apply Now"}
+          {uploadingResume ? "Uploading Resume..." : loading ? "Submitting..." : "Apply Now"}
         </button>
       </form>
     </div>

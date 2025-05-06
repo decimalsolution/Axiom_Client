@@ -19,6 +19,7 @@ const Page = () => {
       twitter?: string;
       instagram?: string;
       linkedin?: string;
+      email?: string;
     };
     loading: boolean;
     error: string | null;
@@ -85,7 +86,9 @@ const Page = () => {
                       className="flex items-center gap-x-[20px] text-xl font-medium text-white hover:text-blue-300 transition-colors"
                     >
                       <Image src={Email} width={24} height={24} alt="Email Icon" />
-                      <u className="underline underline-offset-4 text-[17px] lg:text-xl">connect@axiomsolinc.com</u>
+                      <u className="underline underline-offset-4 text-[17px] lg:text-xl">
+                        {socialMedia?.email || "connect@axiomsolinc.com"}
+                      </u>
                     </a>
                     <a
                       href="tel:+19095598113"

@@ -33,7 +33,7 @@ const PostView = async ({ params }: Params) => {
   //  For Current Blog Post from the backend
   let post: Post | null = null;
   try {
-    const response = await fetch(`${backendUrl}/web/blogs/${slug}`, {
+    const response = await fetch(`${backendUrl}/api/v1/web/blogs/${slug}`, {
       next: {
         revalidate: 60 * 5,
       },
@@ -51,7 +51,7 @@ const PostView = async ({ params }: Params) => {
   // For Related Blog Post from the backend
   let relatedpost: Post[] = [];
   try {
-    const response = await fetch(`${backendUrl}/blog`, {
+    const response = await fetch(`${backendUrl}/api/v1/web/blog`, {
       next: {
         revalidate: 60 * 5,
       },
@@ -78,18 +78,9 @@ const PostView = async ({ params }: Params) => {
         {/* Content */}
         <div className="max-w-[950px] mx-auto">
           {/* Back Button */}
-          <Link
-            href="/insights"
-            className="text-[var(--Blue-Color)] text-lg flex items-center gap-x-2"
-          >
+          <Link href="/insights" className="text-[var(--Blue-Color)] text-lg flex items-center gap-x-2">
             <span className="">
-              <svg
-                width="9"
-                height="16"
-                viewBox="0 0 9 16"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
+              <svg width="9" height="16" viewBox="0 0 9 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path
                   d="M8.3125 15.6208L2.73364 7.8104L8.3125 0L5.57886 4.77965e-07L1.36561e-06 7.8104L5.57886 15.6208L8.3125 15.6208Z"
                   fill="#1C85FF"
@@ -124,9 +115,7 @@ const PostView = async ({ params }: Params) => {
               {/* <h2 className="text-2xl font-semibold font-roboto "> {post.blogTitle} </h2> */}
               <div className="space-x-3 flex items-center pt-1 text-gray-400 text-sm">
                 <a href="" className="hover:text-blue-500 ">
-                  <span className="flex items-center gap-1">
-                    {post.authorName}
-                  </span>
+                  <span className="flex items-center gap-1">{post.authorName}</span>
                 </a>
                 <div className="text-[10px]  text-gray-400 md:text-base lg:text-sm xl:text-sm 2xl:text-md ">
                   {new Date(post.createdAt).toLocaleDateString("en-GB", {
@@ -221,13 +210,7 @@ const PostView = async ({ params }: Params) => {
           {/* Centered Logo */}
           <div className="relative flex justify-center">
             <div className="bg-white px-4">
-              <svg
-                width="23"
-                height="19"
-                viewBox="0 0 23 19"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
+              <svg width="23" height="19" viewBox="0 0 23 19" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path
                   d="M2 17.0566H8.95787L11.0988 13.8453M11.0988 13.8453L14.3101 9.02832L20.4651 17.0566H13.7749L11.0988 13.8453Z"
                   stroke="url(#paint0_linear_450_1385)"
@@ -267,9 +250,7 @@ const PostView = async ({ params }: Params) => {
           </div>
         </div>
         {/* Realated Post */}
-        <h4 className="text-center text-[#1E1E1E] text-[44px] font-semibold">
-          Related Reads You Might Like
-        </h4>
+        <h4 className="text-center text-[#1E1E1E] text-[44px] font-semibold">Related Reads You Might Like</h4>
         <div className="Related-Post grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 mt-5 ">
           {relatedpost.map((item, index) => (
             <div key={index} className="bg-white rounded-md">

@@ -23,7 +23,7 @@ interface TeamMember {
 export default async function Page() {
   const fetchTeamMembers = async (): Promise<TeamMember[]> => {
     try {
-      const response = await fetch(`${backendUrl}/web/teamMembers`, {
+      const response = await fetch(`${backendUrl}/api/v1/web/teamMembers`, {
         next: { revalidate: 300 },
       });
 

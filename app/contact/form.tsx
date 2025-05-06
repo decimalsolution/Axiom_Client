@@ -31,11 +31,7 @@ const Form: React.FC<FormProps> = ({ onFormSuccess }) => {
   // console.log("loading", loading);
 
   // Handle input change
-  const handleInputChange = (
-    e: React.ChangeEvent<
-      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >
-  ) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
     setErrors({ ...errors, [name]: "" }); // Reset error for the field
@@ -94,7 +90,7 @@ const Form: React.FC<FormProps> = ({ onFormSuccess }) => {
 
     try {
       setLoading(true);
-      const response = await axios.post(`${backendUrl}/quote`, formData);
+      const response = await axios.post(`${backendUrl}/api/v1/web/quote`, formData);
 
       if (response.status === 201) {
         setLoading(false);
@@ -124,19 +120,15 @@ const Form: React.FC<FormProps> = ({ onFormSuccess }) => {
       <div>
         <h2 className="text-2xl md:text-3xl lg:text-[44px] lg:leading-[60px] font-semibold  text-center lg:text-start px-2 md:px-14 lg:px-0">
           We will be happy to tell you more about what{" "}
-          <span className="text-[var(--Blue-Color)] italic">WE CAN DO</span> for
-          you
+          <span className="text-[var(--Blue-Color)] italic">WE CAN DO</span> for you
         </h2>
         <p className="text-[#7B8CA3] text-lg lg:max-w-xl mt-5  text-center lg:text-start  px-2 md:px-14 lg:px-0">
-          We&apos;d love to connect with you and learn more about what we can
-          build together. Tell us a few details and we&apos;ll be in touch.
+          We&apos;d love to connect with you and learn more about what we can build together. Tell us a few details and
+          we&apos;ll be in touch.
         </p>
       </div>
       {/* Contact Forn */}
-      <form
-        onSubmit={handleSubmit}
-        className="space-y-6  bg-[#011330] border-b-0 pb-10 rounded-t-[20px] px-6 pt-10"
-      >
+      <form onSubmit={handleSubmit} className="space-y-6  bg-[#011330] border-b-0 pb-10 rounded-t-[20px] px-6 pt-10">
         <div className="grid md:grid-cols-2 gap-6">
           <div className="relative w-full">
             <input
@@ -151,16 +143,12 @@ const Form: React.FC<FormProps> = ({ onFormSuccess }) => {
             <label
               htmlFor="quoteName"
               className={`absolute left-3 top-2 text-sm text-gray-400 transition-all duration-200 transform ${
-                formData.quoteName
-                  ? "-translate-y-6 scale-90 text-blue-500"
-                  : ""
+                formData.quoteName ? "-translate-y-6 scale-90 text-blue-500" : ""
               } peer-focus:-translate-y-6 peer-focus:scale-90 peer-focus:text-blue-500`}
             >
               Your Name*
             </label>
-            {errors.quoteName && (
-              <p className="text-red-500 text-sm mt-1">{errors.quoteName}</p>
-            )}
+            {errors.quoteName && <p className="text-red-500 text-sm mt-1">{errors.quoteName}</p>}
           </div>
 
           {/* Email Field */}
@@ -177,16 +165,12 @@ const Form: React.FC<FormProps> = ({ onFormSuccess }) => {
             <label
               htmlFor="quoteEmail"
               className={`absolute left-3 top-2 text-sm text-gray-400 transition-all duration-200 transform ${
-                formData.quoteEmail
-                  ? "-translate-y-6 scale-90 text-blue-500"
-                  : ""
+                formData.quoteEmail ? "-translate-y-6 scale-90 text-blue-500" : ""
               } peer-focus:-translate-y-6 peer-focus:scale-90 peer-focus:text-blue-500`}
             >
               Email*
             </label>
-            {errors.quoteEmail && (
-              <p className="text-red-500 text-sm mt-1">{errors.quoteEmail}</p>
-            )}
+            {errors.quoteEmail && <p className="text-red-500 text-sm mt-1">{errors.quoteEmail}</p>}
           </div>
 
           {/* Phone Field */}
@@ -203,16 +187,12 @@ const Form: React.FC<FormProps> = ({ onFormSuccess }) => {
             <label
               htmlFor="quoteMobile"
               className={`absolute left-3 top-2 text-sm text-gray-400 transition-all duration-200 transform ${
-                formData.quoteMobile
-                  ? "-translate-y-6 scale-90 text-blue-500"
-                  : ""
+                formData.quoteMobile ? "-translate-y-6 scale-90 text-blue-500" : ""
               } peer-focus:-translate-y-6 peer-focus:scale-90 peer-focus:text-blue-500`}
             >
               Phone*
             </label>
-            {errors.quoteMobile && (
-              <p className="text-red-500 text-sm mt-1">{errors.quoteMobile}</p>
-            )}
+            {errors.quoteMobile && <p className="text-red-500 text-sm mt-1">{errors.quoteMobile}</p>}
           </div>
 
           {/* Technology Field */}
@@ -236,9 +216,7 @@ const Form: React.FC<FormProps> = ({ onFormSuccess }) => {
             <label
               htmlFor="quoteTechnology"
               className={`absolute left-3 top-2 text-sm text-gray-400 transition-all duration-200 transform ${
-                formData.quoteTechnology
-                  ? "-translate-y-6 scale-90 text-blue-500"
-                  : ""
+                formData.quoteTechnology ? "-translate-y-6 scale-90 text-blue-500" : ""
               } peer-focus:-translate-y-6 peer-focus:scale-90 peer-focus:text-blue-500`}
             >
               How Can We Help*
@@ -246,11 +224,7 @@ const Form: React.FC<FormProps> = ({ onFormSuccess }) => {
 
             <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 pointer-events-none" />
 
-            {errors.quoteTechnology && (
-              <p className="text-red-500 text-sm mt-1">
-                {errors.quoteTechnology}
-              </p>
-            )}
+            {errors.quoteTechnology && <p className="text-red-500 text-sm mt-1">{errors.quoteTechnology}</p>}
           </div>
 
           {/* <div className="space-y-2">
@@ -293,18 +267,12 @@ const Form: React.FC<FormProps> = ({ onFormSuccess }) => {
           <label
             htmlFor="quoteDescription"
             className={`absolute left-3 top-2 text-sm text-gray-400 transition-all duration-200 transform ${
-              formData.quoteDescription
-                ? "-translate-y-6 scale-90 text-blue-500"
-                : ""
+              formData.quoteDescription ? "-translate-y-6 scale-90 text-blue-500" : ""
             } peer-focus:-translate-y-6 peer-focus:scale-90 peer-focus:text-blue-500`}
           >
             Your Message*
           </label>
-          {errors.quoteDescription && (
-            <p className="text-red-500 text-sm mt-1">
-              {errors.quoteDescription}
-            </p>
-          )}
+          {errors.quoteDescription && <p className="text-red-500 text-sm mt-1">{errors.quoteDescription}</p>}
         </div>
 
         <div className="flex justify-center lg:justify-end">
