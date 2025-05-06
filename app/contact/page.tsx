@@ -101,7 +101,7 @@ const Page = () => {
                   <div className="flex space-x-4 justify-center items-center lg:justify-start lg:items-start">
                     {socialMedia?.facebook && (
                       <a
-                        href={socialMedia.facebook || "#"}
+                        href={socialMedia?.facebook || "#"}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="Facebook"
@@ -112,7 +112,7 @@ const Page = () => {
 
                     {socialMedia?.twitter && (
                       <a
-                        href={socialMedia.twitter || "#"}
+                        href={socialMedia?.twitter || "#"}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="Twitter"
@@ -123,7 +123,7 @@ const Page = () => {
 
                     {socialMedia?.instagram && (
                       <a
-                        href={socialMedia.instagram || "#"}
+                        href={socialMedia?.instagram || "#"}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="Instagram"
@@ -134,7 +134,7 @@ const Page = () => {
 
                     {socialMedia?.linkedin && (
                       <a
-                        href={socialMedia.linkedin || "#"}
+                        href={socialMedia?.linkedin || "#"}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="LinkedIn"
