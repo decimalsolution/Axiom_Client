@@ -22,8 +22,8 @@ const useSocialMedia = () => {
         console.log("Fetched Data:", data); // Log the fetched data
 
         // Ensure data is not null and contains the correct 'data' object
-        if (data.success && data.data[0]) {
-          console.log("Social Media Data Set:", data.data[0]); // Log data before setting the state
+        if (data.success && data.data) {
+          console.log("Social Media Data Set:", data.data); // Log data before setting the state
           setSocialMedia(data.data); // Assuming 'data.data' is now an object
         } else {
           setError("No data available.");
