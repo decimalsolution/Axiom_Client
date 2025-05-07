@@ -12,7 +12,7 @@ const page = async () => {
 
   let post: Post | null = null;
   try {
-    const response = await fetch(`${backendUrl}/api/v1/web/privacy-policy`, {
+    const response = await fetch(`${backendUrl}/api/v1/privacy-policy`, {
       next: {
         revalidate: 60 * 5,
       },
