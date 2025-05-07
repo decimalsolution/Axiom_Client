@@ -18,8 +18,10 @@ const Page = () => {
       facebook?: string;
       twitter?: string;
       instagram?: string;
-      linkedin?: string;
-      email?: string;
+      linkedIn?: string;
+      primaryEmail?: string;
+      primaryContact?: string;
+      primaryAddress?: string;
     };
     loading: boolean;
     error: string | null;
@@ -87,7 +89,9 @@ const Page = () => {
                     >
                       <Image src={Email} width={24} height={24} alt="Email Icon" />
                       <u className="underline underline-offset-4 text-[17px] lg:text-xl">
-                        {socialMedia?.email || "connect@axiomsolinc.com"}
+                        {/* {socialMedia?.primaryEmail || "connect@axiomsolinc.com"} */}
+
+                        {`mailto:${socialMedia?.primaryEmail || "connect@axiomsolinc.com"}`}
                       </u>
                     </a>
                     <a
@@ -144,9 +148,9 @@ const Page = () => {
                       </a>
                     )}
 
-                    {socialMedia?.linkedin && (
+                    {socialMedia?.linkedIn && (
                       <a
-                        href={socialMedia?.linkedin || "#"}
+                        href={socialMedia?.linkedIn || "#"}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="LinkedIn"
