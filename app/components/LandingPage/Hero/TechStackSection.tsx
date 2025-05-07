@@ -1,8 +1,7 @@
 "use client";
 import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
-import pic from "@/public/CTA/representation.png";
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import { useRef } from "react";
 
 // Import tech icons - using PNG files from the provided paths
@@ -20,12 +19,6 @@ import bootstrapIcon from "@/public/tech/bootstrap.png";
 import sqlIcon from "@/public/tech/sql.png";
 
 export default function TechStackSection() {
-  interface Stat {
-    name: string;
-    percentage: number;
-    color: string;
-  }
-
   interface TechIcon {
     icon: StaticImageData;
     alt: string;
@@ -37,14 +30,6 @@ export default function TechStackSection() {
     };
     size: string;
   }
-
-  const stats: Stat[] = [
-    { name: "Digital Solutions", percentage: 87, color: "#3B82F6" }, // blue-500
-    { name: "Web & App Development", percentage: 91, color: "#2563EB" }, // blue-600
-    { name: "DevOps Solutions", percentage: 90, color: "#1D4ED8" }, // blue-700
-    { name: "Cyber Security Solutions", percentage: 89, color: "#1E40AF" }, // blue-800
-    { name: "Business Process Outsourcing", percentage: 95, color: "#1E3A8A" }, // blue-900
-  ];
 
   // Reorganized tech stack icons with better positioning
   // Left side icons
@@ -68,11 +53,6 @@ export default function TechStackSection() {
   ];
 
   const ref = useRef(null);
-  const isInView = useInView(ref, {
-    once: false,
-    margin: "0px 0px -200px 0px",
-  });
-
   // Animation variants for floating effect
   const floatingAnimation = {
     initial: { y: 0 },
@@ -88,33 +68,13 @@ export default function TechStackSection() {
     }),
   };
 
-  // New circular progress animation
-  const circleVariants = {
-    hidden: (i: number) => ({
-      pathLength: 0,
-      opacity: 0,
-      transition: {
-        pathLength: { delay: i * 0.2, type: "spring", duration: 1.5, bounce: 0 },
-        opacity: { delay: i * 0.2, duration: 0.5 },
-      },
-    }),
-    visible: (i: number) => ({
-      pathLength: 1,
-      opacity: 1,
-      transition: {
-        pathLength: { delay: i * 0.2, type: "spring", duration: 1.5, bounce: 0 },
-        opacity: { delay: i * 0.2, duration: 0.5 },
-      },
-    }),
-  };
-
   return (
     // <div className="container mx-auto px-4 relative md:px-[50px] lg:px-0">
     <section className="py-16 bg-gradient  lg:py-24  sm:px-6   h-screen">
       <h2 className="text-center text-[32px] leading-[42px] font-semibold md:text-3xl lg:text-4xl lg:font-bold text-white mb-4 md:pr-5">
         Our Tech Stack Behind Every Scalable Solution
       </h2>
-      <div className=" mx-auto  ">
+      <div ref={ref} className=" mx-auto  ">
         {/* Tech Stack Showcase */}
         <div className="relative min-h-[400px]  lg:min-h-[500px] mb-  py-44 rounded-3xl overflow-hidden">
           {/* Left side icons - Desktop only */}

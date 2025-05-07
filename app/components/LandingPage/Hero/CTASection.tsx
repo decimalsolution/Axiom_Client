@@ -1,41 +1,9 @@
 "use client";
-import Image, { StaticImageData } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import pic from "@/public/CTA/representation.png";
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-
-// Import tech icons - using PNG files from the provided paths
-import reactIcon from "@/public/tech/react2.png";
-import nodeIcon from "@/public/tech/nodejs.png";
-import expressIcon from "@/public/tech/express.png";
-import jsIcon from "@/public/tech/js.png";
-import sassIcon from "@/public/tech/sass.png";
-import typescriptIcon from "@/public/tech/typescript.png";
-import mongodbIcon from "@/public/tech/mongodb2.png";
-import flutterIcon from "@/public/tech/flutter.png";
-import nextJsIcon from "@/public/tech/nextjs.png";
-import githubIcon from "@/public/tech/github.png";
-import bootstrapIcon from "@/public/tech/bootstrap.png";
-import sqlIcon from "@/public/tech/sql.png";
 
 export default function AxiomCTASection() {
-  interface Stat {
-    name: string;
-    percentage: number;
-    color: string;
-  }
-
-  const stats: Stat[] = [
-    { name: "Digital Solutions", percentage: 87, color: "#3B82F6" }, // blue-500
-    { name: "Web & App Development", percentage: 91, color: "#2563EB" }, // blue-600
-    { name: "DevOps Solutions", percentage: 90, color: "#1D4ED8" }, // blue-700
-    { name: "Cyber Security Solutions", percentage: 89, color: "#1E40AF" }, // blue-800
-    { name: "Business Process Outsourcing", percentage: 95, color: "#1E3A8A" }, // blue-900
-  ];
-
-  const ref = useRef(null);
-
   return (
     <section className="py-16 lg:py-24 px-4 sm:px-6 lg:px-8">
       <div className="container px-4 mx-auto">

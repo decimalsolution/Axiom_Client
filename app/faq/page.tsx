@@ -8,8 +8,8 @@ import { Faq } from "../services/[slug]/FAQs";
 export default function Page() {
   const [visibleItems, setVisibleItems] = useState(6);
   const [data, setData] = useState<Faq[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [Error, setError] = useState<boolean>(false);
+  const [, setLoading] = useState<boolean>(true);
+  const [, setError] = useState<boolean>(false);
 
   useEffect(() => {
     const fetchdata = async () => {

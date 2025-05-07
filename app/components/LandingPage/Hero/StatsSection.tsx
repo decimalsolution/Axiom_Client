@@ -1,5 +1,4 @@
 "use client";
-import { StaticImageData } from "next/image";
 import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
