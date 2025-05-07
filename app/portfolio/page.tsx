@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { backendUrl } from "../constants/constants";
 import Cover from "@/app/components/ui/Cover";
 import CTASection from "../components/LandingPage/Hero/CTASection";
+import TechStackSection from "../components/LandingPage/Hero/TechStackSection";
 
 interface Category {
   title: string;
@@ -147,6 +148,7 @@ export default function Page() {
           </button>
         </div>
       )}
+      <TechStackSection />
       <CTASection />
     </>
   );
