@@ -84,31 +84,46 @@ const Page = () => {
                   <p className="text-[#7B8CA3] md:text-xl font-semibold mb-5">Meanwhile you can contact us at:</p>
                   <div className="space-y-10">
                     <a
-                      href="mailto:connect@axiomsolinc.com"
+                      href={`mailto:${socialMedia?.primaryEmail || "connect@axiomsolinc.com"}`}
                       className="flex items-center gap-x-[20px] text-xl font-medium text-white hover:text-blue-300 transition-colors"
-                    >
+                    ></a>
+
+                    <div className="flex items-center gap-x-[20px] text-xl font-medium text-white hover:text-blue-300">
                       <Image src={Email} width={24} height={24} alt="Email Icon" />
                       <u className="underline underline-offset-4 text-[17px] lg:text-xl">
-                        {/* {socialMedia?.primaryEmail || "connect@axiomsolinc.com"} */}
-
-                        {`mailto:${socialMedia?.primaryEmail || "connect@axiomsolinc.com"}`}
+                        <Link
+                          href={`mailto:${socialMedia?.primaryEmail || "connect@axiomsolinc.com"}`}
+                          className="hover:text-blue-400 transition-colors"
+                        >
+                          {socialMedia?.primaryEmail}
+                        </Link>
                       </u>
-                    </a>
-                    <a
-                      href="tel:+19095598113"
-                      className="flex items-center gap-x-[20px]  text-[17px] lg:text-xl font-medium text-white
-                       hover:text-blue-300 transition-colors"
-                    >
+                    </div>
+
+                    <div className="flex items-center gap-x-[20px] text-xl font-medium text-white hover:text-blue-300">
                       <Image src={Phone} width={24} height={24} alt="Phone Icon" />
-                      <u className="underline underline-offset-8">+1 (310) 707-3291</u>
-                    </a>
+                      <u className="underline underline-offset-8">
+                        <Link
+                          href={`tel:${socialMedia?.primaryContact || ""}`}
+                          className="hover:text-blue-400 transition-colors"
+                        >
+                          {socialMedia?.primaryContact}
+                        </Link>
+                      </u>
+                    </div>
                     <div className="flex items-center gap-x-[20px] text-xl font-medium text-white hover:text-blue-300">
                       <Image src={Location} width={24} height={24} alt="Location" />
-                      <span className=" text-[17px] lg:text-xl">
-                        2768 Sepulveda Blvd#1062
-                        <br />
-                        Torrance, CA 90505
-                      </span>
+
+                      <Link
+                        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                          socialMedia?.primaryAddress || ""
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-blue-400 transition-colors"
+                      >
+                        {socialMedia?.primaryAddress}
+                      </Link>
                     </div>
                   </div>
                 </div>
