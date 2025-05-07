@@ -27,20 +27,21 @@ export default function StatsSection() {
 
   // New circular progress animation
   const circleVariants = {
-    hidden: (i: number) => ({
-      pathLength: 0,
-      opacity: 0,
-      transition: {
-        pathLength: { delay: i * 0.2, type: "spring", duration: 1.5, bounce: 0 },
-        opacity: { delay: i * 0.2, duration: 0.5 },
-      },
-    }),
+    hidden: { pathLength: 0, opacity: 0 },
     visible: (i: number) => ({
-      pathLength: 1,
+      pathLength: stats[i].percentage / 100,
       opacity: 1,
       transition: {
-        pathLength: { delay: i * 0.2, type: "spring", duration: 1.5, bounce: 0 },
-        opacity: { delay: i * 0.2, duration: 0.5 },
+        pathLength: {
+          delay: i * 0.2,
+          type: "spring",
+          duration: 1.5,
+          bounce: 0,
+        },
+        opacity: {
+          delay: i * 0.2,
+          duration: 0.5,
+        },
       },
     }),
   };
@@ -48,9 +49,9 @@ export default function StatsSection() {
   return (
     // <div className="container mx-auto px-4 relative md:px-[50px] lg:px-0">
     <section className="py-16  lg:py-24  sm:px-6 ">
-      <div className="grid lg:grid-cols-2 gap-12 items-start mt-12">
+      <div className="grid lg:grid-cols-2 gap-12 items-start mt-12ref={ref}">
         {/* Circular Progress Charts */}
-        <div className="bg-blue-50/50 p-8 rounded-3xl">
+        <div ref={ref} className="bg-blue-50/50 p-8 rounded-3xl">
           <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
             {stats.map((stat, index) => (
               <div key={stat.name} className="flex flex-col items-center justify-center text-center">
@@ -67,9 +68,6 @@ export default function StatsSection() {
                       stroke={stat.color}
                       strokeWidth="8"
                       strokeLinecap="round"
-                      strokeDasharray="283"
-                      strokeDashoffset="0"
-                      transform="rotate(-90 50 50)"
                       custom={index}
                       variants={circleVariants}
                       initial="hidden"
