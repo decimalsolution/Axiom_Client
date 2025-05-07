@@ -26,6 +26,9 @@ const Footer = () => {
     instagram?: string;
     linkedin?: string;
     youtube?: string;
+    primaryEmail?: string;
+    primaryContact?: string;
+    primaryAddress?: string;
   };
 
   const { socialMedia, loading, error } = useSocialMedia() as {
@@ -85,47 +88,39 @@ const Footer = () => {
             {/* Contact Information */}
             <div>
               <h3 className="text-xl font-semibold mb-6">Let&apos;s Get in Touch</h3>
-
-              <div className="flex lg:justify-center items-center gap-6 ">
-                {socialMedia?.facebook ? (
+              <div className="space-y-4">
+                <div>
+                  <p className="text-blue-400">Email:</p>
                   <Link
-                    href={socialMedia?.facebook || "#"} // Fallback if facebook is missing
-                    aria-label="Facebook"
+                    href={`mailto:${socialMedia?.primaryEmail || "connect@axiomsolinc.com"}`}
                     className="hover:text-blue-400 transition-colors"
                   >
-                    <Facebook size={26} />
+                    {socialMedia?.primaryEmail}
                   </Link>
-                ) : null}
-
-                {socialMedia?.instagram ? (
+                </div>
+                <div>
+                  <p className="text-blue-400">Phone:</p>
                   <Link
-                    href={socialMedia?.instagram || "#"} // Fallback if instagram is missing
-                    aria-label="Instagram"
+                    href={`tel:${socialMedia?.primaryContact || ""}`}
                     className="hover:text-blue-400 transition-colors"
                   >
-                    <Instagram size={26} />
+                    {socialMedia?.primaryContact}
                   </Link>
-                ) : null}
+                </div>
 
-                {socialMedia?.linkedin ? (
+                <div>
+                  <p className="text-blue-400">Location:</p>
                   <Link
-                    href={socialMedia?.linkedin || "#"} // Fallback if linkedin is missing
-                    aria-label="LinkedIn"
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                      socialMedia?.primaryAddress || ""
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="hover:text-blue-400 transition-colors"
                   >
-                    <Linkedin size={26} />
+                    {socialMedia?.primaryAddress}
                   </Link>
-                ) : null}
-
-                {socialMedia?.youtube ? (
-                  <Link
-                    href={socialMedia?.youtube || "#"} // Fallback if youtube is missing
-                    aria-label="YouTube"
-                    className="hover:text-blue-400 transition-colors"
-                  >
-                    <Youtube size={26} />
-                  </Link>
-                ) : null}
+                </div>
               </div>
             </div>
 
@@ -179,7 +174,9 @@ const Footer = () => {
             <div className="flex lg:justify-center items-center gap-6 ">
               {socialMedia?.facebook ? (
                 <Link
-                  href={socialMedia?.facebook || "#"}
+                  href={socialMedia?.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label="Facebook"
                   className="hover:text-blue-400 transition-colors"
                 >
@@ -193,7 +190,9 @@ const Footer = () => {
 
               {socialMedia?.instagram ? (
                 <Link
-                  href={socialMedia?.instagram || "#"}
+                  href={socialMedia?.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label="Instagram"
                   className="hover:text-blue-400 transition-colors"
                 >
@@ -207,7 +206,9 @@ const Footer = () => {
 
               {socialMedia?.linkedin ? (
                 <Link
-                  href={socialMedia?.linkedin || "#"}
+                  href={socialMedia?.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label="Linkedin"
                   className="hover:text-blue-400 transition-colors"
                 >
@@ -221,7 +222,9 @@ const Footer = () => {
 
               {socialMedia?.youtube ? (
                 <Link
-                  href={socialMedia?.youtube || "#"}
+                  href={socialMedia?.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label="Youtube"
                   className="hover:text-blue-400 transition-colors"
                 >
@@ -233,8 +236,6 @@ const Footer = () => {
                 </span>
               )}
             </div>
-
-            {/* <div></div> */}
           </div>
 
           {/* Copyright and Links */}
