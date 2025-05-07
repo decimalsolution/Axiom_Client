@@ -4,23 +4,26 @@ import { useState } from "react";
 // import AxiomPromoThumbnail from "../../../public/Axiom-Promo-Thumbnail.png"
 // import AxiomPromoVedio from "./Axiom-Promo-Video.mp4"
 
-
 interface AxiomPromoProps {
   className?: string;
 }
 
-const AxiomPromo: React.FC<AxiomPromoProps> = ({ className = "" }) => {
+const AxiomPromo: React.FC<AxiomPromoProps> = () => {
   const [isPlaying, setIsPlaying] = useState(false);
 
   return (
-    <section className={`py-16 md:py-24 ${className} bg-gradient-to-b from-white to-gray-50`}>
+    <section className={`py-16 md:py-10  bg-gradient from-white h-screen to-gray-50`}>
       <div className="container mx-auto px-4">
         <div className="flex flex-col items-center mb-10">
-          <h2 className="text-center text-3xl md:text-4xl lg:text-5xl font-bold text-[#1E1E1E] mb-4">
-            What Is <span className="text-[var(--Blue-Color)]"> <strong>AXIOM</strong> </span>
+          <h2 className="text-center text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
+            What Is{" "}
+            <span className="text-[var(--Blue-Color)]">
+              {" "}
+              <strong>AXIOM</strong>{" "}
+            </span>
           </h2>
           <div className="w-24 h-1 bg-[var(--Blue-Color)] rounded-full mb-6"></div>
-          <p className="text-center text-lg text-gray-700 max-w-2xl">
+          <p className="text-center text-lg text-white max-w-2xl">
             Discover how we&apos;re transforming businesses through innovative solutions and expert consultation.
           </p>
         </div>

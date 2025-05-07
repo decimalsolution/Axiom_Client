@@ -1,24 +1,16 @@
-"use client"
+"use client";
 import { useState, useEffect } from "react";
 import { backendUrl } from "../../constants/constants";
 import React from "react";
 import axios from "axios";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import Link from "next/link";
 
-interface Faq {
+export interface Faq {
   _id: string;
   question: string;
   answer: string;
 }
-
-
-
 
 const FAQs = () => {
   const [data, setData] = useState<Faq[]>([]);
@@ -36,9 +28,8 @@ const FAQs = () => {
         console.error("Error fetching web features:", error);
         setError(true);
         throw error;
-      }finally{
+      } finally {
         setLoading(false);
-
       }
     };
     fetchdata();
@@ -70,7 +61,7 @@ const FAQs = () => {
     <>
       <section className="custom-container grid lg:grid-cols-2 py-14 gap-x-5">
         <div
-          className="mb-16 flex flex-col justify-center items-center text-center 
+          className="mb-16 flex flex-col justify-center items-center text-center
         lg:text-start lg:justify-start lg:items-start"
         >
           {/* <h2 className="text-[44px] leading-[60px] font-semibold mb-5">
@@ -81,10 +72,9 @@ const FAQs = () => {
           </h2>
 
           <p className="text-[#454545] max-w-lg mb-[60px]">
-            Want to discuss your project ideas, or are ready to start planning
-            your next digital transformation, we&apos;ve got the answers you’re
-            looking for. Reach out to us today, and let&apos;s bring your vision
-            to life with expert guidance and support from Axiom!
+            Want to discuss your project ideas, or are ready to start planning your next digital transformation,
+            we&apos;ve got the answers you’re looking for. Reach out to us today, and let&apos;s bring your vision to
+            life with expert guidance and support from Axiom!
           </p>
           <Link
             href="/contact#calendly"
@@ -93,42 +83,39 @@ const FAQs = () => {
             Book a Call
           </Link>
         </div>
-{loading ? (<Accordion type="single" collapsible className="w-full space-y-4">
-          {data.map((faq, index) => (
-            <AccordionItem
-              key={index}
-              value={`item-${index}`}
-              className="border rounded-[8px] px-7 hover:border-[#002FF5] hover:shadow-faq-shadow text-start"
-            >
-              <AccordionTrigger className="text-[#2B3E61] !no-underline md:text-xl font-semibold text-start">
-               loading ....
-              </AccordionTrigger>
-              <AccordionContent className="text-[#304874] md:text-lg">
-              loading ....
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>): !Error && data ? (
+        {loading ? (
           <Accordion type="single" collapsible className="w-full space-y-4">
-          {data.map((faq, index) => (
-            <AccordionItem
-              key={index}
-              value={`item-${index}`}
-              className="border rounded-[8px] px-7 hover:border-[#002FF5] hover:shadow-faq-shadow text-start"
-            >
-              <AccordionTrigger className="text-[#2B3E61] !no-underline md:text-xl font-semibold text-start">
-                {faq.question}
-              </AccordionTrigger>
-              <AccordionContent className="text-[#304874] md:text-lg">
-                {faq.answer}
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-        ):(
+            {data.map((faq, index) => (
+              <AccordionItem
+                key={index}
+                value={`item-${index}`}
+                className="border rounded-[8px] px-7 hover:border-[#002FF5] hover:shadow-faq-shadow text-start"
+              >
+                <AccordionTrigger className="text-[#2B3E61] !no-underline md:text-xl font-semibold text-start">
+                  loading ....
+                </AccordionTrigger>
+                <AccordionContent className="text-[#304874] md:text-lg">loading ....</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        ) : !Error && data ? (
+          <Accordion type="single" collapsible className="w-full space-y-4">
+            {data.map((faq, index) => (
+              <AccordionItem
+                key={index}
+                value={`item-${index}`}
+                className="border rounded-[8px] px-7 hover:border-[#002FF5] hover:shadow-faq-shadow text-start"
+              >
+                <AccordionTrigger className="text-[#2B3E61] !no-underline md:text-xl font-semibold text-start">
+                  {faq.question}
+                </AccordionTrigger>
+                <AccordionContent className="text-[#304874] md:text-lg">{faq.answer}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        ) : (
           <div>Error finding ...</div>
         )}
-       
       </section>
     </>
   );

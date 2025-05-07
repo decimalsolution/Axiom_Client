@@ -12,7 +12,7 @@ const page = async () => {
 
   let post: Post | null = null;
   try {
-    const response = await fetch(`${backendUrl}/api/v1/web/privacy-policy`, {
+    const response = await fetch(`${backendUrl}/api/v1/privacy-policy`, {
       next: {
         revalidate: 60 * 5,
       },
@@ -22,7 +22,7 @@ const page = async () => {
     }
 
     const data = await response.json();
-    post = data.data[0];
+    post = data.data;
   } catch (error) {
     console.error("Error fetching policy data:", error);
   }

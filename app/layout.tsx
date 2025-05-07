@@ -94,7 +94,7 @@ export default function RootLayout({
               url: "https://Axiom.com",
               logo: "https://res.cloudinary.com/ddmanxpsb/image/upload/v1728063186/Axiom_Logo_copy_n4y5vv.png",
               description:
-                "Decimal Solution provides full-stack development, QA engineering, and Unity expertise.",
+                "Axiom provides full-stack development, QA engineering, and Unity expertise.",
               founders: [
                 {
                   "@type": "Person",

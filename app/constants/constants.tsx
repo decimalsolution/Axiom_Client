@@ -1,4 +1,4 @@
-// export const backendUrl = "http://localhost:7000";
+// export const backendUrl = "http://localhost:5000";
 
 // export const backendUrl = "https://axiom-backend-two.vercel.app";
 export const backendUrl = "https://axiom-backend-phi.vercel.app";

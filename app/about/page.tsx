@@ -83,7 +83,7 @@ export default async function Page() {
       </div>
 
       {/* Values */}
-      <AxiomValues className="gray-gradient" />
+      <AxiomValues />
 
       {/* Axiom Promo Section - Added new section here */}
       <AxiomPromo />

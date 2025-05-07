@@ -63,7 +63,7 @@ export default function SpecificServiceClient({ slug }: { slug: string }) {
           axios.get(`${backendUrl}/api/v1/web/axiom-advantage`),
         ]);
 
-        setData(serviceResponse.data.data);
+        setData(serviceResponse?.data?.data);
         setAdvantagesData(advantageResponse.data.data);
         setError(false);
       } catch (error) {

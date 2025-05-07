@@ -8,10 +8,10 @@ import Mission from "@/public/LandingPage/values/Mission.png";
 import Vision from "@/public/LandingPage/values/Vision.png";
 import { motion } from "framer-motion";
 
-export default function AxiomValues({ className = "" }) {
+export default function AxiomValues() {
   return (
-    <section className={`bg-[#EDF1FA] pt-[60px] pb-[80px] lg:pt-[100px] lg:pb-[140px] ${className}`}>
-      <div className="container mx-auto px-4">
+    <section className={`bg-[#EDF1FA] pt-[60px] pb-[80px] lg:pt-[100px] lg:pb-[140px] `}>
+      <div className="container mx-auto px-4  relative md:px-[50px] lg:px-0  ">
         <h2 className="text-[var(--Blue-Color)] text-lg font-semibold tracking-wide uppercase text-center mb-4">
           AXIOM&apos;S VALUES
         </h2>
@@ -26,9 +26,9 @@ export default function AxiomValues({ className = "" }) {
           We develop and deliver bespoke software solutions that optimize workflows, foster innovation, and support
           long-term growth, backed by deep technical expertise, strategic insight, and a commitment to client success
         </p>
-        {/* <p className="text-gray-600 text-center mb-12 max-w-4xl mx-auto text-lg leading-[30px]">At the core of our mission is an unwavering commitment to excellence, integrity, and 
-collaboration. We uphold the highest standards in every endeavor, cultivating a culture rooted in 
-trust and innovation. Our relentless focus on customer satisfaction empowers us to deliver transformative solutions, while our dedication to teamwork ensures seamless collaboration 
+        {/* <p className="text-gray-600 text-center mb-12 max-w-4xl mx-auto text-lg leading-[30px]">At the core of our mission is an unwavering commitment to excellence, integrity, and
+collaboration. We uphold the highest standards in every endeavor, cultivating a culture rooted in
+trust and innovation. Our relentless focus on customer satisfaction empowers us to deliver transformative solutions, while our dedication to teamwork ensures seamless collaboration
 within our organization and with our valued clients.</p> */}
 
         {/* Card Box */}
@@ -37,7 +37,7 @@ within our organization and with our valued clients.</p> */}
           <motion.div
             initial={{ x: -100, opacity: 0 }}
             whileInView={{ x: 0, opacity: 1 }}
-            transition={{ duration: 0.8, ease: "easeInOut" , delay: 0.2}}
+            transition={{ duration: 0.8, ease: "easeInOut", delay: 0.2 }}
             // viewport={{ once: true }}
             className="group p-9 w-full max-w-[460px] min-h-[350px] text-white relative overflow-hidden rounded-3xl"
           >
