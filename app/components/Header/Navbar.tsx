@@ -198,7 +198,6 @@ const Navbar = () => {
                 </h3>
                 <ul className="space-y-2">
                   {category.links.map((link, index) => {
-                    console.log("link : ", link);
                     return (
                       <li key={index}>
                         <Link

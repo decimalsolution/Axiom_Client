@@ -1,0 +1,30 @@
+{
+    "heading": "The Axiom Advantage",
+    "description": "We go beyond standard web development to deliver solutions that are strategically aligned with your business goals, designed to scale, and built to foster innovation.",
+    "benefits": [
+      {
+        "id": 1,
+        "icon": "https://static.vecteezy.com/system/resources/previews/010/703/146/non_2x/web-internet-globe-website-icon-in-clipart-style-vector.jpg",
+        "title": "Strategic Alignment",
+        "description": "Our solutions are tailored to align with your business objectives, ensuring every feature drives measurable outcomes."
+      },
+      {
+        "id": 2,
+        "icon": "https://static.vecteezy.com/system/resources/previews/010/703/146/non_2x/web-internet-globe-website-icon-in-clipart-style-vector.jpg",
+        "title": "Scalability",
+        "description": "We build websites that grow with your business, handling increased traffic and complexity with ease."
+      },
+      {
+        "id": 3,
+        "icon": "https://static.vecteezy.com/system/resources/previews/010/703/146/non_2x/web-internet-globe-website-icon-in-clipart-style-vector.jpg",
+        "title": "Innovation",
+        "description": "Leveraging cutting-edge technologies, we create forward-thinking solutions that keep you ahead of the competition."
+      },
+      {
+        "id": 4,
+        "icon": "https://static.vecteezy.com/system/resources/previews/010/703/146/non_2x/web-internet-globe-website-icon-in-clipart-style-vector.jpg",
+        "title": "Ongoing Support",
+        "description": "Our team provides continuous support to ensure your website remains secure, updated, and optimized."
+      }
+    ]
+  }

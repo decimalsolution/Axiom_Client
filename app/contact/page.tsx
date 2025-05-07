@@ -4,14 +4,26 @@ import { Facebook, Instagram, Linkedin, Twitter } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import Form from "./form";
-import { socialMedia } from "../constants/constants";
+
 import Thanks from "@/public/Thanks.svg";
 import Email from "@/public/contact/Email.svg";
 import Phone from "@/public/contact/phone.svg";
 import Location from "@/public/contact/location.svg";
+import useSocialMedia from "@/components/utils/aboutUs";
 
 const Page = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const { socialMedia, loading, error } = useSocialMedia() as unknown as {
+    socialMedia: {
+      facebook?: string;
+      twitter?: string;
+      instagram?: string;
+      linkedin?: string;
+      email?: string;
+    };
+    loading: boolean;
+    error: string | null;
+  }; // Call the hook
 
   useEffect(() => {
     const script = document.createElement("script");
@@ -28,7 +40,13 @@ const Page = () => {
     setIsSubmitted(true);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+  if (loading) {
+    return <div>Loading contact information...</div>;
+  }
 
+  if (error) {
+    return <div>Error: {error}</div>;
+  }
   return (
     <>
       {/* form section */}
@@ -68,7 +86,9 @@ const Page = () => {
                       className="flex items-center gap-x-[20px] text-xl font-medium text-white hover:text-blue-300 transition-colors"
                     >
                       <Image src={Email} width={24} height={24} alt="Email Icon" />
-                      <u className="underline underline-offset-4 text-[17px] lg:text-xl">connect@axiomsolinc.com</u>
+                      <u className="underline underline-offset-4 text-[17px] lg:text-xl">
+                        {socialMedia?.email || "connect@axiomsolinc.com"}
+                      </u>
                     </a>
                     <a
                       href="tel:+19095598113"
@@ -90,19 +110,50 @@ const Page = () => {
                 </div>
                 <div className="space-y-4 mt-20 text-center lg:text-start">
                   <p className="text-[#7B8CA3] font-semibold text-xl">Follow us on:</p>
-                  <div className="flex space-x-4 justify-center items-center lg:justify-start lgitems-start">
-                    <a href={socialMedia.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                      <Facebook className=" hover:text-[#1877F2] cursor-pointer" />
-                    </a>
-                    <a href={socialMedia.twitter} target="_blank" rel="noopener noreferrer" aria-label="Twitter">
-                      <Twitter className="hover:text-[#1C9BE9] cursor-pointer" />
-                    </a>
-                    <a href={socialMedia.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                      <Instagram className=" hover:text-[#B430D7] cursor-pointer" />
-                    </a>
-                    <a href={socialMedia.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                      <Linkedin className=" hover:text-[#0270AD] cursor-pointer" />
-                    </a>
+                  <div className="flex space-x-4 justify-center items-center lg:justify-start lg:items-start">
+                    {socialMedia?.facebook && (
+                      <a
+                        href={socialMedia?.facebook || "#"}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Facebook"
+                      >
+                        <Facebook className="hover:text-[#1877F2] cursor-pointer" />
+                      </a>
+                    )}
+
+                    {socialMedia?.twitter && (
+                      <a
+                        href={socialMedia?.twitter || "#"}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Twitter"
+                      >
+                        <Twitter className="hover:text-[#1C9BE9] cursor-pointer" />
+                      </a>
+                    )}
+
+                    {socialMedia?.instagram && (
+                      <a
+                        href={socialMedia?.instagram || "#"}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Instagram"
+                      >
+                        <Instagram className="hover:text-[#B430D7] cursor-pointer" />
+                      </a>
+                    )}
+
+                    {socialMedia?.linkedin && (
+                      <a
+                        href={socialMedia?.linkedin || "#"}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="LinkedIn"
+                      >
+                        <Linkedin className="hover:text-[#0270AD] cursor-pointer" />
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>

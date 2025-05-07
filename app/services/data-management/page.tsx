@@ -256,8 +256,8 @@ export default function Page() {
       <Cover
         coverImage="/about/cover.png"
         title="Data Management"
-        subtitle="Secure, Organize, and Maximize the Value of Your Data"
-        description="We provide secure, seamless, and intelligent data management solutions, including storage, integration, analytics, and compliance,
+        subTitle="Secure, Organize, and Maximize the Value of Your Data"
+        shortDescription="We provide secure, seamless, and intelligent data management solutions, including storage, integration, analytics, and compliance,
          to help businesses maximize the value of their data."
       />
 

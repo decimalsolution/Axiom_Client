@@ -10,7 +10,7 @@ const page = async () => {
 
   let post: Post | null = null;
   try {
-    const response = await fetch(`${backendUrl}/terms-and-conditions`, {
+    const response = await fetch(`${backendUrl}/api/v1/web/terms-and-conditions`, {
       next: {
         revalidate: 60 * 5,
       },
@@ -27,14 +27,8 @@ const page = async () => {
 
   return (
     <div className="mt-[120px] mb-10 xl:mt-[168px] max-w-[950px] mx-auto px-4">
-      <div
-        dangerouslySetInnerHTML={{ __html: post?.tacTitle || "" }}
-        className="text-[60px]"
-      />
-      <div
-        dangerouslySetInnerHTML={{ __html: post?.tacData || "" }}
-        className="post-content"
-      />
+      <div dangerouslySetInnerHTML={{ __html: post?.tacTitle || "" }} className="text-[60px]" />
+      <div dangerouslySetInnerHTML={{ __html: post?.tacData || "" }} className="post-content" />
     </div>
   );
 };

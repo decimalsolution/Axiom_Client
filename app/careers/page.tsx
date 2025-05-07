@@ -54,8 +54,8 @@ export default function Page() {
       <Cover
         coverImage="/about/cover.png"
         title="Careers"
-        subtitle="Take Your Career to the Next Level by Collaborating with Industry Elite"
-        description="Our mission is to assist you in reaching your objectives, refining your abilities, and attaining 
+        subTitle="Take Your Career to the Next Level by Collaborating with Industry Elite"
+        shortDescription="Our mission is to assist you in reaching your objectives, refining your abilities, and attaining
 your maximum potential."
       />
 

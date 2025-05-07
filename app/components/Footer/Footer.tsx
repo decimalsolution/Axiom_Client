@@ -9,21 +9,34 @@ import {
   ArrowUp,
   // Dribbble,
 } from "lucide-react";
-import { socialMedia } from "@/app/constants/constants";
+
 import Image from "next/image";
 import logo from "@/public/Logo/whitetextlogo.png";
 import Button from "@/app/components/ui/Button/Button";
 import { NavbarMenu } from "../Header/NavbarMenu";
 import { ServiesCategories } from "../Header/ServiesCategories";
 import { getLink } from "@/app/services/getLink";
+import useSocialMedia from "@/components/utils/aboutUs";
 
 const Footer = () => {
   const [showButton, setShowButton] = useState(false);
+  // Define the expected type for socialMedia
+  type SocialMedia = {
+    facebook?: string;
+    instagram?: string;
+    linkedin?: string;
+    youtube?: string;
+  };
+
+  const { socialMedia, loading, error } = useSocialMedia() as {
+    socialMedia: SocialMedia | null;
+    loading: boolean;
+    error: string | null;
+  }; // Call the hook
 
   useEffect(() => {
     const handleScroll = () => {
       if (window.scrollY > 100) {
-        // Adjust this value for when the button should appear
         setShowButton(true);
       } else {
         setShowButton(false);
@@ -31,11 +44,18 @@ const Footer = () => {
     };
 
     window.addEventListener("scroll", handleScroll);
-
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
+
+  if (loading) {
+    return <div>Loading contact information...</div>;
+  }
+
+  if (error) {
+    return <div>Error: {error}</div>;
+  }
   return (
     <footer className="">
       <div className="bg-gradient md:px-[10%]">
@@ -50,11 +70,11 @@ const Footer = () => {
               Let&apos;s see how we may assist you and let your project soar.
             </p>
             <div className="mt-6">
-            <Button
-              href="/contact#calendly"
-              value="Book a Call"
-              // className="mt-5"
-            />
+              <Button
+                href="/contact#calendly"
+                value="Book a Call"
+                // className="mt-5"
+              />
             </div>
           </div>
         </div>
@@ -64,36 +84,48 @@ const Footer = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-16 ">
             {/* Contact Information */}
             <div>
-              <h3 className="text-xl font-semibold mb-6">
-                Let&apos;s Get in Touch
-              </h3>
-              <div className="space-y-4">
-                <div>
-                  <p className="text-blue-400">Email:</p>
+              <h3 className="text-xl font-semibold mb-6">Let&apos;s Get in Touch</h3>
+
+              <div className="flex lg:justify-center items-center gap-6 ">
+                {socialMedia?.facebook ? (
                   <Link
-                    href="mailto:connect@axiomsolinc.com"
+                    href={socialMedia?.facebook || "#"} // Fallback if facebook is missing
+                    aria-label="Facebook"
                     className="hover:text-blue-400 transition-colors"
                   >
-                    {socialMedia.email}
+                    <Facebook size={26} />
                   </Link>
-                </div>
-                <div>
-                  <p className="text-blue-400">Phone:</p>
+                ) : null}
+
+                {socialMedia?.instagram ? (
                   <Link
-                    href="tel:+19095598113"
+                    href={socialMedia?.instagram || "#"} // Fallback if instagram is missing
+                    aria-label="Instagram"
                     className="hover:text-blue-400 transition-colors"
                   >
-                    {socialMedia.phone}
+                    <Instagram size={26} />
                   </Link>
-                </div>
-                <div>
-                  <p className="text-blue-400">Location:</p>
-                  <p
-                    dangerouslySetInnerHTML={{
-                      __html: socialMedia.address,
-                    }}
-                  ></p>
-                </div>
+                ) : null}
+
+                {socialMedia?.linkedin ? (
+                  <Link
+                    href={socialMedia?.linkedin || "#"} // Fallback if linkedin is missing
+                    aria-label="LinkedIn"
+                    className="hover:text-blue-400 transition-colors"
+                  >
+                    <Linkedin size={26} />
+                  </Link>
+                ) : null}
+
+                {socialMedia?.youtube ? (
+                  <Link
+                    href={socialMedia?.youtube || "#"} // Fallback if youtube is missing
+                    aria-label="YouTube"
+                    className="hover:text-blue-400 transition-colors"
+                  >
+                    <Youtube size={26} />
+                  </Link>
+                ) : null}
               </div>
             </div>
 
@@ -103,10 +135,7 @@ const Footer = () => {
               <ul className="space-y-3">
                 {NavbarMenu.map((item, key) => (
                   <li key={key}>
-                    <Link
-                      href={item.link}
-                      className="hover:text-blue-400 transition-colors"
-                    >
+                    <Link href={item.link} className="hover:text-blue-400 transition-colors">
                       {item.name}
                     </Link>
                   </li>
@@ -120,10 +149,7 @@ const Footer = () => {
               <ul className="gap-3 grid sm:grid-cols-2">
                 {ServiesCategories.map((service, key) => (
                   <li key={key}>
-                    <Link
-                      href={getLink(service.title)}
-                      className="hover:text-blue-400 transition-colors"
-                    >
+                    <Link href={getLink(service.title)} className="hover:text-blue-400 transition-colors">
                       {service.title}
                     </Link>
                   </li>
@@ -134,7 +160,7 @@ const Footer = () => {
 
           {/* Bottom Section */}
           <div
-            className="flex flex-col justify-start md:justify-between lg:flex-row flex-wrap lg:items-center 
+            className="flex flex-col justify-start md:justify-between lg:flex-row flex-wrap lg:items-center
           gap-10 lg:gap-0 border-y border-gray-800 py-8 lg:px-[50px] md:px-0 px-[50px]"
           >
             {/* Logo */}
@@ -151,36 +177,61 @@ const Footer = () => {
 
             {/* Social Media Icons */}
             <div className="flex lg:justify-center items-center gap-6 ">
-              <Link
-                href={socialMedia.facebook}
-                aria-label="Facebook"
-                className="hover:text-blue-400 transition-colors"
-                onClick={(e) => e.preventDefault()}
-              >
-                <Facebook size={26} />
-              </Link>
-              <Link
-                href={socialMedia.instagram}
-                aria-label="Instagram"
-                className="hover:text-blue-400 transition-colors"
-              >
-                <Instagram size={26} />
-              </Link>
-              <Link
-                href={socialMedia.linkedin}
-                aria-label="Linkedin"
-                className="hover:text-blue-400 transition-colors"
-              >
-                <Linkedin size={26} />
-              </Link>
-              <Link
-                href={socialMedia.youtube}
-                aria-label="Youtube"
-                className="hover:text-blue-400 transition-colors"
-                onClick={(e) => e.preventDefault()}
-              >
-                <Youtube size={26} />
-              </Link>
+              {socialMedia?.facebook ? (
+                <Link
+                  href={socialMedia?.facebook || "#"}
+                  aria-label="Facebook"
+                  className="hover:text-blue-400 transition-colors"
+                >
+                  <Facebook size={26} />
+                </Link>
+              ) : (
+                <span aria-label="Facebook" className="hover:text-blue-400 transition-colors cursor-not-allowed">
+                  <Facebook size={26} />
+                </span>
+              )}
+
+              {socialMedia?.instagram ? (
+                <Link
+                  href={socialMedia?.instagram || "#"}
+                  aria-label="Instagram"
+                  className="hover:text-blue-400 transition-colors"
+                >
+                  <Instagram size={26} />
+                </Link>
+              ) : (
+                <span aria-label="Instagram" className="hover:text-blue-400 transition-colors cursor-not-allowed">
+                  <Instagram size={26} />
+                </span>
+              )}
+
+              {socialMedia?.linkedin ? (
+                <Link
+                  href={socialMedia?.linkedin || "#"}
+                  aria-label="Linkedin"
+                  className="hover:text-blue-400 transition-colors"
+                >
+                  <Linkedin size={26} />
+                </Link>
+              ) : (
+                <span aria-label="Linkedin" className="hover:text-blue-400 transition-colors cursor-not-allowed">
+                  <Linkedin size={26} />
+                </span>
+              )}
+
+              {socialMedia?.youtube ? (
+                <Link
+                  href={socialMedia?.youtube || "#"}
+                  aria-label="Youtube"
+                  className="hover:text-blue-400 transition-colors"
+                >
+                  <Youtube size={26} />
+                </Link>
+              ) : (
+                <span aria-label="Youtube" className="hover:text-blue-400 transition-colors cursor-not-allowed">
+                  <Youtube size={26} />
+                </span>
+              )}
             </div>
 
             {/* <div></div> */}
@@ -188,13 +239,11 @@ const Footer = () => {
 
           {/* Copyright and Links */}
           <div
-            className="mt-8 flex flex-col lg:flex-row lg:items-center md:items-center md:justify-between text-sm 
+            className="mt-8 flex flex-col lg:flex-row lg:items-center md:items-center md:justify-between text-sm
           px-10"
           >
             <div className="flex flex-row justify-between md:flex-row lg:flex-row gap-4 mt-4 lg:mt-0">
-              <p className="mt-0 lg:mt-0 lg:inline-block hidden">
-                Copyright© 2024 Axiom, All Rights Reserved.
-              </p>
+              <p className="mt-0 lg:mt-0 lg:inline-block hidden">Copyright© 2024 Axiom, All Rights Reserved.</p>
 
               {[
                 { label: "Terms", link: "/terms-and-conditions" },
@@ -210,9 +259,7 @@ const Footer = () => {
               ))}
             </div>
             <div className="flex flex-col-reverse text-[14px] leading-[24px] font-normal">
-              <p className="mt-4 lg:mt-0 text-center">
-                Agency Partner Interactive | Web Design & Development Agency
-              </p>
+              <p className="mt-4 lg:mt-0 text-center">Agency Partner Interactive | Web Design & Development Agency</p>
               <p className="mt-4 lg:mt-0 inline-block lg:hidden text-center">
                 Copyright© 2024 Axiom, All Rights Reserved
               </p>

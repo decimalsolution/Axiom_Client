@@ -210,8 +210,8 @@ export default function Page() {
       <Cover
         coverImage="/about/cover.png"
         title="Mobile App Development"
-        subtitle="Custom-Built Mobile Application for Modern Businesses"
-        description="We offer a comprehensive suite of web development services designed to meet your unique needs."
+        subTitle="Custom-Built Mobile Application for Modern Businesses"
+        shortDescription="We offer a comprehensive suite of web development services designed to meet your unique needs."
       />
 
       <section className="custom-container mx-auto mb-20">

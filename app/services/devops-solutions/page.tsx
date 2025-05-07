@@ -255,8 +255,8 @@ export default function Page() {
       <Cover
         coverImage="/about/cover.png"
         title="Devops Solution"
-        subtitle="Custom-Built Websites for Modern Businesses"
-        description="We offer a comprehensive suite of web development services designed to meet your unique needs."
+        subTitle="Custom-Built Websites for Modern Businesses"
+        shortDescription="We offer a comprehensive suite of web development services designed to meet your unique needs."
       />
 
       <section className="custom-container mx-auto mb-20">
@@ -271,7 +271,7 @@ export default function Page() {
             </h3>
             <Link
               href="/contact#calendly"
-              className="bg-[var(--Blue-Color)] text-lg text-white font-medium py-5 px-6 rounded-md hover:bg-[#011633] 
+              className="bg-[var(--Blue-Color)] text-lg text-white font-medium py-5 px-6 rounded-md hover:bg-[#011633]
               transition-colors duration-300 md:inline-block lg:inline-block hidden"
             >
               Book a Call
@@ -293,7 +293,7 @@ export default function Page() {
           <span className="flex justify-center items-center mt-10 md:hidden lg:hidden ">
             <Link
               href="/contact#calendly"
-              className="bg-[var(--Blue-Color)] text-lg text-white font-medium p-5 rounded-md hover:bg-[#011633] 
+              className="bg-[var(--Blue-Color)] text-lg text-white font-medium p-5 rounded-md hover:bg-[#011633]
               transition-colors duration-300 "
             >
               Book a Call
@@ -380,7 +380,7 @@ export default function Page() {
                     </p>
                   </div>
                 </div>
-                
+
               </div>
             ))}
           </div>

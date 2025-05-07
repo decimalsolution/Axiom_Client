@@ -24,7 +24,7 @@ export default async function Page({ params }: PageProps) {
 
   let job: Job | null = null;
   try {
-    const response = await fetch(`${backendUrl}/web/jobs/${slug}`, {
+    const response = await fetch(`${backendUrl}/api/v1/web/jobs/${slug}`, {
       next: { revalidate: 300 },
     });
     if (!response.ok) {
@@ -40,22 +40,13 @@ export default async function Page({ params }: PageProps) {
   if (!job) {
     return <Loading />;
   }
-  
+
   return (
     <main className="container mx-auto py-5 px-5 mt-[167px] grid lg:grid-cols-[60%,40%] gap-8 space-y-2 lg:space-y-0">
       <div className="">
-        <Link
-          href="/careers"
-          className="text-[var(--Blue-Color)] text-lg flex items-center gap-x-2"
-        >
+        <Link href="/careers" className="text-[var(--Blue-Color)] text-lg flex items-center gap-x-2">
           <span className="">
-            <svg
-              width="9"
-              height="16"
-              viewBox="0 0 9 16"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
+            <svg width="9" height="16" viewBox="0 0 9 16" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path
                 d="M8.3125 15.6208L2.73364 7.8104L8.3125 0L5.57886 4.77965e-07L1.36561e-06 7.8104L5.57886 15.6208L8.3125 15.6208Z"
                 fill="#1C85FF"
@@ -80,7 +71,7 @@ export default async function Page({ params }: PageProps) {
         <div
           className="text-gray-500 mt-5 post-content"
           dangerouslySetInnerHTML={{
-            __html: job.description || "Description not found..."
+            __html: job.description || "Description not found...",
           }}
         ></div>
       </div>

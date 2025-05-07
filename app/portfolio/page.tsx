@@ -64,8 +64,8 @@ export default function Page() {
       <Cover
         coverImage="/about/cover.png"
         title="Portfolio"
-        subtitle="Our Recent Work"
-        description="Transform your online presence with our expert Website Design & Development, Website Maintenance, Social Media Management & Social Media Marketing, and Landing Page Designs."
+        subTitle="Our Recent Work"
+        shortDescription="Transform your online presence with our expert Website Design & Development, Website Maintenance, Social Media Management & Social Media Marketing, and Landing Page Designs."
       />
 
       <main className="px-4 md:px-8 lg:px-16 py-8">

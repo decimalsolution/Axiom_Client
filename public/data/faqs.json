@@ -1,0 +1,24 @@
+{
+    "faqs": [
+      {
+        "id": 1,
+        "question": "What services does Axiom provide?",
+        "answer": "Axiom provides comprehensive digital solutions including web development, mobile app development, cloud services, and digital transformation consulting. Our services are tailored to meet your specific business needs."
+      },
+      {
+        "id": 2,
+        "question": "How does the project initiation process work?",
+        "answer": "Maecenas sit amet ex sed felis ultricies venenatis id non magna. Proin commodo est ac eleifend hendrerit. Donec at volutpat ex, nec sodales orci. Interdum et malesuada fames ac ante ipsum primis in faucibus. Vestibulum viverra risus mi."
+      },
+      {
+        "id": 3,
+        "question": "How long does it take to complete a typical project?",
+        "answer": "Project timelines vary based on scope and complexity. We provide detailed estimates during the initial consultation and maintain transparent communication throughout the development process."
+      },
+      {
+        "id": 4,
+        "question": "What is Axiom's approach to develop a website?",
+        "answer": "We follow a systematic approach including discovery, planning, design, development, testing, and deployment. Our process ensures high-quality results that align with your business objectives."
+      }
+    ]
+  }

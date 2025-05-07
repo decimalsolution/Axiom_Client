@@ -1,0 +1,28 @@
+{
+    "steps": [
+      {
+        "id": 1,
+        "number": "1",
+        "title": "Discovery & Planning",
+        "description": "Understand your needs and goals to tailor our services."
+      },
+      {
+        "id": 2,
+        "number": "2",
+        "title": "Design & Development",
+        "description": "Create and implement the website, focusing on aesthetics and functionality."
+      },
+      {
+        "id": 3,
+        "number": "3",
+        "title": "Testing & Launch",
+        "description": "Extensive testing ensures a bug-free, optimized website launch."
+      },
+      {
+        "id": 4,
+        "number": "4",
+        "title": "Post-Launch Support",
+        "description": "Ongoing support and maintenance for peak website performance."
+      }
+    ]
+  }

@@ -23,7 +23,7 @@ interface TeamMember {
 export default async function Page() {
   const fetchTeamMembers = async (): Promise<TeamMember[]> => {
     try {
-      const response = await fetch(`${backendUrl}/web/teamMembers`, {
+      const response = await fetch(`${backendUrl}/api/v1/web/teamMembers`, {
         next: { revalidate: 300 },
       });
 
@@ -45,8 +45,8 @@ export default async function Page() {
       <Cover
         coverImage="/about/cover.png"
         title="About Us"
-        subtitle="Your Partner in Technology and Innovation"
-        description="We are more than just a tech solutions provider&mdash;we are your strategic partner in driving innovation."
+        subTitle="Your Partner in Technology and Innovation"
+        shortDescription="We are more than just a tech solutions provider&mdash;we are your strategic partner in driving innovation."
       />
 
       {/* Our Story */}
