@@ -31,9 +31,7 @@ export default function WebProcessSection() {
     const fetchData = async () => {
       try {
         setLoading(true);
-        const response = await axios.get<ApiResponse>(
-          `${backendUrl}/api/v1/web/process`
-        );
+        const response = await axios.get<ApiResponse>(`${backendUrl}/api/v1/web/process`);
         setData(response.data.data);
         setLoading(false);
       } catch (err) {
@@ -74,9 +72,8 @@ export default function WebProcessSection() {
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">Our Process</h2>
           <p className="text-gray-400 max-w-3xl mx-auto">
-            We follow a proven, collaborative process to ensure every web
-            development project aligns perfectly with your business goals and
-            vision.
+            We follow a proven, collaborative process to ensure every web development project aligns perfectly with your
+            business goals and vision.
           </p>
         </div>
 
