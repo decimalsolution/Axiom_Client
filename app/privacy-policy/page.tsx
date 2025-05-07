@@ -22,7 +22,7 @@ const page = async () => {
     }
 
     const data = await response.json();
-    post = data.data[0];
+    post = data.data;
   } catch (error) {
     console.error("Error fetching policy data:", error);
   }
