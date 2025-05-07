@@ -24,7 +24,7 @@ const Footer = () => {
   type SocialMedia = {
     facebook?: string;
     instagram?: string;
-    linkedin?: string;
+    linkedIn?: string;
     youtube?: string;
     primaryEmail?: string;
     primaryContact?: string;
@@ -204,9 +204,9 @@ const Footer = () => {
                 </span>
               )}
 
-              {socialMedia?.linkedin ? (
+              {socialMedia?.linkedIn ? (
                 <Link
-                  href={socialMedia?.linkedin}
+                  href={socialMedia?.linkedIn}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Linkedin"
