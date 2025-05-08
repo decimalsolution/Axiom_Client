@@ -70,7 +70,7 @@ export default function TechStackSection() {
 
   return (
     // <div className="container mx-auto px-4 relative md:px-[50px] lg:px-0">
-    <section className="py-16 bg-gradient  lg:py-24  sm:px-6   h-screen">
+    <section className="pt-12 bg-gradient  lg:py-24  sm:px-6   h-fit">
       <h2 className="text-center text-[32px] leading-[42px] font-semibold md:text-3xl lg:text-4xl lg:font-bold text-white mb-4 md:pr-5">
         Our Tech Stack Behind Every Scalable Solution
       </h2>

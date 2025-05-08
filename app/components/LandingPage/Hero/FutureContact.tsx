@@ -13,9 +13,9 @@ export default function HeroSection() {
         />
       </Head> */}
 
-      <section className="relative h-[60svh] md:h-[80svh] w-full overflow-hidden">
+      <section className="relative  h-[60svh] md:h-[80svh] w-full overflow-hidden">
         {/* Background Image with Overlay */}
-        <div className="absolute inset-0">
+        <div className="absolute   inset-0">
           <video
             src="/LandingPage/FutureContact.mp4"
             loop
@@ -26,12 +26,12 @@ export default function HeroSection() {
             className="w-full h-full object-cover"
           ></video>
 
-          <div className="absolute inset-0 bg-black/50" />
+          <div className="absolute   inset-0 bg-black/50" />
         </div>
 
         {/* Content */}
-        <div className="relative z-10 flex h-full flex-col items-center justify-center px-4 text-center">
-          <h3 className="text-4xl font-semibold text-white sm:text-5xl md:text-7xl ">
+        <div className="relative z-10  flex h-full flex-col items-center justify-center px-4 text-center">
+          <h3 className="text-4xl p-3 font-semibold text-white sm:text-5xl md:text-7xl ">
             Shape The Future
             <br />
             With Axiom
@@ -42,7 +42,7 @@ export default function HeroSection() {
             problem-solving
           </p>
 
-          <Button href="/about" value="Learn More" className="mt-5" />
+          <Button href="/about" value="Learn More" className="my-5 " />
         </div>
       </section>
 

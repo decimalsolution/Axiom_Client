@@ -69,7 +69,7 @@ const Hero = () => {
         </div>
 
         {/* Scroll indicator */}
-        <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 text-white text-center hidden lg:inline-block">
+        <div className="absolute bottom-1 left-1/2 transform -translate-x-1/2 text-white text-center hidden lg:inline-block">
           <p className="text-sm mb-5">Scroll to Explore</p>
           <Link href="#About">
             <Image

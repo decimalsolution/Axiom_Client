@@ -102,7 +102,7 @@ export default function StatsSection() {
           </div>
         </div>
 
-        <div className="flex flex-col justify-start items-start md:justify-normal lg:justify-normal xl:justify-normal lg:items-start xl:items-start md:text-start lg:text-start xl:text-start lg:space-y-6 md:px-5">
+        <div className="flex flex-col justify-start px-3 items-start md:justify-normal lg:justify-normal xl:justify-normal lg:items-start xl:items-start md:text-start lg:text-start xl:text-start lg:space-y-6 md:px-5">
           <h2 className="text-[32px] leading-[42px] md:text-3xl lg:text-4xl font-bold text-gray-900 mb-4 md:pr-5 lg:text-start">
             Axiom: Excellence Across Every Solution
           </h2>
