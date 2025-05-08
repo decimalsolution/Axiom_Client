@@ -24,7 +24,21 @@ const TestimonialSlider = () => {
   const [expandedIndex, setExpandedIndex] = useState(-1);
 
   const swiperInstanceRef = useRef<Swiper | null>(null);
+  const collapseTimeout = useRef<NodeJS.Timeout | null>(null);
 
+  const handleMouseEnter = () => {
+    swiperInstanceRef.current?.autoplay?.stop();
+    if (collapseTimeout.current) {
+      clearTimeout(collapseTimeout.current);
+    }
+  };
+
+  const handleMouseLeave = () => {
+    swiperInstanceRef.current?.autoplay?.start();
+    collapseTimeout.current = setTimeout(() => {
+      setExpandedIndex(-1); // Collapse after delay
+    }, 1500); // 1.5 seconds delay
+  };
   useEffect(() => {
     if (typeof window !== "undefined") {
       setIsClient(true);
@@ -67,7 +81,6 @@ const TestimonialSlider = () => {
         on: {
           slideChange: () => {
             setCurrentTestimonialIndex(swiperInstanceRef.current?.realIndex || 0);
-            setExpandedIndex(-1); // ✅ Collapse expanded text on slide change
           },
         },
       });
@@ -99,11 +112,16 @@ const TestimonialSlider = () => {
             {testimonials.map((testimonial, index) => (
               <div
                 className={`swiper-slide ${
-                  currentTestimonialIndex === index ? "swiper-slide-active border-indigo-600 shadow-lg" : ""
+                  currentTestimonialIndex === index ? "swiper-slide-active border-indigo-600 " : ""
                 }`}
                 key={index}
-                onMouseEnter={() => swiperInstanceRef.current?.autoplay?.stop()}
-                onMouseLeave={() => swiperInstanceRef.current?.autoplay?.start()}
+                // onMouseEnter={() => swiperInstanceRef.current?.autoplay?.stop()}
+                // onMouseLeave={() => {
+                //   swiperInstanceRef.current?.autoplay?.start();
+                //   // setExpandedIndex(-1); // ✅ Collapse expanded text on mouse leave
+                // }}
+                onMouseEnter={handleMouseEnter}
+                onMouseLeave={handleMouseLeave}
               >
                 <div className="group bg-white border border-solid rounded-xl p-6 transition-all duration-500 flex items-center justify-between w-full mx-auto hover:border-indigo-600 hover:shadow-lg max-w-4xl min-h-[220px]">
                   <div className="flex items-center gap-6 w-1/3">
