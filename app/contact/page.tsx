@@ -42,13 +42,13 @@ const Page = () => {
     setIsSubmitted(true);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
-  if (loading) {
-    return <div>Loading contact information...</div>;
-  }
+  // if (loading) {
+  //   return <div>Loading contact information...</div>;
+  // }
 
-  if (error) {
-    return <div>Error: {error}</div>;
-  }
+  // if (error) {
+  //   return <div>Error: {error}</div>;
+  // }
   return (
     <>
       {/* form section */}

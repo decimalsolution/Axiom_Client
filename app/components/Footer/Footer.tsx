@@ -52,13 +52,13 @@ const Footer = () => {
     };
   }, []);
 
-  if (loading) {
-    return <div>Loading contact information...</div>;
-  }
+  // if (loading) {
+  //   return <div>Loading contact information...</div>;
+  // }
 
-  if (error) {
-    return <div>Error: {error}</div>;
-  }
+  // if (error) {
+  //   return <div>Error: {error}</div>;
+  // }
   return (
     <footer className="">
       <div className="bg-gradient md:px-[10%]">
