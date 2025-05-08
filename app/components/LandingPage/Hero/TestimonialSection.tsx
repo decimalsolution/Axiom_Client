@@ -125,21 +125,23 @@ const TestimonialSlider = () => {
                   </div>
 
                   <div className="w-2/3 pl-4 py-8 relative">
-                    <p
-                      className={`text-base text-gray-600 leading-6 transition-all duration-500 relative pl-6 ${
-                        expandedIndex === index ? "" : "line-clamp-4"
-                      }`}
-                    >
-                      {testimonial.testimonial}
-                    </p>
-                    {testimonial.testimonial.length > 300 && (
-                      <button
-                        onClick={() => setExpandedIndex(expandedIndex === index ? -1 : index)}
-                        className="mt-2 text-indigo-600 text-sm font-medium focus:outline-none"
+                    <div className="relative pl-6">
+                      <p
+                        className={`text-base text-gray-600 leading-6 transition-all duration-500 ${
+                          expandedIndex === index ? "" : "line-clamp-4"
+                        }`}
                       >
-                        {expandedIndex === index ? "Show less" : "Read more"}
-                      </button>
-                    )}
+                        {testimonial.testimonial}
+                      </p>
+                      {testimonial.testimonial.length > 300 && (
+                        <button
+                          onClick={() => setExpandedIndex(expandedIndex === index ? -1 : index)}
+                          className="mt-1 text-indigo-600 text-sm font-medium focus:outline-none"
+                        >
+                          {expandedIndex === index ? "Show less" : "Read more"}
+                        </button>
+                      )}
+                    </div>
 
                     <div className="mt-4 flex items-center gap-2 text-amber-500">{/* Star icon and rating */}</div>
                   </div>
