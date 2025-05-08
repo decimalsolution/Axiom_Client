@@ -75,6 +75,7 @@ within our organization and with our valued clients.</p> */}
           {/* Center Rotating Arrows + Logo */}
           <div className="relative w-full max-w-lg mx-auto">
             <div className="relative mx-auto">
+              {/* Outer Rotating Ring */}
               <Image
                 src={Ring}
                 width={300}
@@ -83,14 +84,19 @@ within our organization and with our valued clients.</p> */}
                 style={{ width: "auto", height: "auto" }}
                 alt=""
               />
-              <Image
-                src={x}
-                width={100}
-                height={200}
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-                style={{ width: "auto", height: "auto" }}
-                alt=""
-              />
+
+              {/* Inner Circular Mask + Zoomed Video */}
+              <div className="absolute top-1/2 left-1/2 w-[150px] h-[150px] rounded-full overflow-hidden -translate-x-1/2 -translate-y-1/2">
+                <video
+                  src="/Axiom Animated Logo.mp4"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className="w-full h-full object-cover"
+                  style={{ transform: "scale(2)" }} // zoom only inside the circle
+                />
+              </div>
             </div>
           </div>
 
