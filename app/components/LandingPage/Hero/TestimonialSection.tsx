@@ -1,10 +1,15 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
 import Swiper from "swiper";
+import { Autoplay, Pagination } from "swiper/modules";
 import "swiper/css";
+import "swiper/css/pagination";
+
 import { backendUrl } from "@/app/constants/constants";
 import Loading from "@/app/loading";
 
+// ✅ Register modules
+Swiper.use([Autoplay, Pagination]);
 const TestimonialSlider = () => {
   interface Testimonial {
     image: string;
