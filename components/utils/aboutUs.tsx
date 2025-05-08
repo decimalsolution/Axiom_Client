@@ -23,7 +23,6 @@ const useSocialMedia = () => {
 
         // Ensure data is not null and contains the correct 'data' object
         if (data.success && data.data) {
-          console.log("Social Media Data Set:", data.data); // Log data before setting the state
           setSocialMedia(data.data); // Assuming 'data.data' is now an object
         } else {
           setError("No data available.");
@@ -39,9 +38,6 @@ const useSocialMedia = () => {
 
     fetchContactInfo();
   }, []); // Empty dependency array ensures this runs only once when the component mounts
-
-  console.log("Loading:", loading); // Log loading state
-  console.log("Social Media Data:", socialMedia); // Log social media data
 
   return { socialMedia, loading, error };
 };
