@@ -1,15 +1,14 @@
 "use client";
+
 import React, { useState, useEffect, useRef } from "react";
 import Swiper from "swiper";
-import { Autoplay, Pagination } from "swiper/modules";
+import { Autoplay, Pagination } from "swiper/modules"; // ✅ Correct way for v11+
 import "swiper/css";
 import "swiper/css/pagination";
 
 import { backendUrl } from "@/app/constants/constants";
 import Loading from "@/app/loading";
 
-// ✅ Register modules
-Swiper.use([Autoplay, Pagination]);
 const TestimonialSlider = () => {
   interface Testimonial {
     image: string;
@@ -20,16 +19,15 @@ const TestimonialSlider = () => {
 
   const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
   const [loading, setLoading] = useState(true);
-  const [isClient, setIsClient] = useState(false); // Track client-side rendering
-  const [currentTestimonialIndex, setCurrentTestimonialIndex] = useState(0); // Track active testimonial
-  const [expandedIndex, setExpandedIndex] = useState(-1); // -1 means no testimonial expanded
+  const [isClient, setIsClient] = useState(false);
+  const [currentTestimonialIndex, setCurrentTestimonialIndex] = useState(0);
+  const [expandedIndex, setExpandedIndex] = useState(-1);
 
   const swiperInstanceRef = useRef<Swiper | null>(null);
 
-  // Ensure code runs only on the client
   useEffect(() => {
     if (typeof window !== "undefined") {
-      setIsClient(true); // Set client-side flag after mount
+      setIsClient(true);
     }
   }, []);
 
@@ -37,9 +35,7 @@ const TestimonialSlider = () => {
     const fetchTestimonials = async () => {
       try {
         const response = await fetch(`${backendUrl}/api/v1/web/testimonial`);
-        if (!response.ok) {
-          throw new Error("Failed to fetch testimonials");
-        }
+        if (!response.ok) throw new Error("Failed to fetch testimonials");
         const data = await response.json();
         setTestimonials(data.data);
       } catch (error) {
@@ -54,8 +50,8 @@ const TestimonialSlider = () => {
 
   useEffect(() => {
     if (isClient && testimonials.length > 0) {
-      // Initialize Swiper only on the client side
       swiperInstanceRef.current = new Swiper(".mySwiper", {
+        modules: [Autoplay, Pagination], // ✅ Pass modules here
         slidesPerView: 1,
         spaceBetween: 32,
         loop: true,
@@ -68,14 +64,10 @@ const TestimonialSlider = () => {
           el: ".swiper-pagination",
           clickable: true,
         },
-        breakpoints: {
-          640: { slidesPerView: 1, spaceBetween: 32 },
-          768: { slidesPerView: 1, spaceBetween: 32 },
-          1024: { slidesPerView: 1, spaceBetween: 32 },
-        },
         on: {
           slideChange: () => {
             setCurrentTestimonialIndex(swiperInstanceRef.current?.realIndex || 0);
+            setExpandedIndex(-1); // ✅ Collapse expanded text on slide change
           },
         },
       });
@@ -97,9 +89,9 @@ const TestimonialSlider = () => {
   return (
     <section className="py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-2 lg:px-4">
-        <div className="mb-16">
-          <span className="text-sm text-gray-500 font-medium text-center block mb-2">TESTIMONIAL</span>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-12 text-center">What Our Clients Say</h2>
+        <div className="mb-16 text-center">
+          <span className="text-sm text-gray-500 font-medium block mb-2">TESTIMONIAL</span>
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-12">What Our Clients Say</h2>
         </div>
 
         <div className="swiper mySwiper">
@@ -113,7 +105,6 @@ const TestimonialSlider = () => {
               >
                 <div className="group bg-white border border-solid rounded-xl p-6 transition-all duration-500 flex items-center justify-between w-full mx-auto hover:border-indigo-600 hover:shadow-lg max-w-4xl min-h-[220px]">
                   <div className="flex items-center gap-6 w-1/3">
-                    {/* <img className="rounded-full h-24 w-24 object-cover" src={testimonial.image} alt="avatar" /> */}
                     <img
                       className="rounded-full h-24 w-24 object-cover"
                       src={testimonial.image}
@@ -122,7 +113,6 @@ const TestimonialSlider = () => {
                         (e.currentTarget as HTMLImageElement).src = "/dummy-avatar.png";
                       }}
                     />
-
                     <div>
                       <h5 className="text-gray-900 font-medium text-xl mb-1">{testimonial.name}</h5>
                       <span className="text-sm leading-4 text-gray-500">{testimonial.designation}</span>
@@ -147,14 +137,13 @@ const TestimonialSlider = () => {
                         </button>
                       )}
                     </div>
-
-                    <div className="mt-4 flex items-center gap-2 text-amber-500">{/* Star icon and rating */}</div>
+                    <div className="mt-4 flex items-center gap-2 text-amber-500">{/* Optional stars */}</div>
                   </div>
                 </div>
               </div>
             ))}
           </div>
-          {/* <div className="swiper-pagination">cc</div> */}
+          <div className="swiper-pagination mt-4"></div>
         </div>
       </div>
     </section>
