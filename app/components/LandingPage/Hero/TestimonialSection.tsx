@@ -102,6 +102,8 @@ const TestimonialSlider = () => {
                   currentTestimonialIndex === index ? "swiper-slide-active border-indigo-600 shadow-lg" : ""
                 }`}
                 key={index}
+                onMouseEnter={() => swiperInstanceRef.current?.autoplay?.stop()}
+                onMouseLeave={() => swiperInstanceRef.current?.autoplay?.start()}
               >
                 <div className="group bg-white border border-solid rounded-xl p-6 transition-all duration-500 flex items-center justify-between w-full mx-auto hover:border-indigo-600 hover:shadow-lg max-w-4xl min-h-[220px]">
                   <div className="flex items-center gap-6 w-1/3">
@@ -130,7 +132,10 @@ const TestimonialSlider = () => {
                       </p>
                       {testimonial.testimonial.length > 300 && (
                         <button
-                          onClick={() => setExpandedIndex(expandedIndex === index ? -1 : index)}
+                          onClick={() => {
+                            setExpandedIndex(expandedIndex === index ? -1 : index);
+                            swiperInstanceRef.current?.autoplay?.stop(); // Pause autoplay on expand
+                          }}
                           className="mt-1 text-indigo-600 text-sm font-medium focus:outline-none"
                         >
                           {expandedIndex === index ? "Show less" : "Read more"}
