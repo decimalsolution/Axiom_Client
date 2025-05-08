@@ -27,7 +27,7 @@ interface ServicesScrollBarProps {
 const ServicesSrollBar = ({ services }: ServicesScrollBarProps) => {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
-  console.log("adasdservicess : " , services)
+  // console.log("adasdservicess : " , services)
 
   const scroll = (direction: "left" | "right") => {
     if (scrollContainerRef.current) {

@@ -3,12 +3,10 @@ import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Menu, X, ChevronDown } from "lucide-react";
-import { usePathname } from "next/navigation"; // Import usePathname
+import { usePathname } from "next/navigation";
 import { getLink } from "@/app/services/getLink";
-import { ServiesCategories } from "@/app/components/Header/ServiesCategories";
-import servicespic from "@/public/services/services.jpg";
-import LearnMore from "@/app/components/ui/Learn More/LearnMore";
 import { NavbarMenu } from "./NavbarMenu";
+import { backendUrl } from "@/app/constants/constants";
 
 const Navbar = () => {
   const navRef = useRef<HTMLDivElement>(null);
@@ -16,8 +14,33 @@ const Navbar = () => {
   const [ServicesMenu, setServicesMenu] = useState<boolean>(false);
   const ServicesMenuRef = useRef<HTMLDivElement>(null);
   const ServicesMenuLiRef = useRef<HTMLLIElement>(null);
+  interface Service {
+    parentService: {
+      _id: string;
+      title: string;
+    };
+    childServices: {
+      _id: string;
+      title: string;
+    }[];
+  }
 
-  // Close the "ServicesMenu" dropdown when clicking outside
+  const [servicesData, setServicesData] = useState<Service[]>([]);
+
+  useEffect(() => {
+    const fetchServices = async () => {
+      try {
+        const res = await fetch(`${backendUrl}/api/v1/web/services/all`);
+        const json = await res.json();
+        console.log("servicesData", json.data);
+        setServicesData(json.data);
+      } catch (error) {
+        console.error("Failed to load services:", error);
+      }
+    };
+
+    fetchServices();
+  }, []);
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
@@ -93,15 +116,12 @@ const Navbar = () => {
             }`}
           >
             <li
-              // onClick={() => {
-              //   setServicesMenu(!ServicesMenu);
-              // }}
               ref={ServicesMenuLiRef}
               onMouseEnter={() => setServicesMenu(true)}
               onMouseLeave={() => setServicesMenu(false)}
-              className="hover:hover:text-[var(--Blue-Color)] cursor-pointer py-2 flex items-center"
+              className="hover:text-[var(--Blue-Color)] cursor-pointer py-2 flex items-center"
             >
-              <Link href={"/services"}>Services </Link>
+              <Link href="/services">Services</Link>
               <ChevronDown
                 className={`ml-1 w-4 h-4 cursor-pointer transition-transform duration-300 ${
                   ServicesMenu ? "rotate-180" : ""
@@ -150,75 +170,47 @@ const Navbar = () => {
       {/* Desktop "ServicesMenu" dropdown */}
       <div
         ref={ServicesMenuRef}
-        onMouseEnter={() => setServicesMenu(true)} // Add this line
-        onMouseLeave={() => setServicesMenu(false)} // Add this line
-        className={`absolute top-20 left-0 right-0 bg-white overflow-hidden transition-all duration-300 ease-in-out z-20 ${
-          ServicesMenu ? "max-h-screen opacity-100 visible" : "max-h-0 opacity-0 invisible"
+        onMouseEnter={() => setServicesMenu(true)}
+        onMouseLeave={() => setServicesMenu(false)}
+        className={`absolute top-full left-0 w-full bg-white shadow-lg transition-all duration-300 z-30 ${
+          ServicesMenu ? "opacity-100 visible py-6" : "opacity-0 invisible h-0 overflow-hidden"
         }`}
       >
-        <div className="container mx-auto px-4 py-8 grid grid-cols-10 gap-8">
-          {/* Column 1 */}
-          <div className="px-5 col-span-3 ">
-            <div className="flex justify-between items-center mb-7">
-              <h3 className="text-lg font-bold ">Services</h3>
-              <LearnMore href="/services" value="View All" borderClassName="bg-[var(--Dark-Gray-Color)]" />
-            </div>
-            <Link href="/services" className="inline-block space-y-2 group mb-2">
-              <div className="rounded-3xl overflow-hidden">
-                {" "}
-                {/* <Image
-                  src={servicespic}
-                  alt="Services"
-                  className=" group-hover:scale-110 duration-300"
-                  style={{ width: "auto", height: "auto" }}
-                ></Image> */}
-                <Image
-                  src={servicespic}
-                  alt="Services"
-                  width={800}
-                  height={450}
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  className="group-hover:scale-110 duration-300"
-                />
-              </div>
-              <p className="font-semibold text-xl">Explore All The Servics</p>
-            </Link>
-            <LearnMore href="/services" value="Learn More" borderClassName="bg-[var(--Dark-Gray-Color)]" />
-          </div>
+        <div className="container mx-auto px-6 grid grid-cols-4 gap-6">
+          {servicesData.map(({ parentService, childServices }) => {
+            console.log("Rendered Services Data:", servicesData);
 
-          {/* Column 2 */}
-          <div className="grid grid-cols-3 gap-8 col-span-7">
-            {ServiesCategories.map((category, index) => (
-              <div key={index}>
-                <h3 className="text-xl font-bold mb-2 hover:text-[var(--Blue-Color)]">
-                  {/* <Link href={getLink(category.title)}>{category.title}</Link> */}
-                  <Link href={getLink(category.title)} onClick={() => setServicesMenu(false)}>
-                    {category.title}
+            if (!parentService) return null;
+
+            return (
+              <div key={parentService._id} className="col-span-2 space-y-4">
+                <h4 className="font-bold text-md">{parentService.title}</h4>
+
+                {childServices?.length > 0 ? (
+                  childServices.map((child) => (
+                    <Link
+                      key={child._id} // ✅ Ensure child._id is defined and unique
+                      href={`/services/${child._id}`}
+                      className="block text-sm text-gray-700 hover:text-black"
+                    >
+                      {child.title}
+                    </Link>
+                  ))
+                ) : (
+                  <Link
+                    key={`parent-only-${parentService._id}`} // ✅ Add a unique key here too
+                    href={`/services/${parentService._id}`}
+                    className="block text-sm text-gray-700 hover:text-black"
+                  >
+                    View {parentService.title}
                   </Link>
-                </h3>
-                <ul className="space-y-2">
-                  {category.links.map((link, index) => {
-                    return (
-                      <li key={index}>
-                        <Link
-                          href={link.href}
-                          onClick={() => setServicesMenu(false)}
-                          className="hover:text-[var(--Blue-Color)]"
-                        >
-                          {link.text}
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
+                )}
               </div>
-              // <CategoryCard key={index} title={category.title} links={category.links} />
-            ))}
-          </div>
+            );
+          })}
         </div>
       </div>
 
-      {/* Mobile Navbar */}
       {isMobileMenuOpen && (
         <div
           ref={navRef}
