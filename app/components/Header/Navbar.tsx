@@ -76,6 +76,14 @@ const Navbar = () => {
 
   // Check if the current route is allowed or starts with '/services'
   const Light = allowedRoutes.includes(pathname) || pathname.startsWith("/services");
+  const [menuPosition, setMenuPosition] = useState({ top: 0, left: 0 });
+
+  useEffect(() => {
+    if (ServicesMenu && ServicesMenuLiRef.current) {
+      const rect = ServicesMenuLiRef.current.getBoundingClientRect();
+      setMenuPosition({ top: rect.bottom, left: rect.left });
+    }
+  }, [ServicesMenu]);
 
   const handleClickOutside = (event: MouseEvent) => {
     if (navRef.current && !navRef.current.contains(event.target as Node)) {
@@ -174,42 +182,51 @@ const Navbar = () => {
         onMouseLeave={() => {
           setServicesMenu(false);
         }}
-        className={`absolute top-20 left-0 w-full bg-white shadow-lg transition-all duration-300 z-30 ${
-          ServicesMenu ? "opacity-100 visible py-6" : "opacity-0 invisible h-0 overflow-hidden"
+        style={{
+          position: "absolute",
+          top: `${menuPosition.top}px`,
+          left: `${menuPosition.left}px`,
+        }}
+        className={`bg-white shadow-lg transition-all duration-300 z-30 ${
+          ServicesMenu ? "opacity-100 visible py-4" : "opacity-0 invisible h-0 overflow-hidden"
         }`}
       >
-        <div className="container mx-auto px-6 grid grid-cols-4 gap-6">
-          {servicesData.map(({ parentService, childServices }) => {
-            console.log("Rendered Services Data:", servicesData);
+        <div className="container mx-auto px-6 flex space-x-8 relative">
+          {/* Parent column */}
+          <ul className="w-64 space-y-2">
+            {servicesData.map(({ parentService, childServices }, index) => {
+              if (!parentService) return null;
 
-            if (!parentService) return null;
+              const hasChildren = childServices && childServices.length > 0;
 
-            return (
-              <div key={parentService._id} className="col-span-2 space-y-4">
-                <h4 className="font-bold text-md">{parentService.title}</h4>
-
-                {childServices?.length > 0 ? (
-                  childServices.map((child) => (
-                    <Link
-                      key={child._id} // ✅ Ensure child._id is defined and unique
-                      href={`/services/${child._id}`}
-                      className="block text-sm text-gray-700 hover:text-black"
-                    >
-                      {child.title}
-                    </Link>
-                  ))
-                ) : (
+              return (
+                <li key={parentService._id} className="relative group">
                   <Link
-                    key={`parent-only-${parentService._id}`} // ✅ Add a unique key here too
-                    href={`/services/${parentService._id}`}
-                    className="block text-sm text-gray-700 hover:text-black"
+                    href={hasChildren ? "#" : `/services/${parentService._id}`}
+                    className="block px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
                   >
-                    View {parentService.title}
+                    {parentService.title}
                   </Link>
-                )}
-              </div>
-            );
-          })}
+
+                  {/* Submenu */}
+                  {hasChildren && (
+                    <ul className="absolute top-0 left-full w-64 bg-white shadow-md invisible group-hover:visible group-hover:block transition-all duration-300 z-40">
+                      {childServices.map((child) => (
+                        <li key={child._id}>
+                          <Link
+                            href={`/services/${child._id}`}
+                            className="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-100"
+                          >
+                            {child.title}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
 
