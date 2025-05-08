@@ -2,7 +2,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X, ChevronDown, TableColumnsSplitIcon } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { getLink } from "@/app/services/getLink";
 import { NavbarMenu } from "./NavbarMenu";
@@ -171,8 +171,10 @@ const Navbar = () => {
       <div
         ref={ServicesMenuRef}
         onMouseEnter={() => setServicesMenu(true)}
-        onMouseLeave={() => setServicesMenu(false)}
-        className={`absolute top-full left-0 w-full bg-white shadow-lg transition-all duration-300 z-30 ${
+        onMouseLeave={() => {
+          setServicesMenu(false);
+        }}
+        className={`absolute top-20 left-0 w-full bg-white shadow-lg transition-all duration-300 z-30 ${
           ServicesMenu ? "opacity-100 visible py-6" : "opacity-0 invisible h-0 overflow-hidden"
         }`}
       >
