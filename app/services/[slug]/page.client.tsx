@@ -231,7 +231,7 @@ export default function SpecificServiceClient({ slug }: { slug: string }) {
                 <h3 className="text-2xl md:text-[32px] font-semibold mb-[20px] text-black">{service.serviceTitle}</h3>
                 <p className="text-lg mb-[40px] text-[#454545]">{service.serviceDescription}</p>
                 <Link href="#" className="inline-flex items-center text-blue-500 hover:text-blue-600 transition-colors">
-                  Book a Call
+                  Read More
                   <ArrowRight className="ml-2 w-4 h-4" />
                 </Link>
               </div>
