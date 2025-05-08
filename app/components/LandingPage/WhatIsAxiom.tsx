@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useRef } from "react";
 
 interface AxiomPromoProps {
   className?: string;
@@ -7,6 +7,7 @@ interface AxiomPromoProps {
 
 const AxiomPromo: React.FC<AxiomPromoProps> = () => {
   const [isPlaying, setIsPlaying] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   return (
     <section className="py-16 md:py-20 bg-gradient from-white to-gray-50 min-h-screen">
@@ -27,6 +28,7 @@ const AxiomPromo: React.FC<AxiomPromoProps> = () => {
           <div className="w-full max-w-5xl rounded-2xl overflow-hidden shadow-xl relative border-2 border-[var(--Blue-Color)]">
             <div className="aspect-video w-full relative">
               <video
+                ref={videoRef}
                 className="w-full h-full object-cover"
                 controls={isPlaying}
                 poster="/LandingPage/WhatIsAxiomThumbnail.png"
@@ -42,9 +44,8 @@ const AxiomPromo: React.FC<AxiomPromoProps> = () => {
                 <div
                   className="absolute inset-0 flex items-center justify-center bg-black/30 cursor-pointer hover:bg-black/20 transition"
                   onClick={() => {
-                    const video = document.querySelector("video");
-                    if (video) {
-                      video.play();
+                    if (videoRef.current) {
+                      videoRef.current.play();
                       setIsPlaying(true);
                     }
                   }}
