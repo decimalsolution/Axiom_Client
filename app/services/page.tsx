@@ -49,7 +49,7 @@ const stats = [
 ];
 
 interface Service {
-  _id:string;
+  _id: string;
   title: string;
   shortDescription: string;
   description: string;
@@ -72,7 +72,7 @@ export default async function Page() {
 
     const data = await response.json();
     services = data.data;
-    console.log("servicesservices : ", services);
+    // console.log("servicesservices : ", services);
   } catch (error) {
     console.log("Error fetching Services Data:", error);
   }
@@ -229,4 +229,3 @@ export default async function Page() {
     </>
   );
 }
-
