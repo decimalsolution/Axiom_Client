@@ -1,6 +1,5 @@
 "use client";
 import Image from "next/image";
-import x from "@/public/Logo/x.png";
 import Ring from "@/public/LandingPage/values/Ring.png";
 import Axiom_Vision from "@/public/LandingPage/values/axiom-vision.png";
 import Axiom_Mission from "@/public/LandingPage/values/axiom-mission.png";

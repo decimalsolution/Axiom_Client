@@ -13,7 +13,7 @@ import useSocialMedia from "@/components/utils/aboutUs";
 
 const Page = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const { socialMedia, loading, error } = useSocialMedia() as unknown as {
+  const { socialMedia } = useSocialMedia() as unknown as {
     socialMedia: {
       facebook?: string;
       twitter?: string;
@@ -23,8 +23,6 @@ const Page = () => {
       primaryContact?: string;
       primaryAddress?: string;
     };
-    loading: boolean;
-    error: string | null;
   }; // Call the hook
 
   useEffect(() => {
@@ -42,13 +40,7 @@ const Page = () => {
     setIsSubmitted(true);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
-  // if (loading) {
-  //   return <div>Loading contact information...</div>;
-  // }
 
-  // if (error) {
-  //   return <div>Error: {error}</div>;
-  // }
   return (
     <>
       {/* form section */}

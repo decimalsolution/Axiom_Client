@@ -31,10 +31,8 @@ const Footer = () => {
     primaryAddress?: string;
   };
 
-  const { socialMedia, loading, error } = useSocialMedia() as {
+  const { socialMedia } = useSocialMedia() as {
     socialMedia: SocialMedia | null;
-    loading: boolean;
-    error: string | null;
   }; // Call the hook
 
   useEffect(() => {

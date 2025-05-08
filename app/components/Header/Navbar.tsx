@@ -2,7 +2,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, X, ChevronDown, ChevronRight } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { getLink } from "@/app/services/getLink";
 import { NavbarMenu } from "./NavbarMenu";
@@ -194,7 +194,7 @@ const Navbar = () => {
         <div className="container mx-auto px-6 flex space-x-8 relative">
           {/* Parent column */}
           <ul className="w-64 space-y-2">
-            {servicesData.map(({ parentService, childServices }, index) => {
+            {servicesData.map(({ parentService, childServices }) => {
               if (!parentService) return null;
 
               const hasChildren = childServices && childServices.length > 0;
