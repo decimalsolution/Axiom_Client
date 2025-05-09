@@ -3,12 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Cover from "@/app/components/ui/Cover";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useRouter } from "next/navigation";
 
 interface Service {
@@ -62,7 +57,6 @@ interface ProcessStep {
 }
 
 interface SpecificServiceClientProps {
-  slug: string;
   data: Webdata;
   advantagesData: AxiomAdvantageData[];
   processSteps?: ProcessStep[];
@@ -71,7 +65,6 @@ interface SpecificServiceClientProps {
 }
 
 export default function SpecificServiceClient({
-  slug,
   data,
   advantagesData,
   processSteps,
@@ -108,9 +101,7 @@ export default function SpecificServiceClient({
           <div className="left mb-5">
             <h3 className="mb-[50px] text-black text-2xl md:text-3xl !leading-tight font-semibold lg:max-w-lg">
               {data.aboutSlogan} <br />
-              <span className="text-3xl md:text-4xl font-bold">
-                {data.title.toUpperCase()} Together
-              </span>
+              <span className="text-3xl md:text-4xl font-bold">{data.title.toUpperCase()} Together</span>
             </h3>
             <Link
               href="#"
@@ -132,25 +123,15 @@ export default function SpecificServiceClient({
         </div>
 
         <div className="relative w-full h-64 md:h-[640px] rounded-3xl overflow-hidden">
-          <Image
-            src={data.coverImage}
-            alt="Web Development Service Image"
-            fill
-            className="object-cover"
-            priority
-          />
+          <Image src={data.coverImage} alt="Web Development Service Image" fill className="object-cover" priority />
         </div>
       </section>
 
       <section className="bg-[#EDF3FF] py-16 px-4">
         <div className="custom-container mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-2xl md:text-[44px] font-semibold mb-5 text-black">
-              {data.serviceTitle}
-            </h2>
-            <p className="text-[#454545] max-w-3xl mx-auto text-lg">
-              {data.serviceDescription}
-            </p>
+            <h2 className="text-2xl md:text-[44px] font-semibold mb-5 text-black">{data.serviceTitle}</h2>
+            <p className="text-[#454545] max-w-3xl mx-auto text-lg">{data.serviceDescription}</p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-[30px]">
@@ -161,24 +142,12 @@ export default function SpecificServiceClient({
               >
                 <div className="mb-[30px] flex justify-center items-center lg:justify-start lg:items-start">
                   <div className="relative w-20 h-20">
-                    <Image
-                      src={service.serviceIcon}
-                      alt={service.serviceTitle}
-                      fill
-                      className="object-contain"
-                    />
+                    <Image src={service.serviceIcon} alt={service.serviceTitle} fill className="object-contain" />
                   </div>
                 </div>
-                <h3 className="text-2xl md:text-[32px] font-semibold mb-[20px] text-black">
-                  {service.serviceTitle}
-                </h3>
-                <p className="text-lg mb-[40px] text-[#454545]">
-                  {service.serviceDescription}
-                </p>
-                <Link
-                  href="#"
-                  className="inline-flex items-center text-blue-500 hover:text-blue-600 transition-colors"
-                >
+                <h3 className="text-2xl md:text-[32px] font-semibold mb-[20px] text-black">{service.serviceTitle}</h3>
+                <p className="text-lg mb-[40px] text-[#454545]">{service.serviceDescription}</p>
+                <Link href="#" className="inline-flex items-center text-blue-500 hover:text-blue-600 transition-colors">
                   Read More
                   <ArrowRight className="ml-2 w-4 h-4" />
                 </Link>
@@ -190,13 +159,10 @@ export default function SpecificServiceClient({
 
       <section className="py-16 lg:py-[100px] px-4">
         <div className="custom-container mx-auto">
-          <h2 className="text-2xl md:text-4xl lg:text-[44px] font-semibold text-center mb-5">
-            The Axiom Advantage
-          </h2>
+          <h2 className="text-2xl md:text-4xl lg:text-[44px] font-semibold text-center mb-5">The Axiom Advantage</h2>
           <p className="text-[#454545] text-lg text-center max-w-4xl mx-auto mb-12">
-            We go beyond standard web development to deliver solutions that are
-            strategically aligned with your business goals, designed to scale,
-            and built to foster innovation.
+            We go beyond standard web development to deliver solutions that are strategically aligned with your business
+            goals, designed to scale, and built to foster innovation.
           </p>
           <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
             {advantagesData.map((benefit) => (
@@ -206,20 +172,11 @@ export default function SpecificServiceClient({
               >
                 <div className="flex gap-4 flex-col justify-center lg:justify-start lg:items-start items-center text-center lg:text-start">
                   <div className="flex-shrink-0 w-[70px] h-[70px] relative">
-                    <Image
-                      src={benefit.image}
-                      alt={benefit.title}
-                      fill
-                      className="object-contain"
-                    />
+                    <Image src={benefit.image} alt={benefit.title} fill className="object-contain" />
                   </div>
                   <div>
-                    <h3 className="text-2xl text-[#1C2539] font-semibold mb-5">
-                      {benefit.title}
-                    </h3>
-                    <p className="text-[#304874] text-lg">
-                      {benefit.description}
-                    </p>
+                    <h3 className="text-2xl text-[#1C2539] font-semibold mb-5">{benefit.title}</h3>
+                    <p className="text-[#304874] text-lg">{benefit.description}</p>
                   </div>
                 </div>
               </div>
@@ -234,9 +191,8 @@ export default function SpecificServiceClient({
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">Our Process</h2>
             <p className="text-gray-400 max-w-3xl mx-auto">
-              We follow a proven, collaborative process to ensure every web
-              development project aligns perfectly with your business goals and
-              vision.
+              We follow a proven, collaborative process to ensure every web development project aligns perfectly with
+              your business goals and vision.
             </p>
           </div>
 
@@ -267,9 +223,8 @@ export default function SpecificServiceClient({
             Got Questions? <br /> We&apos;ve Got Answers!
           </h2>
           <p className="text-[#454545] max-w-lg mb-[60px]">
-            Want to discuss your project ideas, or are ready to start planning
-            your next digital transformation, we&apos;ve got the answers you're
-            looking for. Reach out to us today, and let&apos;s bring your vision
+            Want to discuss your project ideas, or are ready to start planning your next digital transformation,
+            we&apos;ve got the answers you&apos;re looking for. Reach out to us today, and let&apos;s bring your vision
             to life with expert guidance and support from Axiom!
           </p>
           <Link
@@ -289,9 +244,7 @@ export default function SpecificServiceClient({
               <AccordionTrigger className="text-[#2B3E61] !no-underline md:text-xl font-semibold text-start">
                 {faq.question}
               </AccordionTrigger>
-              <AccordionContent className="text-[#304874] md:text-lg">
-                {faq.answer}
-              </AccordionContent>
+              <AccordionContent className="text-[#304874] md:text-lg">{faq.answer}</AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>

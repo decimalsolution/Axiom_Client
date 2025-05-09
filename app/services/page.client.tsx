@@ -2,7 +2,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import ServicesSrollBar from "../components/Services/ServicesSrollBar";
-import { backendUrl } from "../constants/constants";
 // import axios from "axios";
 import RightArrow from "@/public/RightArrow.svg";
 import WhyWorkWithUs from "../components/Services/WhyWorkWithUs";
@@ -64,7 +63,7 @@ interface PageProps {
 
 
 export default function Page({ services }: PageProps) {
- 
+
 
   return (
     <>
@@ -84,7 +83,7 @@ export default function Page({ services }: PageProps) {
     {/* Dark overlay for better text contrast */}
     <div className="absolute inset-0 bg-black/30"></div>
   </div>
-  
+
   {/* Content */}
   <div className="relative z-10 h-full min-h-screen md:min-h-[650px] flex flex-col justify-center gap-y-3 md:gap-y-5 items-center text-white px-4 sm:px-6">
     <h1 className="text-base font-medium text-center uppercase text-[var(--Blue-Color)]">
