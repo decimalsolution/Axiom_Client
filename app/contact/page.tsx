@@ -261,7 +261,7 @@ import Link from "next/link";
 import Form from "./form";
 import { getSocialMedia } from "@/lib/socialMedia";
 
-import Thanks from "@/public/Thanks.svg";
+
 import Email from "@/public/contact/Email.svg";
 import Phone from "@/public/contact/phone.svg";
 import Location from "@/public/contact/location.svg";
@@ -475,7 +475,7 @@ const ContactPage = async () => {
                 aria-hidden="false"
               />
             </div>
-         
+
           </div>
         </div>
       </section>
