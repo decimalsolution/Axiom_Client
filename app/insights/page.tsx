@@ -1,4 +1,3 @@
-// import axios from "axios";
 import { backendUrl } from "../constants/constants";
 import BlogPosts from "../insights/BlogPost";
 import Loading from "../loading";

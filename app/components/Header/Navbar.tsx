@@ -177,63 +177,62 @@ const Navbar = () => {
 
       {/* Desktop "ServicesMenu" dropdown */}
       <div
-        ref={ServicesMenuRef}
-        onMouseEnter={() => setServicesMenu(true)}
-        onMouseLeave={() => {
-          setServicesMenu(false);
-        }}
-        style={{
-          position: "absolute",
-          top: `${menuPosition.top}px`,
-          left: `${menuPosition.left}px`,
-        }}
-        className={` shadow-lg transition-all duration-300 z-30 ${
-          ServicesMenu ? "opacity-100 visible py-4" : "opacity-0 invisible h-0 overflow-hidden"
-        }`}
-      >
-        <div className="container mx-auto px-6 bg-white flex space-x-8 relative">
-          {/* Parent column */}
-          <ul className="w-64 space-y-2">
-            {servicesData.map(({ parentService, childServices }) => {
-              if (!parentService) return null;
+  ref={ServicesMenuRef}
+  onMouseEnter={() => setServicesMenu(true)}
+  onMouseLeave={() => setServicesMenu(false)}
+  style={{
+    position: "absolute",
+    top: `${menuPosition.top}px`,
+    left: `${menuPosition.left}px`,
+  }}
+  className={`shadow-lg transition-all duration-300 z-30 ${
+    ServicesMenu ? "opacity-100 visible py-4" : "opacity-0 invisible h-0 overflow-hidden"
+  }`}
+>
+  <div className="container mx-auto px-6 bg-black/50 backdrop-blur-md rounded-xl border border-blue-900/20 flex space-x-8 relative">
+    {/* Parent column */}
+    <ul className="w-64 space-y-2">
+      {servicesData.map(({ parentService, childServices }) => {
+        if (!parentService) return null;
 
-              const hasChildren = childServices && childServices.length > 0;
+        const hasChildren = childServices && childServices.length > 0;
 
-              return (
-                <li key={parentService._id} className="relative group flex items-center justify-between">
-                  <Link
-                    href={`/services/${parentService._id}`}
-                    className=" px-4 py-2 text-sm font-medium text-gray-500 bg-white hover:text-[var(--Blue-Color)] flex justify-between items-center w-full"
-                  >
-                    <span>{parentService.title}</span>
+        return (
+          <li key={parentService._id} className="relative group flex items-center justify-between">
+            <Link
+              href={`/services/${parentService._id}`}
+              className="px-4 py-2 text-base font-medium text-white hover:text-[var(--Blue-Color)] hover:bg-blue-900/0 flex justify-between items-center w-full"
+            >
+              <span>{parentService.title}</span>
 
-                    {/* Chevron for parents with children */}
-                    {hasChildren && (
-                      <ChevronDown className="ml-2 w-4 h-4 transform transition-transform duration-300 group-hover:rotate-[-90deg]  text-gray-500" />
-                    )}
-                  </Link>
+              {/* Chevron for parents with children */}
+              {hasChildren && (
+                <ChevronDown className="ml-2 w-4 h-4 transform transition-transform duration-300 group-hover:rotate-[-90deg] text-gray-500" />
+              )}
+            </Link>
 
-                  {/* Submenu */}
-                  {hasChildren && (
-                    <ul className="absolute top-0 left-full w-64 bg-white text-gray-500 shadow-md invisible group-hover:visible group-hover:block transition-all duration-300 z-40">
-                      {childServices.map((child) => (
-                        <li key={child._id}>
-                          <Link
-                            href={`/services/${child._id}`}
-                            className="block px-4 py-2 text-sm text-gray-500 hover:text-[var(--Blue-Color)]"
-                          >
-                            {child.title}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </div>
+            {/* Submenu */}
+            {hasChildren && (
+              <ul className="absolute top-0 left-full w-64 bg-black backdrop-blur-md border border-blue-900/20 text-white shadow-md rounded-xl invisible group-hover:visible group-hover:block transition-all duration-300 z-40">
+                {childServices.map((child) => (
+                  <li key={child._id}>
+                    <Link
+                      href={`/services/${child._id}`}
+                      className="block px-4 py-2 text-sm text-white hover:text-[var(--Blue-Color)]"
+                    >
+                      {child.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</div>
+
 
       {isMobileMenuOpen && (
         <div
