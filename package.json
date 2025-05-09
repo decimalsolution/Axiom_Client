@@ -30,7 +30,8 @@
     "rimraf": "^6.0.1",
     "swiper": "^11.2.6",
     "tailwind-merge": "^2.5.4",
-    "tailwindcss-animate": "^1.0.7"
+    "tailwindcss-animate": "^1.0.7",
+    "zod": "^3.24.4"
   },
   "devDependencies": {
     "@types/node": "^20",

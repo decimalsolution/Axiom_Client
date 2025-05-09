@@ -203,7 +203,7 @@ const Navbar = () => {
                 <li key={parentService._id} className="relative group flex items-center justify-between">
                   <Link
                     href={`/services/${parentService._id}`}
-                    className="block px-4 py-2 text-sm font-medium text-gray-500 bg-white hover:text-[var(--Blue-Color)] flex justify-between items-center w-full"
+                    className=" px-4 py-2 text-sm font-medium text-gray-500 bg-white hover:text-[var(--Blue-Color)] flex justify-between items-center w-full"
                   >
                     <span>{parentService.title}</span>
 
