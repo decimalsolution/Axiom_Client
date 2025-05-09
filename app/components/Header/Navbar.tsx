@@ -191,7 +191,7 @@ const Navbar = () => {
           ServicesMenu ? "opacity-100 visible py-4" : "opacity-0 invisible h-0 overflow-hidden"
         }`}
       >
-        <div className="container mx-auto px-6 flex space-x-8 relative">
+        <div className="container mx-auto px-6 bg-white flex space-x-8 relative">
           {/* Parent column */}
           <ul className="w-64 space-y-2">
             {servicesData.map(({ parentService, childServices }) => {
@@ -203,7 +203,7 @@ const Navbar = () => {
                 <li key={parentService._id} className="relative group flex items-center justify-between">
                   <Link
                     href={`/services/${parentService._id}`}
-                    className="block px-4 py-2 text-sm font-medium text-white hover:text-[var(--Blue-Color)] flex justify-between items-center w-full"
+                    className="block px-4 py-2 text-sm font-medium text-gray-500 bg-white hover:text-[var(--Blue-Color)] flex justify-between items-center w-full"
                   >
                     <span>{parentService.title}</span>
 
@@ -215,12 +215,12 @@ const Navbar = () => {
 
                   {/* Submenu */}
                   {hasChildren && (
-                    <ul className="absolute top-0 left-full w-64 text-white shadow-md invisible group-hover:visible group-hover:block transition-all duration-300 z-40">
+                    <ul className="absolute top-0 left-full w-64 bg-white text-gray-500 shadow-md invisible group-hover:visible group-hover:block transition-all duration-300 z-40">
                       {childServices.map((child) => (
                         <li key={child._id}>
                           <Link
                             href={`/services/${child._id}`}
-                            className="block px-4 py-2 text-sm text-white hover:text-[var(--Blue-Color)]"
+                            className="block px-4 py-2 text-sm text-gray-500 hover:text-[var(--Blue-Color)]"
                           >
                             {child.title}
                           </Link>

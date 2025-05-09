@@ -84,7 +84,7 @@ export default function SpecificServiceClient({ slug }: { slug: string }) {
   if (loading) {
     return (
       <>
-        <Cover coverImage="" title="Loading..." subTitle="Loading..." shortDescription="Loading..." />
+        <Cover coverImage="loading..." title="Loading..." subTitle="Loading..." shortDescription="Loading..." />
         <section className="custom-container mx-auto mb-20">
           <div className="grid md:grid-cols-2 py-20 gap-y-5 text-center md:text-start">
             <div className="left mb-5">
@@ -219,6 +219,7 @@ export default function SpecificServiceClient({ slug }: { slug: string }) {
 
           <div className="grid md:grid-cols-2 gap-[30px]">
             {data.childServices?.map((service) => (
+            
               <div
                 key={service._id}
                 className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow text-center lg:text-start"
