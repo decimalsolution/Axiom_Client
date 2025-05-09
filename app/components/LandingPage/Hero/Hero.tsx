@@ -1,4 +1,5 @@
 "use client";
+import { useEffect, useState } from "react";
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -6,15 +7,24 @@ import scroll from "@/public/Hero/scroll.png";
 import Button from "../../ui/Button/Button";
 import { motion } from "framer-motion";
 
+
+
+
 const Hero = () => {
+
+const [isclient , setIsClient] = useState(false)
+
+useEffect(()=>{
+  setIsClient(true)
+}, [])
+
   return (
     <>
       <section className="relative min-h-[650px] h-svh flex items-center justify-center overflow-hidden ">
         {/* Particle effect background */}
-        <div className="absolute top-0 left-0 w-full h-full ">
-          {/* <video src="/Hero/Cover_Video.mov" loop autoPlay muted className="w-full h-full object-cover"></video> */}
+        <div className="absolute top-0 left-0 w-full h-full">
+        {isclient ? (
           <video
-            // src="/Hero/Cover_Video.mov"
             src="/Hero/animation.webm"
             loop
             autoPlay
@@ -24,7 +34,10 @@ const Hero = () => {
             className="w-full h-full object-cover will-change-transform"
             style={{ objectFit: "cover", transform: "translateZ(0)" }}
           />
-        </div>
+        ) : (
+          <div className="w-full h-full bg-black/50"></div>
+        )}
+      </div>
         <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-black to-transparent opacity-85"></div>
         {/* Content */}
         <div className="relative z-10 text-center px-4">

@@ -1,7 +1,14 @@
+"use client"
 import Button from "@/app/components/ui/Button/Button";
+import { useState, useEffect } from "react";
 // import Head from "next/head";
 
 export default function HeroSection() {
+  const [isclient, setisclient] = useState(false);
+
+  useEffect(() => {
+    setisclient(true);
+  }, []);
   return (
     <>
       {/* <Head>
@@ -16,15 +23,21 @@ export default function HeroSection() {
       <section className="relative  h-[60svh] md:h-[80svh] w-full overflow-hidden">
         {/* Background Image with Overlay */}
         <div className="absolute   inset-0">
-          <video
-            src="/LandingPage/FutureContact.mp4"
-            loop
-            autoPlay
-            muted
-            playsInline
-            preload="auto"
-            className="w-full h-full object-cover"
-          ></video>
+          {isclient ? (
+            <>
+              <video
+                src="/LandingPage/FutureContact.mp4"
+                loop
+                autoPlay
+                muted
+                playsInline
+                preload="auto"
+                className="w-full h-full object-cover"
+              />
+            </>
+          ) : (
+            <div>loading ...</div>
+          )}
 
           <div className="absolute   inset-0 bg-black/50" />
         </div>
@@ -45,7 +58,6 @@ export default function HeroSection() {
           <Button href="/about" value="Learn More" className="my-5 " />
         </div>
       </section>
-
     </>
   );
 }

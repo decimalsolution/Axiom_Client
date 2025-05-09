@@ -6,10 +6,19 @@ import Axiom_Mission from "@/public/LandingPage/values/axiom-mission.png";
 import Mission from "@/public/LandingPage/values/Mission.png";
 import Vision from "@/public/LandingPage/values/Vision.png";
 import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
 
 export default function AxiomValues() {
+  const [isclient, setisclient] = useState(false);
+
+  useEffect(() => {
+    setisclient(true);
+  }, []);
+
   return (
-    <section className={`bg-[#EDF1FA] pt-[60px] pb-[80px] lg:pt-[100px] lg:pb-[140px] `}>
+    <section
+      className={`bg-[#EDF1FA] pt-[60px] pb-[80px] lg:pt-[100px] lg:pb-[140px] `}
+    >
       <div className="container mx-auto px-4  relative md:px-[50px] lg:px-0  ">
         <h2 className="text-[var(--Blue-Color)] text-lg font-semibold tracking-wide uppercase text-center mb-4">
           AXIOM&apos;S VALUES
@@ -22,8 +31,10 @@ export default function AxiomValues() {
         </p>
         {/* <h3 className="text-3xl sm:text-[44px] sm:leading-[60px] font-semibold text-center mb-4 max-w-4xl mx-auto text-black">Delivering Custom Software Solutions for Enhanced Efficiency, Innovation, and Growth.</h3> */}
         <p className="text-[#454545] text-[18px] leading-[30px] font-normal text-center mb-12 max-w-4xl mx-auto text-lg">
-          We develop and deliver bespoke software solutions that optimize workflows, foster innovation, and support
-          long-term growth, backed by deep technical expertise, strategic insight, and a commitment to client success
+          We develop and deliver bespoke software solutions that optimize
+          workflows, foster innovation, and support long-term growth, backed by
+          deep technical expertise, strategic insight, and a commitment to
+          client success
         </p>
         {/* <p className="text-gray-600 text-center mb-12 max-w-4xl mx-auto text-lg leading-[30px]">At the core of our mission is an unwavering commitment to excellence, integrity, and
 collaboration. We uphold the highest standards in every endeavor, cultivating a culture rooted in
@@ -56,7 +67,13 @@ within our organization and with our valued clients.</p> */}
             {/* Foreground Content */}
             <div className="relative z-10 h-full">
               <div className="lg:hidden">
-                <Image src={Axiom_Vision} alt="axiom vision" width={150} height={40} className="mb-4" />
+                <Image
+                  src={Axiom_Vision}
+                  alt="axiom vision"
+                  width={150}
+                  height={40}
+                  className="mb-4"
+                />
               </div>
               <h3 className="text-4xl font-bold mt-[89px] translate-y-32 group-hover:translate-y-0 transition duration-300">
                 Axiom&apos;s Vision
@@ -65,8 +82,9 @@ within our organization and with our valued clients.</p> */}
                 To redefine technology partnerships
               </p>
               <p className="text-[#E7E7E7] text-[18px] leading-[30px] mt-[18px] translate-y-32 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 transition duration-300">
-                By delivering hyper-personalized, holistic solutions that transform challenges into scalable growth, one
-                business at a time.
+                By delivering hyper-personalized, holistic solutions that
+                transform challenges into scalable growth, one business at a
+                time.
               </p>
             </div>
           </motion.div>
@@ -86,15 +104,21 @@ within our organization and with our valued clients.</p> */}
 
               {/* Inner Circular Mask + Zoomed Video */}
               <div className="absolute top-1/2 left-1/2 w-[150px] h-[150px] rounded-full overflow-hidden -translate-x-1/2 -translate-y-1/2">
-                <video
-                  src="/Axiom Animated Logo.mp4"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  className="w-full h-full object-cover"
-                  style={{ transform: "scale(2)" }} // zoom only inside the circle
-                />
+                {isclient ? (
+                  <>
+                    <video
+                      src="/Axiom Animated Logo.mp4"
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      className="w-full h-full object-cover"
+                      style={{ transform: "scale(2)" }} // zoom only inside the circle
+                    />
+                  </>
+                ) : (
+                  <div>loading... </div>
+                )}
               </div>
             </div>
           </div>
@@ -125,7 +149,13 @@ within our organization and with our valued clients.</p> */}
             <div className="relative z-10 h-full">
               {/* Headline */}
               <div className="lg:hidden">
-                <Image src={Axiom_Mission} alt="axiom mission" width={150} height={40} className="mb-4" />
+                <Image
+                  src={Axiom_Mission}
+                  alt="axiom mission"
+                  width={150}
+                  height={40}
+                  className="mb-4"
+                />
               </div>
 
               <h3 className="text-4xl font-bold mt-[89px] translate-y-32 group-hover:translate-y-0 transition duration-300">
@@ -139,7 +169,8 @@ within our organization and with our valued clients.</p> */}
 
               {/* Description */}
               <p className="text-[#E7E7E7] text-[18px] leading-[30px] mt-[18px] translate-y-32 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 transition duration-300">
-                We listen deeply to engineer systems that align with your goals, not ours.
+                We listen deeply to engineer systems that align with your goals,
+                not ours.
               </p>
             </div>
           </motion.div>

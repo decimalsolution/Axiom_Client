@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect  } from "react";
 
 interface AxiomPromoProps {
   className?: string;
@@ -8,6 +8,40 @@ interface AxiomPromoProps {
 const AxiomPromo: React.FC<AxiomPromoProps> = () => {
   const [isPlaying, setIsPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+
+  if (!isClient) {
+    return (
+      <section className="py-16 md:py-20 bg-gradient from-white to-gray-50 min-h-screen">
+        <div className="container mx-auto px-4">
+          {/* Render static content only during SSR */}
+          <div className="flex flex-col items-center mb-12">
+            <h2 className="text-center text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
+              What Is <span className="text-[var(--Blue-Color)] font-bold">AXIOM</span>
+            </h2>
+            <div className="w-24 h-1 bg-[var(--Blue-Color)] rounded-full mb-4"></div>
+            <p className="text-center text-base md:text-lg text-white max-w-2xl">
+              Discover how we&apos;re transforming businesses through innovative solutions and expert consultation.
+            </p>
+          </div>
+          
+          {/* Placeholder for video */}
+          <div className="flex justify-center items-center">
+            <div className="w-full max-w-5xl rounded-2xl overflow-hidden shadow-xl relative border-2 border-[var(--Blue-Color)]">
+              <div className="aspect-video w-full bg-gray-200 flex items-center justify-center">
+                <p>Loading video...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="py-16 md:py-20 bg-gradient from-white to-gray-50 min-h-screen">
