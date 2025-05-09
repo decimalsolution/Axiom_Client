@@ -219,7 +219,7 @@ export default function SpecificServiceClient({ slug }: { slug: string }) {
 
           <div className="grid md:grid-cols-2 gap-[30px]">
             {data.childServices?.map((service) => (
-            
+
               <div
                 key={service._id}
                 className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow text-center lg:text-start"
