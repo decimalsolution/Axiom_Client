@@ -7,20 +7,32 @@ import {
   Linkedin,
   Youtube,
   ArrowUp,
-  // Dribbble,
 } from "lucide-react";
-
 import Image from "next/image";
 import logo from "@/public/Logo/whitetextlogo.png";
 import Button from "@/app/components/ui/Button/Button";
 import { NavbarMenu } from "../Header/NavbarMenu";
-import { ServiesCategories } from "../Header/ServiesCategories";
 import { getLink } from "@/app/services/getLink";
 import useSocialMedia from "@/components/utils/aboutUs";
+import { backendUrl } from "@/app/constants/constants";
+
+interface Service {
+  parentService: {
+    _id: string;
+    title: string;
+  };
+  childServices: {
+    _id: string;
+    title: string;
+  }[];
+}
 
 const Footer = () => {
   const [showButton, setShowButton] = useState(false);
-  // Define the expected type for socialMedia
+  const [servicesData, setServicesData] = useState<Service[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
   type SocialMedia = {
     facebook?: string;
     instagram?: string;
@@ -33,7 +45,24 @@ const Footer = () => {
 
   const { socialMedia } = useSocialMedia() as {
     socialMedia: SocialMedia | null;
-  }; // Call the hook
+  };
+
+  useEffect(() => {
+    const fetchServices = async () => {
+      try {
+        const res = await fetch(`${backendUrl}/api/v1/web/services/all`);
+        const json = await res.json();
+        setServicesData(json.data);
+        setLoading(false);
+      } catch (error) {
+        console.error("Failed to load services:", error);
+        setError("Failed to load services");
+        setLoading(false);
+      }
+    };
+
+    fetchServices();
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -49,14 +78,6 @@ const Footer = () => {
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
-
-  // if (loading) {
-  //   return <div>Loading contact information...</div>;
-  // }
-
-  // if (error) {
-  //   return <div>Error: {error}</div>;
-  // }
   return (
     <footer className="">
       <div className="bg-gradient md:px-[10%]">
@@ -139,15 +160,41 @@ const Footer = () => {
             {/* Services Column */}
             <div className="sm:col-span-2">
               <h3 className="text-xl font-semibold mb-6">Services</h3>
-              <ul className="gap-3 grid sm:grid-cols-2">
-                {ServiesCategories.map((service, key) => (
-                  <li key={key}>
-                    <Link href={getLink(service.title)} className="hover:text-blue-400 transition-colors">
-                      {service.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              {loading ? (
+                <p>Loading services...</p>
+              ) : error ? (
+                <p>Error loading services</p>
+              ) : (
+                <div className="grid sm:grid-cols-2 gap-4">
+                  {servicesData.map(({ parentService, childServices }) => {
+                    if (!parentService) return null;
+                    return (
+                      <div key={parentService._id} className="space-y-2">
+                        <Link
+                          href={`/services/${parentService._id}`}
+                          className="hover:text-blue-400 transition-colors font-medium"
+                        >
+                          {parentService.title}
+                        </Link>
+                        {childServices && childServices.length > 0 && (
+                          <ul className="pl-4 space-y-1">
+                            {childServices.map((child) => (
+                              <li key={child._id}>
+                                <Link
+                                  href={`/services/${child._id}`}
+                                  className="hover:text-blue-400 transition-colors text-sm"
+                                >
+                                  {child.title}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           </div>
 
