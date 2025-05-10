@@ -17,7 +17,7 @@ import Link from "next/link";
 // ];
 interface Service {
   title: string;
-  _id:string;
+  _id: string;
 }
 
 interface ServicesScrollBarProps {
@@ -59,7 +59,7 @@ const ServicesSrollBar = ({ services }: ServicesScrollBarProps) => {
 
           <div ref={scrollContainerRef} className="flex-1 overflow-hidden">
             <div className="flex gap-8 transition-transform duration-300">
-              {services.map((service, index: number) => (
+              {services?.map((service, index: number) => (
                 <Link
                   key={index}
                   href={`/services/${service._id}`}
@@ -76,11 +76,7 @@ const ServicesSrollBar = ({ services }: ServicesScrollBarProps) => {
             className="p-2 hover:bg-blue-900/50 rounded-full transition-colors"
             aria-label="Scroll right"
           >
-            <Image
-              src={RightArrow}
-              alt="Right Arrow"
-              className="w-6 h-6"
-            ></Image>
+            <Image src={RightArrow} alt="Right Arrow" className="w-6 h-6"></Image>
           </button>
         </div>
       </div>

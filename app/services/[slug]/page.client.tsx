@@ -5,6 +5,10 @@ import { ArrowRight } from "lucide-react";
 import Cover from "@/app/components/ui/Cover";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useRouter } from "next/navigation";
+import TechStackSection from "@/app/components/LandingPage/Hero/TechStackSection";
+import TestimonialSlider from "@/app/components/LandingPage/Hero/TestimonialSection";
+import HeroSection from "@/app/components/LandingPage/Hero/FutureContact";
+import ServicesSrollBar from "@/app/components/Services/ServicesSrollBar";
 
 interface Service {
   _id: string;
@@ -156,7 +160,7 @@ export default function SpecificServiceClient({
           </div>
         </div>
       </section>
-
+      <HeroSection />
       <section className="py-16 lg:py-[100px] px-4">
         <div className="custom-container mx-auto">
           <h2 className="text-2xl md:text-4xl lg:text-[44px] font-semibold text-center mb-5">The Axiom Advantage</h2>
@@ -216,6 +220,8 @@ export default function SpecificServiceClient({
           </div>
         </div>
       </section>
+      <TestimonialSlider />
+      <TechStackSection />
       {/* <FAQs /> */}
       <section className="custom-container grid lg:grid-cols-2 py-14 gap-x-5">
         <div className="mb-16 flex flex-col justify-center items-center text-center lg:text-start lg:justify-start lg:items-start">
