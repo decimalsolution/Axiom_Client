@@ -158,14 +158,14 @@ const Footer = () => {
             </div>
 
             {/* Services Column */}
-            <div className="sm:col-span-2">
+            <div className="sm:col-span-2 flex flex-col items-center pb-2">
               <h3 className="text-xl font-semibold mb-6">Services</h3>
               {loading ? (
                 <p>Loading services...</p>
               ) : error ? (
                 <p>Error loading services</p>
               ) : (
-                <div className="grid sm:grid-cols-2 gap-4">
+                <div className="grid sm:grid-cols-2 md:grid-cols-1 gap-4">
                   {servicesData.map(({ parentService, childServices }) => {
                     if (!parentService) return null;
                     return (
