@@ -19,7 +19,6 @@ const geistSans = localFont({
   variable: "--font-geist-sans",
   weight: "100 900",
   display: "swap",
-  // preload: true,
   adjustFontFallback: "Arial",
 });
 
@@ -28,22 +27,14 @@ const geistMono = localFont({
   variable: "--font-geist-mono",
   weight: "100 900",
   display: "swap",
-  // preload: true,
   adjustFontFallback: "Arial",
 });
-
-// export const metadata: Metadata = {
-//   title: "Top IT Consulting Company for Innovative Digital Solutions",
-//   description:
-//     "Leading IT consulting company offering advanced digital solutions to optimize business performance with expert consulting and technology innovations.",
-// };
 
 export const metadata: Metadata = {
   title: "Top IT Consulting Company for Innovative Digital Solutions",
   description:
     "Leading IT consulting company offering advanced digital solutions to optimize business performance with expert consulting and technology innovations.",
   icons: {
-    // Add your favicon if needed
     icon: "/favicon.ico",
   },
   alternates: {
@@ -51,35 +42,27 @@ export const metadata: Metadata = {
   },
 };
 
-
-
-
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
       <head>
-        {/* Preload Local Fonts */}
-        {/* <link
-          rel="preload"
-          href="/fonts/GeistVF.woff"
-          as="font"
-          type="font/woff"
-          crossOrigin="anonymous"
+        {/* Google Search Console Verification */}
+        <meta name="google-site-verification" content="tzrpDPpkyOAGygtqUWRmDVVcSp79h7Rl2aV5OlQA2ik" />
+
+        {/* Google Tag Manager Script (HEAD) */}
+        <Script
+          id="gtm-head"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+              new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+              j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+              'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+              })(window,document,'script','dataLayer','GTM-PN7Z37K8');
+            `,
+          }}
         />
-        <link
-          rel="preload"
-          href="/fonts/GeistMonoVF.woff"
-          as="font"
-          type="font/woff"
-          crossOrigin="anonymous"
-        /> */}
-
-        {/* Defer Stylesheets */}
-        {/* <link rel="stylesheet" href="/globals.css" media="print"  */}
-
-        {/* // /> */}
 
         {/* JSON-LD Schema */}
         <Script
@@ -93,8 +76,7 @@ export default function RootLayout({
               name: "Axiom",
               url: "https://Axiom.com",
               logo: "https://res.cloudinary.com/ddmanxpsb/image/upload/v1728063186/Axiom_Logo_copy_n4y5vv.png",
-              description:
-                "Axiom provides full-stack development, QA engineering, and Unity expertise.",
+              description: "Axiom provides full-stack development, QA engineering, and Unity expertise.",
               founders: [
                 {
                   "@type": "Person",
@@ -127,9 +109,17 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${Red.variable} antialiased`}
-      >
+      <body className={`${geistSans.variable} ${geistMono.variable} ${Red.variable} antialiased`}>
+        {/* Google Tag Manager NoScript (BODY) */}
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-PN7Z37K8"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          ></iframe>
+        </noscript>
+
         <Header />
         {children}
         <Footer />
