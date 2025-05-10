@@ -8,7 +8,6 @@ import { useRouter } from "next/navigation";
 import TechStackSection from "@/app/components/LandingPage/Hero/TechStackSection";
 import TestimonialSlider from "@/app/components/LandingPage/Hero/TestimonialSection";
 import HeroSection from "@/app/components/LandingPage/Hero/FutureContact";
-import ServicesSrollBar from "@/app/components/Services/ServicesSrollBar";
 
 interface Service {
   _id: string;
