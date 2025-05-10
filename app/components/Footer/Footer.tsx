@@ -151,40 +151,30 @@ const Footer = () => {
             </div>
 
             {/* Services Column */}
-            <div className="sm:col-span-2 flex flex-col items-center pb-2">
+            <div className="sm:col-span-2">
               <h3 className="text-xl font-semibold mb-6">Services</h3>
               {loading ? (
                 <p>Loading services...</p>
               ) : error ? (
                 <p>Error loading services</p>
               ) : (
-                <div className="grid sm:grid-cols-2 md:grid-cols-1 gap-4">
-                  {servicesData.map(({ parentService, childServices }) => {
-                    if (!parentService) return null;
-                    return (
-                      <div key={parentService._id} className="space-y-2">
-                        <Link
-                          href={`/services/${parentService._id}`}
-                          className="hover:text-blue-400 transition-colors font-medium"
-                        >
-                          {parentService.title}
-                        </Link>
-                        {childServices && childServices.length > 0 && (
-                          <ul className="pl-4 space-y-1">
-                            {childServices.map((child) => (
-                              <li key={child._id}>
-                                <Link
-                                  href={`/services/${child._id}`}
-                                  className="hover:text-blue-400 transition-colors text-sm"
-                                >
-                                  {child.title}
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </div>
-                    );
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-2">
+                  {servicesData.flatMap(({ parentService, childServices }) => {
+                    if (!parentService) return [];
+
+                    const items = [
+                      {
+                        _id: parentService._id,
+                        title: parentService.title,
+                      },
+                      ...(childServices || []),
+                    ];
+
+                    return items.map(({ _id, title }) => (
+                      <Link key={_id} href={`/services/${_id}`} className="hover:text-blue-500 transition-colors block">
+                        {title}
+                      </Link>
+                    ));
                   })}
                 </div>
               )}
