@@ -31,8 +31,8 @@ export default function ProjectGrid({ projects }: { projects: Projects[] }) {
           <button
             key={category}
             className={`px-3 py-1 text-sm sm:text-base font-semibold transition-colors duration-300
-              ${selectedCategory === category ? "bg-orange-700 text-white" : "bg-gray-200 text-black"}
-              hover:bg-orange-500 hover:text-white rounded mb-2`}
+              ${selectedCategory === category ? "bg-blue-700 text-white" : "bg-gray-200 text-black"}
+              hover:bg-blue-500 hover:text-white rounded mb-2`}
             onClick={() => setSelectedCategory(category)}
           >
             {category}
