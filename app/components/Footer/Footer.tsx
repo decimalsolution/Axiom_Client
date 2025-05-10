@@ -1,18 +1,11 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import {
-  Facebook,
-  Instagram,
-  Linkedin,
-  Youtube,
-  ArrowUp,
-} from "lucide-react";
+import { Facebook, Instagram, Linkedin, Youtube, ArrowUp } from "lucide-react";
 import Image from "next/image";
 import logo from "@/public/Logo/whitetextlogo.png";
 import Button from "@/app/components/ui/Button/Button";
 import { NavbarMenu } from "../Header/NavbarMenu";
-import { getLink } from "@/app/services/getLink";
 import useSocialMedia from "@/components/utils/aboutUs";
 import { backendUrl } from "@/app/constants/constants";
 
