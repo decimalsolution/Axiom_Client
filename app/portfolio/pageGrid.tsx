@@ -69,23 +69,6 @@ export default function ProjectGrid({ projects }: { projects: Projects[] }) {
                     <h3 className="text-xl md:text-2xl font-bold text-white text-center px-4">{project.title}</h3>
                   </div>
                 </div>
-
-                {/* <div
-                    onClick={() => {
-                      setActiveIndex(index);
-                      setIsModalOpen(true);
-                    }}
-                    className="group relative overflow-hidden border-4 border-blue-600 shadow-lg hover:shadow-xl transition cursor-pointer"
-                  >
-                    <img
-                      src={project.coverImage}
-                      alt={project.title}
-                      className="object-cover transform transition-transform duration-1000 ease-in-out group-hover:-translate-y-48 group-hover:opacity-50"
-                    />
-                    <div className="absolute inset-0 flex items-center justify-center bg-black/45 opacity-0 group-hover:opacity-75 transition-opacity duration-500">
-                      <h3 className="text-xl md:text-2xl font-bold text-white text-center px-4">{project.title}</h3>
-                    </div>
-                  </div> */}
               </motion.section>
             ))}
           </AnimatePresence>
