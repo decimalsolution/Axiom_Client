@@ -34,8 +34,27 @@ const ApplyBox = () => {
   // Handle input change
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setFormData({ ...formData, [name]: value });
-    setErrors({ ...errors, [name]: "" });
+    
+    // Validation before updating state
+    if (name === 'FirstName' || name === 'LastName') {
+      // Only allow letters, spaces, and hyphens
+      if (/^[a-zA-Z\s-]*$/.test(value) || value === '') {
+        setFormData({ ...formData, [name]: value });
+        setErrors({ ...errors, [name]: "" });
+      }
+    } 
+    else if (name === 'contactNumber') {
+      // Only allow numbers
+      if (/^\d*$/.test(value) || value === '') {
+        setFormData({ ...formData, [name]: value });
+        setErrors({ ...errors, [name]: "" });
+      }
+    } 
+    else {
+      // For other fields (email)
+      setFormData({ ...formData, [name]: value });
+      setErrors({ ...errors, [name]: "" });
+    }
   };
 
   // Validate form inputs

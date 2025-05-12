@@ -93,17 +93,13 @@ const Jobs = async () => {
 
         {/* web view for jobs section */}
         <div className=" lg:px-[124px] mt-14 divide-y-[1px] hidden lg:inline-block items-center w-full justify-center">
-          {/* div className=" lg:px-[124px] mt-14 divide-y-[1px] border-2"> */}
           {jobs ? (
-            jobs.map((job, index) => (
+            jobs.slice(0,3).map((job, index) => (
               <div key={index} className=" hover:bg-white transition-colors duration-100 px-6 py-8">
-                {/* grid grid-cols-1 lg:grid-cols-3 */}
-                {/* flex justify-between gap-6 lg:gap-8 flex-wrap */}
+           
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-y-6 ">
-                  {/* Job Title */}
                   <h3 className="text-2xl font-semibold text-[#000915] order-1 ">{job.title}</h3>
 
-                  {/* Location and Job Type */}
                   <div
                     className=" order-3 col-span-2 md:col-span-1  flex flex-row items-center gap-4 xl:gap-8
                   mx-auto text-[#000915]"
@@ -118,7 +114,6 @@ const Jobs = async () => {
                     </div>
                   </div>
 
-                  {/* Apply Now Button */}
                   <Link
                     href={`/careers/${job._id}`}
                     className=" order-2 md:order-3 flex items-center gap-1 text-[var(--Blue-Color)] font-semibold text-lg underline underline-offset-4 hover:text-blue-600 transition-colors justify-self-end"
@@ -140,7 +135,7 @@ const Jobs = async () => {
         </div>
 
         {/* mob view for jobs section */}
-        <div className="mt-14 w-full lg:hidden">
+        {/* <div className="mt-14 w-full lg:hidden">
           <div className="flex flex-col md:flex-row md:flex-wrap gap-2 p-2">
             {jobs ? (
               jobs.map((job, index) => (
@@ -149,7 +144,6 @@ const Jobs = async () => {
                   className="hover:bg-white transition-colors duration-100 px-6 py-8 w-full md:w-[48%] border rounded-md"
                 >
                   <div className="flex flex-col sm:flex-row sm:justify-between gap-y-6">
-                    {/* Left Content */}
                     <div className="">
                       <h3 className="text-xl lg:text-2xl font-semibold text-[#000915]">{job.title}</h3>
                       <div className="flex flex-col mt-4 gap-2">
@@ -185,11 +179,11 @@ const Jobs = async () => {
               <p className="p-4">No Job Available Right now</p>
             )}
           </div>
-        </div>
+        </div> */}
 
         <div className="mt-[60px] flex justify-center">
           <Link
-            href="/contact"
+            href="/careers#currentopening"
             className="bg-[var(--Blue-Color)] text-lg text-white font-medium py-4
             px-8 rounded-md hover:bg-[#011633] hover:text-white hover:border-red-500 transition-colors duration-300"
           >

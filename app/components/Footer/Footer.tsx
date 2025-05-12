@@ -86,7 +86,7 @@ const Footer = () => {
             </p>
             <div className="mt-6">
               <Button
-                href="/contact#calendly"
+                href="/contact#contact"
                 value="Book a Call"
                 // className="mt-5"
               />

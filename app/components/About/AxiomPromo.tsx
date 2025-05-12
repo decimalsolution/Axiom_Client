@@ -1,16 +1,31 @@
 "use client";
-// components/LandingPage/Hero/AxiomPromo.tsx
-import { useState } from "react";
-// import AxiomPromoThumbnail from "../../../public/Axiom-Promo-Thumbnail.png"
-// import AxiomPromoVedio from "./Axiom-Promo-Video.mp4"
-
+import { useState, useRef, useEffect } from "react";
 
 interface AxiomPromoProps {
   className?: string;
 }
 
 const AxiomPromo: React.FC<AxiomPromoProps> = ({ className = "" }) => {
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  const togglePlayPause = () => {
+    if (videoRef.current) {
+      if (videoRef.current.paused) {
+        videoRef.current.play()
+          .then(() => setIsPlaying(true))
+          .catch(error => console.error("Video play failed:", error));
+      } else {
+        videoRef.current.pause();
+        setIsPlaying(false);
+      }
+    }
+  };
 
   return (
     <section className={`py-16 md:py-24 ${className} bg-gradient-to-b from-white to-gray-50`}>
@@ -27,46 +42,45 @@ const AxiomPromo: React.FC<AxiomPromoProps> = ({ className = "" }) => {
 
         <div className="flex justify-center items-center">
           <div className="w-full max-w-5xl rounded-3xl overflow-hidden shadow-2xl transform transition-all duration-300 hover:shadow-blue-100 relative border-2 border-[var(--Blue-Color)]">
-            {/* Video with elegant styling */}
             <div className="aspect-video w-full relative">
-              <video
-                className="w-full h-full object-cover"
-                controls={isPlaying}
-                poster={"/about/Axiom-Promo-Thumbnail.png"}
-                onPlay={() => setIsPlaying(true)}
-                onPause={() => setIsPlaying(false)}
-              >
-                <source src="/about/Axiom-Promo-Video.mp4" type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
+              {isMounted && ( // Only render video client-side
+                <>
+                  <video
+                    ref={videoRef}
+                    className="w-full h-full object-cover cursor-pointer"
+                    controls={isPlaying}
+                    poster={"/about/Axiom-Promo-Thumbnail.png"}
+                    onClick={togglePlayPause}
+                    onPlay={() => setIsPlaying(true)}
+                    onPause={() => setIsPlaying(false)}
+                    onEnded={() => setIsPlaying(false)}
+                  >
+                    <source src="/about/Axiom-Promo-Video.mp4" type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
 
-              {/* Play button overlay that disappears when video is playing */}
-              {!isPlaying && (
-                <div
-                  className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-30 cursor-pointer transition-opacity hover:bg-opacity-20"
-                  onClick={() => {
-                    const video = document.querySelector("video");
-                    if (video) {
-                      video.play();
-                      setIsPlaying(true);
-                    }
-                  }}
-                >
-                  <div className="w-20 h-20 bg-[var(--Blue-Color)] rounded-full flex items-center justify-center shadow-lg transform transition hover:scale-110">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="white">
-                      <polygon points="5 3 19 12 5 21" />
-                    </svg>
-                  </div>
-                </div>
+                  {/* Play button overlay */}
+                  {!isPlaying && (
+                    <div
+                      className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-30 cursor-pointer transition-opacity hover:bg-opacity-20"
+                      onClick={togglePlayPause}
+                    >
+                      <div className="w-20 h-20 bg-[var(--Blue-Color)] rounded-full flex items-center justify-center shadow-lg transform transition hover:scale-110">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="white">
+                          <polygon points="5 3 19 12 5 21" />
+                        </svg>
+                      </div>
+                    </div>
+                  )}
+                </>
               )}
             </div>
           </div>
         </div>
 
-        {/* Optional call to action below video */}
         <div className="mt-8 flex justify-center">
           <a
-            href="/contact#calendly"
+            href="/contact#contact"
             className="bg-[var(--Blue-Color)] px-8 py-3 text-white font-medium rounded-lg transition hover:bg-blue-800 shadow-md hover:shadow-lg flex items-center gap-2"
           >
             <span>Schedule a Demo</span>

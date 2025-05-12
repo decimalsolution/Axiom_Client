@@ -275,7 +275,7 @@ const ContactPage = async () => {
       <section className="bg-[#010b1d] text-white pt-28 xl:pt-48 px-3 lg:px-20">
         <div className="custom-container mx-auto grid lg:grid-cols-2 gap-x-12 xl:gap-x-[100px] gap-y-10">
           {/* Left Column */}
-          <div className="order-2 lg:order-1 mb-6">
+          <div className="order-2 lg:order-1 mb-6 " id="contact">
             <h2 className="text-2xl md:text-[50px] lg:text-[60px] xl:text-[90px] leading-tight font-semibold mb-5">
               Let&apos;s Get in Touch
             </h2>

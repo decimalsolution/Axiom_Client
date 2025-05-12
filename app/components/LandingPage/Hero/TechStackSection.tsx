@@ -34,22 +34,82 @@ export default function TechStackSection() {
   // Reorganized tech stack icons with better positioning
   // Left side icons
   const leftIcons: TechIcon[] = [
-    { icon: reactIcon, alt: "React", position: { top: "15%", left: "15%" }, size: "64px" },
-    { icon: flutterIcon, alt: "Laravel", position: { top: "32%", left: "8%" }, size: "64px" },
-    { icon: jsIcon, alt: "JavaScript", position: { top: "50%", left: "15%" }, size: "64px" },
-    { icon: expressIcon, alt: "Vue", position: { top: "68%", left: "12%" }, size: "64px" },
-    { icon: bootstrapIcon, alt: "Bootstrap", position: { top: "85%", left: "22%" }, size: "60px" },
-    { icon: typescriptIcon, alt: "Typescript", position: { top: "50%", left: "25%" }, size: "60px" },
+    {
+      icon: reactIcon,
+      alt: "React",
+      position: { top: "15%", left: "15%" },
+      size: "64px",
+    },
+    {
+      icon: flutterIcon,
+      alt: "Laravel",
+      position: { top: "32%", left: "8%" },
+      size: "64px",
+    },
+    {
+      icon: jsIcon,
+      alt: "JavaScript",
+      position: { top: "50%", left: "15%" },
+      size: "64px",
+    },
+    {
+      icon: expressIcon,
+      alt: "Vue",
+      position: { top: "68%", left: "12%" },
+      size: "64px",
+    },
+    {
+      icon: bootstrapIcon,
+      alt: "Bootstrap",
+      position: { top: "85%", left: "22%" },
+      size: "60px",
+    },
+    {
+      icon: typescriptIcon,
+      alt: "Typescript",
+      position: { top: "50%", left: "25%" },
+      size: "60px",
+    },
   ];
 
   // Right side icons
   const rightIcons: TechIcon[] = [
-    { icon: mongodbIcon, alt: "WordPress", position: { top: "15%", right: "15%" }, size: "64px" },
-    { icon: nodeIcon, alt: "Angular", position: { top: "32%", right: "8%" }, size: "64px" },
-    { icon: githubIcon, alt: "GitHub", position: { top: "50%", right: "15%" }, size: "64px" },
-    { icon: sassIcon, alt: "Sass", position: { top: "68%", right: "12%" }, size: "64px" },
-    { icon: nextJsIcon, alt: "Shopify", position: { top: "85%", right: "22%" }, size: "60px" },
-    { icon: sqlIcon, alt: "Joomla", position: { top: "50%", right: "25%" }, size: "60px" },
+    {
+      icon: mongodbIcon,
+      alt: "WordPress",
+      position: { top: "15%", right: "15%" },
+      size: "64px",
+    },
+    {
+      icon: nodeIcon,
+      alt: "Angular",
+      position: { top: "32%", right: "8%" },
+      size: "64px",
+    },
+    {
+      icon: githubIcon,
+      alt: "GitHub",
+      position: { top: "50%", right: "15%" },
+      size: "64px",
+    },
+    {
+      icon: sassIcon,
+      alt: "Sass",
+      position: { top: "68%", right: "12%" },
+      size: "64px",
+    },
+    {
+      icon: nextJsIcon,
+      alt: "Shopify",
+      position: { top: "85%", right: "22%" },
+      size: "60px",
+    },
+    {
+      icon: sqlIcon,
+      alt: "Joomla",
+      position: { top: "50%", right: "25%" },
+      size: "60px",
+    },
   ];
 
   const ref = useRef(null);
@@ -147,7 +207,13 @@ export default function TechStackSection() {
                 custom={index}
               >
                 <div className="bg-white rounded-full p-3 shadow-lg w-16 h-16 flex items-center justify-center">
-                  <Image src={tech.icon} alt={tech.alt} width={40} height={40} className="object-contain" />
+                  <Image
+                    src={tech.icon}
+                    alt={tech.alt}
+                    width={40}
+                    height={40}
+                    className="object-contain"
+                  />
                 </div>
               </motion.div>
             ))}
@@ -155,7 +221,24 @@ export default function TechStackSection() {
 
           {/* Central Content */}
           <div className="text-center relative z-20 max-w-xl mx-auto">
-            <p className="text-[var(--Blue-Color)] font-medium mb-2">Technologies we work on</p>
+            <motion.p
+              initial={{ y: -20, opacity: 0 }}
+              animate={{
+                y: 0,
+                opacity: 1,
+                transition: {
+                  y: {
+                    repeat: Infinity,
+                    repeatType: "reverse",
+                    duration: 2,
+                    ease: "circIn",
+                  },
+                },
+              }}
+              className="text-[var(--Blue-Color)] font-medium md:text-2xl shadow-slate-500 shadow-sm w-fit mx-auto p-3 rounded-full mb-2"
+            >
+              Technologies we work on
+            </motion.p>
 
             <h3 className="text-[32px] leading-[42px] md:text-3xl lg:text-3xl font-bold text-white mb-6">
               Our Development Stack

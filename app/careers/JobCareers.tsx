@@ -36,7 +36,7 @@ const JobCareer = async () => {
 
   return (
     <>
-      <section className="py-12 bg-[#EDF3FF] rounded-3xl mx-auto container mb-10 xl:mb-20">
+      <section className="py-12 bg-[#EDF3FF] rounded-3xl mx-auto container mb-10 xl:mb-20" id="currentopening">
         {/* <div className="relative w-full h-10"> */}
         {/* <img
             src="https://res.cloudinary.com/ddmanxpsb/image/upload/v1730727057/Vector_2_kn8ozn.png"
