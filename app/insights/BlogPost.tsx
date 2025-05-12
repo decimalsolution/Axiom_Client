@@ -124,7 +124,7 @@ const BlogPosts = ({ post, category }: BlogPostsProps) => {
           <Link href={`insights/${currentPosts[0].slug}`}>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-5 py-8">
               <div className="left rounded-3xl overflow-hidden relative">
-              <Image
+                <Image
                   src={currentPosts[0].blogImage}
                   alt={currentPosts[0].blogTitle}
                   width={682}
@@ -132,7 +132,6 @@ const BlogPosts = ({ post, category }: BlogPostsProps) => {
                   className="max-h-[400px] object-cover"
                 />
 
-                
                 {/* <Image
                   src={currentPosts[0].blogImage}
                   alt={currentPosts[0].blogTitle}
@@ -259,6 +258,18 @@ const BlogPosts = ({ post, category }: BlogPostsProps) => {
             </PaginationItem>
           </PaginationContent>
         </Pagination>
+      )}
+      {filteredPosts.length === 0 && (
+        <div className="text-center py-20">
+          <h3 className="text-2xl font-semibold text-gray-700 mb-4">
+            No posts found
+          </h3>
+          <p className="text-gray-500">
+            {searchQuery
+              ? `No posts match your search for "${searchQuery}"`
+              : `No posts found in the "${selectedCategory}" category`}
+          </p>
+        </div>
       )}
     </section>
   );
