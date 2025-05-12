@@ -85,7 +85,7 @@ export default function Page({ services }: PageProps) {
   </div>
 
   {/* Content */}
-  <div className="relative z-10 h-full min-h-screen md:min-h-[650px] flex flex-col justify-center gap-y-3 md:gap-y-5 items-center text-white px-4 sm:px-6">
+  <div className="relative z-9 h-full min-h-screen md:min-h-[550px]  flex flex-col justify-center gap-y-3 md:gap-y-5 items-center text-white px-4 sm:px-6">
     <h1 className="text-base font-medium text-center uppercase text-[var(--Blue-Color)]">
       SERVICES
     </h1>
