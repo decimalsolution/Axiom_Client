@@ -19,6 +19,7 @@ const AxiomPromo: React.FC<AxiomPromoProps> = () => {
   const [duration, setDuration] = useState(0);
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const bgVideoRef = useRef<HTMLVideoElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -67,6 +68,15 @@ const AxiomPromo: React.FC<AxiomPromoProps> = () => {
     };
   }, [isClient]);
 
+  // Keep background video in sync with main video time
+  useEffect(() => {
+    if (bgVideoRef.current && videoRef.current) {
+      if (bgVideoRef.current.readyState >= 2) {
+        bgVideoRef.current.currentTime = videoRef.current.currentTime;
+      }
+    }
+  }, [currentTime]);
+
   const handleFullscreen = () => {
     if (!document.fullscreenElement && containerRef.current) {
       containerRef.current.requestFullscreen().catch((err) => {
@@ -90,12 +100,13 @@ const AxiomPromo: React.FC<AxiomPromoProps> = () => {
 
   const togglePlay = () => {
     if (videoRef.current) {
-      if (isPlaying) {
-        videoRef.current.pause();
-      } else {
+      if (videoRef.current.paused) {
         videoRef.current.play();
+        if (bgVideoRef.current) bgVideoRef.current.play();
+      } else {
+        videoRef.current.pause();
+        if (bgVideoRef.current) bgVideoRef.current.pause();
       }
-      setIsPlaying(!isPlaying);
     }
   };
 
@@ -206,12 +217,31 @@ const AxiomPromo: React.FC<AxiomPromoProps> = () => {
         >
           {/* Main Video */}
           <div className="aspect-video w-full relative bg-black">
+            {/* Blurred Background Video */}
+            <video
+              className="absolute inset-0 w-full h-full object-cover blur-lg scale-110 z-0 pointer-events-none select-none"
+              src="/LandingPage/WhatIsAxiom.mp4"
+              poster="/LandingPage/WhatIsAxiomThumbnail.png"
+              loop
+              muted
+              playsInline
+              tabIndex={-1}
+              aria-hidden="true"
+              ref={bgVideoRef}
+            />
+            {/* Foreground/Main Video */}
             <video
               ref={videoRef}
-              className="w-full h-full object-contain"
+              className="w-full h-full object-contain relative z-10"
               poster="/LandingPage/WhatIsAxiomThumbnail.png"
-              onPlay={() => setIsPlaying(true)}
-              onPause={() => setIsPlaying(false)}
+              onPlay={() => {
+                setIsPlaying(true);
+                if (bgVideoRef.current) bgVideoRef.current.play();
+              }}
+              onPause={() => {
+                setIsPlaying(false);
+                if (bgVideoRef.current) bgVideoRef.current.pause();
+              }}
               muted={isMuted}
               onClick={togglePlay}
             >
@@ -222,7 +252,7 @@ const AxiomPromo: React.FC<AxiomPromoProps> = () => {
             {/* Large Play Button Overlay when not playing */}
             {!isPlaying && (
               <div
-                className="absolute inset-0 flex items-center justify-center bg-black/40 cursor-pointer hover:bg-black/30 transition-all duration-300"
+                className="absolute inset-0 flex items-center justify-center bg-black/40 cursor-pointer hover:bg-black/30 transition-all duration-300 z-30"
                 onClick={togglePlay}
               >
                 <div className="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 bg-blue-500/80 rounded-full flex items-center justify-center shadow-lg hover:scale-105 hover:bg-blue-500 transition-all duration-300">
@@ -233,7 +263,7 @@ const AxiomPromo: React.FC<AxiomPromoProps> = () => {
 
             {/* Custom Controls Overlay - visible on hover or paused */}
             <div
-              className={`absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent pt-4 sm:pt-16 pb-4 px-4 transition-opacity duration-300 ${
+              className={`absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent pt-4 sm:pt-16 pb-4 px-4 transition-opacity duration-300 z-20 ${
                 showControls && isPlaying ? "opacity-100" : "opacity-0"
               }`}
             >

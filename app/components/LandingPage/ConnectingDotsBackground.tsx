@@ -12,12 +12,14 @@ interface Dot {
   y: number;
   vx: number;
   vy: number;
+  depth: number; // For parallax
 }
 
 const ConnectingDotsBackground: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const animationRef = useRef<number>();
   const mouse = useRef<{ x: number; y: number } | null>(null);
+  const gradientStep = useRef(0);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -35,6 +37,7 @@ const ConnectingDotsBackground: React.FC = () => {
       y: random(0, height),
       vx: random(-DOT_SPEED, DOT_SPEED),
       vy: random(-DOT_SPEED, DOT_SPEED),
+      depth: random(0.5, 1.5),
     }));
 
     const handleResize = () => {
@@ -54,16 +57,31 @@ const ConnectingDotsBackground: React.FC = () => {
     window.addEventListener("mousemove", handleMouseMove);
     window.addEventListener("mouseleave", handleMouseLeave);
 
+    function drawBackground() {
+      if (!ctx) return;
+      // Animate gradient step
+      gradientStep.current += 0.002;
+      const t = Math.sin(gradientStep.current) * 0.5 + 0.5;
+      // Animate stops between blue and deep blue/navy/black
+      const grad = ctx.createLinearGradient(0, 0, 0, height);
+      grad.addColorStop(0, `#032450`); // Blue
+      grad.addColorStop(Math.max(0.15, t * 0.3), `#032450`); // Deep blue
+      grad.addColorStop(Math.max(0.45, t * 0.6), `#16253a`); // Navy
+      grad.addColorStop(1, `#000814`); // Almost black
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, width, height);
+    }
+
     function draw() {
       if (!ctx) return;
-      ctx.clearRect(0, 0, width, height);
+      drawBackground();
       // Draw dots
       for (const dot of dots) {
         ctx.beginPath();
-        ctx.arc(dot.x, dot.y, DOT_RADIUS, 0, Math.PI * 2);
+        ctx.arc(dot.x, dot.y, DOT_RADIUS * dot.depth, 0, Math.PI * 2);
         ctx.fillStyle = "rgba(100, 180, 255, 0.85)";
         ctx.shadowColor = "#3b82f6";
-        ctx.shadowBlur = 6;
+        ctx.shadowBlur = 6 * dot.depth;
         ctx.fill();
         ctx.shadowBlur = 0;
       }
@@ -77,8 +95,10 @@ const ConnectingDotsBackground: React.FC = () => {
             ctx.beginPath();
             ctx.moveTo(dots[i].x, dots[i].y);
             ctx.lineTo(dots[j].x, dots[j].y);
-            ctx.strokeStyle = `rgba(59, 130, 246, ${0.18 + 0.22 * (1 - dist / LINE_DISTANCE)})`;
-            ctx.lineWidth = 1.1;
+            // Parallax: fade lines based on average depth
+            const avgDepth = (dots[i].depth + dots[j].depth) / 2;
+            ctx.strokeStyle = `rgba(59, 130, 246, ${0.13 + 0.18 * avgDepth * (1 - dist / LINE_DISTANCE)})`;
+            ctx.lineWidth = 1.1 * avgDepth;
             ctx.stroke();
           }
         }
@@ -94,7 +114,7 @@ const ConnectingDotsBackground: React.FC = () => {
             ctx.moveTo(dot.x, dot.y);
             ctx.lineTo(mouse.current.x, mouse.current.y);
             ctx.strokeStyle = `rgba(59, 130, 246, ${0.22 + 0.28 * (1 - dist / (LINE_DISTANCE * 1.1))})`;
-            ctx.lineWidth = 1.2;
+            ctx.lineWidth = 1.2 * dot.depth;
             ctx.stroke();
           }
         }
@@ -103,10 +123,27 @@ const ConnectingDotsBackground: React.FC = () => {
 
     function update() {
       for (const dot of dots) {
-        dot.x += dot.vx;
-        dot.y += dot.vy;
+        // Parallax: speed based on depth
+        dot.x += dot.vx * dot.depth;
+        dot.y += dot.vy * dot.depth;
+        // Bounce off edges
         if (dot.x < 0 || dot.x > width) dot.vx *= -1;
         if (dot.y < 0 || dot.y > height) dot.vy *= -1;
+        // Repulsion from mouse
+        if (mouse.current) {
+          const dx = dot.x - mouse.current.x;
+          const dy = dot.y - mouse.current.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 90) {
+            // Repulsion force
+            const force = ((90 - dist) / 90) * 0.7 * dot.depth;
+            dot.vx += (dx / dist) * force;
+            dot.vy += (dy / dist) * force;
+            // Clamp velocity
+            dot.vx = Math.max(Math.min(dot.vx, DOT_SPEED * 2), -DOT_SPEED * 2);
+            dot.vy = Math.max(Math.min(dot.vy, DOT_SPEED * 2), -DOT_SPEED * 2);
+          }
+        }
       }
     }
 
@@ -136,7 +173,7 @@ const ConnectingDotsBackground: React.FC = () => {
         height: "100vh",
         zIndex: 0,
         pointerEvents: "none",
-        background: "linear-gradient(to bottom, #0f172a 0%, #000 100%)",
+        // Remove static background, now animated in canvas
       }}
       aria-hidden="true"
     />
