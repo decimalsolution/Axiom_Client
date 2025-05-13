@@ -133,7 +133,7 @@ export default function SpecificServiceClient({
       <section className="bg-[#EDF3FF] py-16 px-4">
         <div className="custom-container mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-2xl md:text-[44px] font-semibold mb-5  text-black">{data.serviceTitle}</h2>
+            <h2 className="text-2xl md:text-[44px] font-semibold mb-5 text-black leading-[1]">{data.serviceTitle}</h2>
             <p className="text-[#454545] max-w-3xl mx-auto text-lg">{data.serviceDescription}</p>
           </div>
 
