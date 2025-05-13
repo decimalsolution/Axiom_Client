@@ -15,6 +15,8 @@ const AxiomPromo: React.FC<AxiomPromoProps> = () => {
   const [isClient, setIsClient] = useState(false);
   const [showControls, setShowControls] = useState(false);
   const [showSections, setShowSections] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -46,17 +48,21 @@ const AxiomPromo: React.FC<AxiomPromoProps> = () => {
       if (videoRef.current) {
         const currentProgress = (videoRef.current.currentTime / videoRef.current.duration) * 100;
         setProgress(isNaN(currentProgress) ? 0 : currentProgress);
+        setCurrentTime(videoRef.current.currentTime);
+        setDuration(videoRef.current.duration);
       }
     };
 
     const videoElement = videoRef.current;
     if (videoElement) {
       videoElement.addEventListener("timeupdate", updateProgress);
+      videoElement.addEventListener("loadedmetadata", updateProgress);
     }
 
     return () => {
       if (videoElement) {
         videoElement.removeEventListener("timeupdate", updateProgress);
+        videoElement.removeEventListener("loadedmetadata", updateProgress);
       }
     };
   }, [isClient]);
@@ -133,9 +139,19 @@ const AxiomPromo: React.FC<AxiomPromoProps> = () => {
     }, 3000);
   };
 
+  // Helper to format time as mm:ss
+  function formatTime(time: number) {
+    if (!isFinite(time)) return "0:00";
+    const minutes = Math.floor(time / 60);
+    const seconds = Math.floor(time % 60)
+      .toString()
+      .padStart(2, "0");
+    return `${minutes}:${seconds}`;
+  }
+
   if (!isClient) {
     return (
-      <section className="w-full min-h-screen bg-gradient-to-b from-slate-900 to-black flex items-center justify-center overflow-hidden">
+      <section className="w-full sm:min-h-screen bg-gradient-to-b from-slate-900 to-black flex items-center justify-center overflow-hidden">
         <div className="container mx-auto px-4 py-16">
           <div className="flex flex-col items-center mb-12">
             <h2 className="text-center text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
@@ -163,7 +179,7 @@ const AxiomPromo: React.FC<AxiomPromoProps> = () => {
   }
 
   return (
-    <section className="w-full min-h-screen bg-gradient-to-b from-slate-900 to-black flex items-center justify-center overflow-hidden relative">
+    <section className="w-full sm:min-h-screen bg-gradient-to-b from-slate-900 to-black flex items-center justify-center overflow-hidden relative">
       {isClient && <ConnectingDotsBackground />}
       <div className="container mx-auto px-4 py-8 md:py-16 relative">
         {/* Heading Section - Only visible when not in fullscreen */}
@@ -260,6 +276,11 @@ const AxiomPromo: React.FC<AxiomPromoProps> = () => {
                     )}
                   </button>
 
+                  {/* Timestamp display */}
+                  <span className="text-xs text-white font-mono tabular-nums select-none">
+                    {formatTime(currentTime)} / {formatTime(duration)}
+                  </span>
+
                   {/* Video sections toggle */}
                   <button
                     onClick={() => setShowSections(!showSections)}
@@ -313,9 +334,9 @@ const AxiomPromo: React.FC<AxiomPromoProps> = () => {
           <div className="mt-10 flex justify-center">
             <a
               href="/contact#calendly"
-              className="bg-blue-500 px-8 py-4 text-white font-semibold rounded-lg transition hover:bg-blue-600 shadow-lg hover:shadow-blue-500/30 flex items-center gap-3 group"
+              className="bg-blue-500 px-4 sm:px-8 py-2 sm:py-4 text-white font-semibold rounded-lg transition hover:bg-blue-600 shadow-lg hover:shadow-blue-500/30 flex items-center gap-3 group"
             >
-              <span className="text-lg">Schedule a Demo</span>
+              <span className="text-sm sm:text-lg">Schedule a Demo</span>
               <ChevronRight size={20} className="group-hover:translate-x-1 transition-transform" />
             </a>
           </div>
