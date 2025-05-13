@@ -1,6 +1,6 @@
 import React, { useRef, useEffect } from "react";
 
-const DOTS = 200;
+const DOTS = 300;
 const DOT_RADIUS = 2.2;
 const LINE_DISTANCE = 120;
 const DOT_SPEED = 0.5;

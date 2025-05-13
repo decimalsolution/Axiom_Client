@@ -6,8 +6,6 @@ interface AxiomPromoProps {
   className?: string;
 }
 
-const SIDEBAR_WIDTH = 320;
-
 const AxiomPromo: React.FC<AxiomPromoProps> = () => {
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
