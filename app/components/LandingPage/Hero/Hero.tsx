@@ -7,23 +7,12 @@ import scroll from "@/public/Hero/scroll.png";
 import Button from "../../ui/Button/Button";
 import { motion } from "framer-motion";
 
-
-
-
 const Hero = () => {
-
-const [isclient , setIsClient] = useState(false)
-
-useEffect(()=>{
-  setIsClient(true)
-}, [])
-
   return (
     <>
       <section className="relative min-h-[650px] h-svh flex items-center justify-center overflow-hidden ">
         {/* Particle effect background */}
         <div className="absolute top-0 left-0 w-full h-full">
-        {isclient ? (
           <video
             src="/Hero/animation.webm"
             loop
@@ -34,13 +23,10 @@ useEffect(()=>{
             className="w-full h-full object-cover will-change-transform"
             style={{ objectFit: "cover", transform: "translateZ(0)" }}
           />
-        ) : (
-          <div className="w-full h-full bg-black/50"></div>
-        )}
-      </div>
+        </div>
         <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-black to-transparent opacity-85"></div>
         {/* Content */}
-        <div className="relative z-10 text-center px-4">
+        <div className="relative z-10 text-center px-4 pb-28 lg:pb-32">
           <motion.h1
             // initial={{ y: 100, opacity: 0 }}
             // whileInView={{ y: 0, opacity: 1 }}

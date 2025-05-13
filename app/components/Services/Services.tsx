@@ -65,7 +65,7 @@ export default async function Services() {
   }
 
   // Check if we need to fill the last spot (when services count is 8)
-  const needsFillerCard = services.length === 8;
+  const needsFillerCard = true;
 
   return (
     <section className="service-gradient">
@@ -122,7 +122,7 @@ export default async function Services() {
             ))}
 
             {/* Add CTA card if we have exactly 8 services */}
-            {needsFillerCard && <ContactCTA isLastItem={true} />}
+            <ContactCTA isLastItem={true} />
           </div>
         </div>
       </div>

@@ -1,5 +1,6 @@
 "use client";
-import { useState, useRef, useEffect  } from "react";
+import { useState, useRef, useEffect } from "react";
+import { Play, Pause, Volume2, VolumeX, Maximize, ChevronRight } from "lucide-react";
 
 interface AxiomPromoProps {
   className?: string;
@@ -7,34 +8,151 @@ interface AxiomPromoProps {
 
 const AxiomPromo: React.FC<AxiomPromoProps> = () => {
   const [isPlaying, setIsPlaying] = useState(false);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [isMuted, setIsMuted] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const [isClient, setIsClient] = useState(false);
+  const [showControls, setShowControls] = useState(false);
+  const [showSections, setShowSections] = useState(false);
+
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Video sections/chapters
+  const sections = [
+    { id: 1, title: "Introduction", time: 0 },
+    { id: 2, title: "Our Services", time: 45 },
+    { id: 3, title: "Success Stories", time: 90 },
+    { id: 4, title: "Technology", time: 135 },
+    { id: 5, title: "Conclusion", time: 180 },
+  ];
 
   useEffect(() => {
     setIsClient(true);
+
+    // Clean up timeout on unmount
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
   }, []);
 
+  useEffect(() => {
+    // Update progress bar as the video plays
+    const updateProgress = () => {
+      if (videoRef.current) {
+        const currentProgress = (videoRef.current.currentTime / videoRef.current.duration) * 100;
+        setProgress(isNaN(currentProgress) ? 0 : currentProgress);
+      }
+    };
+
+    const videoElement = videoRef.current;
+    if (videoElement) {
+      videoElement.addEventListener("timeupdate", updateProgress);
+    }
+
+    return () => {
+      if (videoElement) {
+        videoElement.removeEventListener("timeupdate", updateProgress);
+      }
+    };
+  }, [isClient]);
+
+  const handleFullscreen = () => {
+    if (!document.fullscreenElement && containerRef.current) {
+      containerRef.current.requestFullscreen().catch((err) => {
+        console.error(`Error attempting to enable full-screen mode: ${err.message}`);
+      });
+    } else {
+      document.exitFullscreen();
+    }
+  };
+
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setIsFullscreen(!!document.fullscreenElement);
+    };
+
+    document.addEventListener("fullscreenchange", handleFullscreenChange);
+    return () => {
+      document.removeEventListener("fullscreenchange", handleFullscreenChange);
+    };
+  }, []);
+
+  const togglePlay = () => {
+    if (videoRef.current) {
+      if (isPlaying) {
+        videoRef.current.pause();
+      } else {
+        videoRef.current.play();
+      }
+      setIsPlaying(!isPlaying);
+    }
+  };
+
+  const toggleMute = () => {
+    if (videoRef.current) {
+      videoRef.current.muted = !isMuted;
+      setIsMuted(!isMuted);
+    }
+  };
+
+  const seekTo = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (videoRef.current) {
+      const progressBar = e.currentTarget;
+      const clickPosition = e.clientX - progressBar.getBoundingClientRect().left;
+      const percentageClicked = clickPosition / progressBar.offsetWidth;
+      videoRef.current.currentTime = percentageClicked * videoRef.current.duration;
+    }
+  };
+
+  const jumpToSection = (time: number) => {
+    if (videoRef.current) {
+      videoRef.current.currentTime = time;
+      if (!isPlaying) {
+        videoRef.current.play();
+        setIsPlaying(true);
+      }
+    }
+  };
+
+  const handleMouseMove = () => {
+    setShowControls(true);
+
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+    }
+
+    timeoutRef.current = setTimeout(() => {
+      if (isPlaying) {
+        setShowControls(false);
+      }
+    }, 3000);
+  };
 
   if (!isClient) {
     return (
-      <section className="py-16 md:py-20 bg-gradient from-white to-gray-50 min-h-screen">
-        <div className="container mx-auto px-4">
-          {/* Render static content only during SSR */}
+      <section className="w-full min-h-screen bg-gradient-to-b from-slate-900 to-black flex items-center justify-center overflow-hidden">
+        <div className="container mx-auto px-4 py-16">
           <div className="flex flex-col items-center mb-12">
-            <h2 className="text-center text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
-              What Is <span className="text-[var(--Blue-Color)] font-bold">AXIOM</span>
+            <h2 className="text-center text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
+              Discover <span className="text-blue-500 font-bold">AXIOM</span>
             </h2>
-            <div className="w-24 h-1 bg-[var(--Blue-Color)] rounded-full mb-4"></div>
-            <p className="text-center text-base md:text-lg text-white max-w-2xl">
-              Discover how we&apos;re transforming businesses through innovative solutions and expert consultation.
+            <div className="w-32 h-1 bg-blue-500 rounded-full mb-6"></div>
+            <p className="text-center text-lg md:text-xl text-gray-300 max-w-3xl">
+              Transforming businesses through innovative solutions and expert consultation
             </p>
           </div>
-          
-          {/* Placeholder for video */}
-          <div className="flex justify-center items-center">
-            <div className="w-full max-w-5xl rounded-2xl overflow-hidden shadow-xl relative border-2 border-[var(--Blue-Color)]">
-              <div className="aspect-video w-full bg-gray-200 flex items-center justify-center">
-                <p>Loading video...</p>
+
+          <div className="relative w-full max-w-6xl mx-auto rounded-2xl overflow-hidden shadow-2xl border-2 border-blue-500/50">
+            <div className="aspect-video w-full bg-gray-800 flex items-center justify-center">
+              <div className="animate-pulse flex flex-col items-center">
+                <div className="w-16 h-16 rounded-full bg-blue-500/30 flex items-center justify-center mb-4">
+                  <div className="w-10 h-10 rounded-full bg-blue-500/60"></div>
+                </div>
+                <p className="text-blue-500">Loading AXIOM experience...</p>
               </div>
             </div>
           </div>
@@ -44,80 +162,151 @@ const AxiomPromo: React.FC<AxiomPromoProps> = () => {
   }
 
   return (
-    <section className="py-16 md:py-20 bg-gradient from-white to-gray-50 min-h-screen">
-      <div className="container mx-auto px-4">
-        {/* Heading Section */}
-        <div className="flex flex-col items-center mb-12">
-          <h2 className="text-center text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
-            What Is <span className="text-[var(--Blue-Color)] font-bold">AXIOM</span>
-          </h2>
-          <div className="w-24 h-1 bg-[var(--Blue-Color)] rounded-full mb-4"></div>
-          <p className="text-center text-base md:text-lg text-white max-w-2xl">
-            Discover how we&apos;re transforming businesses through innovative solutions and expert consultation.
-          </p>
-        </div>
+    <section className="w-full min-h-screen bg-gradient-to-b from-slate-900 to-black flex items-center justify-center overflow-hidden">
+      <div className="container mx-auto px-4 py-8 md:py-16 relative">
+        {/* Heading Section - Only visible when not in fullscreen */}
+        {!isFullscreen && (
+          <div className="flex flex-col items-center mb-8 md:mb-12">
+            <h2 className="text-center text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
+              Discover <span className="text-blue-500 font-bold">AXIOM</span>
+            </h2>
+            <div className="w-32 h-1 bg-blue-500 rounded-full mb-6"></div>
+            <p className="text-center text-lg md:text-xl text-gray-300 max-w-3xl">
+              Transforming businesses through innovative solutions and expert consultation
+            </p>
+          </div>
+        )}
 
-        {/* Video Section */}
-        <div className="flex justify-center items-center">
-          <div className="w-full max-w-5xl rounded-2xl overflow-hidden shadow-xl relative border-2 border-[var(--Blue-Color)]">
-            <div className="aspect-video w-full relative">
-              <video
-                ref={videoRef}
-                className="w-full h-full object-cover"
-                controls={isPlaying}
-                poster="/LandingPage/WhatIsAxiomThumbnail.png"
-                onPlay={() => setIsPlaying(true)}
-                onPause={() => setIsPlaying(false)}
+        {/* Video Container */}
+        <div
+          ref={containerRef}
+          className={`relative w-full ${
+            isFullscreen ? "" : "max-w-6xl mx-auto"
+          } rounded-2xl overflow-hidden shadow-2xl border-2 border-blue-500/50`}
+          onMouseMove={handleMouseMove}
+          onMouseLeave={() => isPlaying && setShowControls(false)}
+        >
+          {/* Main Video */}
+          <div className="aspect-video w-full relative bg-black">
+            <video
+              ref={videoRef}
+              className="w-full h-full object-contain"
+              poster="/LandingPage/WhatIsAxiomThumbnail.png"
+              onPlay={() => setIsPlaying(true)}
+              onPause={() => setIsPlaying(false)}
+              muted={isMuted}
+              onClick={togglePlay}
+            >
+              <source src="/LandingPage/WhatIsAxiom.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+
+            {/* Large Play Button Overlay when not playing */}
+            {!isPlaying && (
+              <div
+                className="absolute inset-0 flex items-center justify-center bg-black/40 cursor-pointer hover:bg-black/30 transition-all duration-300"
+                onClick={togglePlay}
               >
-                <source src="/LandingPage/WhatIsAxiom.mp4" type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
-
-              {/* Play Button Overlay */}
-              {!isPlaying && (
-                <div
-                  className="absolute inset-0 flex items-center justify-center bg-black/30 cursor-pointer hover:bg-black/20 transition"
-                  onClick={() => {
-                    if (videoRef.current) {
-                      videoRef.current.play();
-                      setIsPlaying(true);
-                    }
-                  }}
-                >
-                  <div className="w-16 h-16 sm:w-20 sm:h-20 bg-[var(--Blue-Color)] rounded-full flex items-center justify-center shadow-lg hover:scale-105 transition">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="white">
-                      <polygon points="5 3 19 12 5 21" />
-                    </svg>
-                  </div>
+                <div className="w-20 h-20 sm:w-24 sm:h-24 bg-blue-500/80 rounded-full flex items-center justify-center shadow-lg hover:scale-105 hover:bg-blue-500 transition-all duration-300">
+                  <Play size={40} className="text-white ml-2" />
                 </div>
-              )}
+              </div>
+            )}
+
+            {/* Custom Controls Overlay - visible on hover or paused */}
+            <div
+              className={`absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent pt-16 pb-4 px-4 transition-opacity duration-300 ${
+                showControls || !isPlaying ? "opacity-100" : "opacity-0"
+              }`}
+            >
+              {/* Progress bar */}
+              <div className="w-full h-2 bg-gray-700/60 rounded-full mb-4 cursor-pointer relative" onClick={seekTo}>
+                <div className="h-full bg-blue-500 rounded-full relative" style={{ width: `${progress}%` }}>
+                  <div className="absolute right-0 top-1/2 transform -translate-y-1/2 w-4 h-4 bg-white rounded-full shadow-md"></div>
+                </div>
+              </div>
+
+              {/* Controls row */}
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-4">
+                  {/* Play/Pause button */}
+                  <button
+                    onClick={togglePlay}
+                    className="text-white hover:text-blue-500 transition"
+                    aria-label={isPlaying ? "Pause" : "Play"}
+                  >
+                    {isPlaying ? <Pause size={24} /> : <Play size={24} />}
+                  </button>
+
+                  {/* Volume control */}
+                  <button
+                    onClick={toggleMute}
+                    className="text-white hover:text-blue-500 transition"
+                    aria-label={isMuted ? "Unmute" : "Mute"}
+                  >
+                    {isMuted ? <VolumeX size={24} /> : <Volume2 size={24} />}
+                  </button>
+
+                  {/* Video sections toggle */}
+                  <button
+                    onClick={() => setShowSections(!showSections)}
+                    className={`text-white hover:text-blue-500 transition px-2 py-1 rounded ${
+                      showSections ? "bg-blue-500/30" : ""
+                    }`}
+                  >
+                    Chapters
+                  </button>
+                </div>
+
+                <div className="flex items-center space-x-4">
+                  {/* Fullscreen button */}
+                  <button
+                    onClick={handleFullscreen}
+                    className="text-white hover:text-blue-500 transition"
+                    aria-label="Toggle fullscreen"
+                  >
+                    <Maximize size={24} />
+                  </button>
+                </div>
+              </div>
             </div>
+
+            {/* Video sections panel */}
+            {showSections && (
+              <div className="absolute top-0 right-0 bottom-0 w-64 md:w-80 bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
+                <h3 className="text-xl text-white font-bold mb-4 border-b border-blue-500/50 pb-2">Video Sections</h3>
+                <ul className="space-y-2">
+                  {sections.map((section) => (
+                    <li key={section.id}>
+                      <button
+                        onClick={() => jumpToSection(section.time)}
+                        className="flex items-center w-full p-2 rounded hover:bg-blue-500/20 transition text-left"
+                      >
+                        <div className="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center mr-3 flex-shrink-0">
+                          <span className="text-blue-500 font-medium">{section.id}</span>
+                        </div>
+                        <span className="text-white">{section.title}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </div>
 
-        {/* Call to Action */}
-        <div className="mt-10 flex justify-center">
-          <a
-            href="/contact#calendly"
-            className="bg-[var(--Blue-Color)] px-6 md:px-8 py-3 text-white font-medium rounded-lg transition hover:bg-blue-800 shadow-md hover:shadow-lg flex items-center gap-2"
-          >
-            <span>Schedule a Demo</span>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+        {/* Call to Action - Only visible when not in fullscreen */}
+        {!isFullscreen && (
+          <div className="mt-10 flex justify-center">
+            <a
+              href="/contact#calendly"
+              className="bg-blue-500 px-8 py-4 text-white font-semibold rounded-lg transition hover:bg-blue-600 shadow-lg hover:shadow-blue-500/30 flex items-center gap-3 group"
             >
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="12 5 19 12 12 19" />
-            </svg>
-          </a>
-        </div>
+              <span className="text-lg">Schedule a Demo</span>
+              <ChevronRight size={20} className="group-hover:translate-x-1 transition-transform" />
+            </a>
+          </div>
+        )}
       </div>
     </section>
   );
