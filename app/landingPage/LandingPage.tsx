@@ -1,5 +1,6 @@
 import React from "react";
 import dynamic from "next/dynamic";
+import ClientVoices from "../components/LandingPage/Hero/TestimonialSectionModernModern";
 
 const Hero = dynamic(() => import("../components/LandingPage/Hero/Hero"));
 const About = dynamic(() => import("../components/LandingPage/About"));
@@ -26,6 +27,8 @@ const LandingPage = () => {
       <StatsSection />
       <FutureContact />
       <TestimonialSection />
+
+      {/* <ClientVoices /> */}
     </>
   );
 };

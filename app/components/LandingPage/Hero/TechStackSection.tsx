@@ -2,7 +2,7 @@
 import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useEffect, useState } from "react";
 
 // Import tech icons - using PNG files from the provided paths
 import reactIcon from "@/public/tech/react2.png";
@@ -76,13 +76,13 @@ export default function TechStackSection() {
   const rightIcons: TechIcon[] = [
     {
       icon: mongodbIcon,
-      alt: "WordPress",
+      alt: "MongoDB",
       position: { top: "15%", right: "15%" },
       size: "64px",
     },
     {
       icon: nodeIcon,
-      alt: "Angular",
+      alt: "Node.js",
       position: { top: "32%", right: "8%" },
       size: "64px",
     },
@@ -100,22 +100,46 @@ export default function TechStackSection() {
     },
     {
       icon: nextJsIcon,
-      alt: "Shopify",
+      alt: "Next.js",
       position: { top: "85%", right: "22%" },
       size: "60px",
     },
     {
       icon: sqlIcon,
-      alt: "Joomla",
+      alt: "MySQL",
       position: { top: "50%", right: "25%" },
       size: "60px",
     },
   ];
 
-  const ref = useRef(null);
-  // Animation variants for floating effect
+  const ref = useRef<HTMLDivElement>(null);
+  const [mouse, setMouse] = useState({ x: 0, y: 0 });
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Parallax effect for floating icons
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      if (!ref.current) return;
+      const rect = ref.current.getBoundingClientRect();
+      setMouse({
+        x: (e.clientX - rect.left - rect.width / 2) / rect.width,
+        y: (e.clientY - rect.top - rect.height / 2) / rect.height,
+      });
+    };
+    const node = ref.current;
+    if (node) node.addEventListener("mousemove", handleMouseMove);
+    return () => {
+      if (node) node.removeEventListener("mousemove", handleMouseMove);
+    };
+  }, []);
+
+  // Animation variants for floating effect with parallax
   const floatingAnimation = {
-    initial: { y: 0 },
+    initial: { y: 0, x: 0 },
     animate: (custom: number) => ({
       y: [0, -8, 0, 8, 0],
       x: [0, 3, 0, -3, 0],
@@ -126,11 +150,55 @@ export default function TechStackSection() {
         delay: custom * 0.3,
       },
     }),
+    parallax: (custom: number) => ({
+      x: mouse.x * 20 * (custom % 2 === 0 ? 1 : -1),
+      y: mouse.y * 20 * (custom % 2 === 0 ? 1 : -1),
+      transition: { type: "spring", stiffness: 30, damping: 10 },
+    }),
   };
 
   return (
     // <div className="container mx-auto px-4 relative md:px-[50px] lg:px-0">
-    <section className="pt-12 bg-gradient  lg:py-24  sm:px-6   h-fit">
+    <section className="pt-12 relative bg-gradient lg:py-24 sm:px-6 h-fit overflow-hidden">
+      {/* Glowing animated background */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 z-0 pointer-events-none"
+        style={{
+          background: "radial-gradient(ellipse 80% 60% at 50% 40%, rgba(0,180,255,0.18) 0%, rgba(0,0,0,0.0) 100%)",
+          animation: "pulseGlow 8s ease-in-out infinite alternate",
+        }}
+      />
+      <style>{`
+        @keyframes pulseGlow {
+          0% { filter: blur(0px) brightness(1); }
+          100% { filter: blur(8px) brightness(1.2); }
+        }
+        .icon-glow:hover {
+          box-shadow: 0 0 24px 6px rgba(0,180,255,0.25), 0 2px 8px 0 rgba(0,0,0,0.08);
+          transform: scale(1.12) rotate(-2deg);
+          transition: box-shadow 0.3s, transform 0.3s;
+        }
+        .icon-glow:active {
+          box-shadow: 0 0 32px 10px rgba(0,180,255,0.35);
+          transform: scale(0.98) rotate(1deg);
+        }
+        .cta-arrow {
+          display: inline-block;
+          margin-left: 0.5rem;
+          transition: transform 0.3s;
+        }
+        .cta-btn:hover .cta-arrow {
+          transform: translateX(8px) scale(1.2);
+        }
+        @keyframes gradient-spin {
+          0% { filter: hue-rotate(0deg);}
+          100% { filter: hue-rotate(360deg);}
+        }
+        .animate-gradient-spin {
+          animation: gradient-spin 6s linear infinite;
+        }
+      `}</style>
       <h2 className="text-center text-[32px] leading-[42px] font-semibold md:text-3xl lg:text-4xl lg:font-bold text-white mb-4 md:pr-5">
         Our Tech Stack Behind Every Scalable Solution
       </h2>
@@ -150,17 +218,32 @@ export default function TechStackSection() {
                 }}
                 variants={floatingAnimation}
                 initial="initial"
-                animate="animate"
+                animate={["animate", "parallax"]}
                 custom={index}
+                whileHover={{
+                  scale: 1.15,
+                  rotateX: -8,
+                  rotateY: 8,
+                  // boxShadow: "0 8px 32px 0 rgba(0,180,255,0.25)",
+                }}
+                transition={{ type: "spring", stiffness: 300, damping: 20 }}
               >
-                <div className="bg-white rounded-full p-3 shadow-lg h-full w-full flex items-center justify-center">
-                  <Image
-                    src={tech.icon}
-                    alt={tech.alt}
-                    width={parseInt(tech.size) - 24}
-                    height={parseInt(tech.size) - 24}
-                    className="object-contain"
-                  />
+                <div className="relative group h-full w-full flex items-center justify-center">
+                  {/* Animated gradient border */}
+                  <span className="absolute inset-0 rounded-full bg-gradient-to-tr from-blue-400 via-cyan-400 to-purple-400 blur-lg opacity-60 group-hover:opacity-90 transition-all animate-gradient-spin"></span>
+                  <div className="relative bg-white rounded-full p-3 shadow-lg h-full w-full flex items-center justify-center icon-glow transition-all duration-300">
+                    <Image
+                      src={tech.icon}
+                      alt={tech.alt}
+                      width={parseInt(tech.size) - 24}
+                      height={parseInt(tech.size) - 24}
+                      className="object-contain"
+                    />
+                  </div>
+                  {/* Tooltip */}
+                  <span className="absolute left-1/2 -translate-x-1/2 -top-7 px-3 py-1 bg-black text-white text-xs rounded-full opacity-0 group-hover:opacity-100 transition pointer-events-none whitespace-nowrap z-20 shadow-lg">
+                    {tech.alt}
+                  </span>
                 </div>
               </motion.div>
             ))}
@@ -179,44 +262,140 @@ export default function TechStackSection() {
                 }}
                 variants={floatingAnimation}
                 initial="initial"
-                animate="animate"
+                animate={["animate", "parallax"]}
                 custom={index + 3}
+                whileHover={{
+                  scale: 1.15,
+                  rotateX: -8,
+                  rotateY: 8,
+                  // boxShadow: "0 8px 32px 0 rgba(0,180,255,0.25)",
+                }}
+                transition={{ type: "spring", stiffness: 300, damping: 20 }}
               >
-                <div className="bg-white rounded-full p-3 shadow-lg h-full w-full flex items-center justify-center">
-                  <Image
-                    src={tech.icon}
-                    alt={tech.alt}
-                    width={parseInt(tech.size) - 24}
-                    height={parseInt(tech.size) - 24}
-                    className="object-contain"
-                  />
+                <div className="relative group h-full w-full flex items-center justify-center">
+                  {/* Animated gradient border */}
+                  <span className="absolute inset-0 rounded-full bg-gradient-to-tr from-blue-400 via-cyan-400 to-purple-400 blur-lg opacity-60 group-hover:opacity-90 transition-all animate-gradient-spin"></span>
+                  <div className="relative bg-white rounded-full p-3 shadow-lg h-full w-full flex items-center justify-center icon-glow transition-all duration-300">
+                    <Image
+                      src={tech.icon}
+                      alt={tech.alt}
+                      width={parseInt(tech.size) - 24}
+                      height={parseInt(tech.size) - 24}
+                      className="object-contain"
+                    />
+                  </div>
+                  {/* Tooltip */}
+                  <span className="absolute left-1/2 -translate-x-1/2 -top-7 px-3 py-1 bg-black text-white text-xs rounded-full opacity-0 group-hover:opacity-100 transition pointer-events-none whitespace-nowrap z-20 shadow-lg">
+                    {tech.alt}
+                  </span>
                 </div>
               </motion.div>
             ))}
           </div>
 
-          {/* Mobile View - Icons in a grid */}
-          <div className="grid grid-cols-3 gap-6 lg:hidden mb-10">
-            {[...leftIcons, ...rightIcons].slice(0, 9).map((tech, index) => (
-              <motion.div
-                key={`mobile-${tech.alt}`}
-                className="flex justify-center"
-                variants={floatingAnimation}
-                initial="initial"
-                animate="animate"
-                custom={index}
-              >
-                <div className="bg-white rounded-full p-3 shadow-lg w-16 h-16 flex items-center justify-center">
-                  <Image
-                    src={tech.icon}
-                    alt={tech.alt}
-                    width={40}
-                    height={40}
-                    className="object-contain"
-                  />
+          {/* Mobile View - Nested Concentric Orbits */}
+          <div className="lg:hidden flex flex-col items-center mb-10 gap-10">
+            <h4 className="text-lg font-semibold text-white mb-4">Technologies We Use</h4>
+            <div className="relative w-72 h-72 flex items-center justify-center">
+              {/* Outer Orbit Border */}
+              <div
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[272px] h-[272px] rounded-full border-2 border-blue-300/40"
+                style={{ zIndex: 1 }}
+              />
+              {/* Outer Orbit */}
+              {mounted && (
+                <div className="absolute inset-0 animate-orbit-outer">
+                  {rightIcons.slice(0, 6).map((tech, i, arr) => {
+                    const angle = (360 / arr.length) * i;
+                    const rad = (angle * Math.PI) / 180;
+                    const r = 136; // outer radius in px
+                    const x = 144 + r * Math.cos(rad) - 32; // center + radius - half icon
+                    const y = 144 + r * Math.sin(rad) - 32;
+                    return (
+                      <div
+                        key={tech.alt}
+                        style={{
+                          position: "absolute",
+                          left: x,
+                          top: y,
+                          width: 64,
+                          height: 64,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          zIndex: 2,
+                        }}
+                      >
+                        <span className="absolute inset-0 rounded-full  blur-[2px] opacity-40 animate-gradient-spin"></span>
+                        <div
+                          className="relative bg-white border border-blue-100 rounded-full p-3 shadow-md w-14 h-14 flex items-center justify-center icon-glow transition-all duration-300"
+                          style={{ zIndex: 10 }}
+                        >
+                          <Image src={tech.icon} alt={tech.alt} width={40} height={40} className="object-contain" />
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
-              </motion.div>
-            ))}
+              )}
+              {/* Inner Orbit Border */}
+              <div
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[152px] h-[152px] rounded-full border-2 border-cyan-300/40"
+                style={{ zIndex: 1 }}
+              />
+              {/* Inner Orbit */}
+              {mounted && (
+                <div className="absolute inset-0 animate-orbit-inner">
+                  {leftIcons.slice(0, 3).map((tech, i, arr) => {
+                    const angle = (360 / arr.length) * i;
+                    const rad = (angle * Math.PI) / 180;
+                    const r = 76; // inner radius in px
+                    const x = 144 + r * Math.cos(rad) - 26; // center + radius - half icon
+                    const y = 144 + r * Math.sin(rad) - 26;
+                    return (
+                      <div
+                        key={tech.alt}
+                        style={{
+                          position: "absolute",
+                          left: x,
+                          top: y,
+                          width: 52,
+                          height: 52,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          zIndex: 2,
+                        }}
+                      >
+                        <span className="absolute inset-0 rounded-full blur-[2px] opacity-40 animate-gradient-spin"></span>
+                        <div
+                          className="relative bg-white border border-blue-100 rounded-full p-2.5 shadow-md w-10 h-10 flex items-center justify-center icon-glow transition-all duration-300"
+                          style={{ zIndex: 10 }}
+                        >
+                          <Image src={tech.icon} alt={tech.alt} width={28} height={28} className="object-contain" />
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+            <style>{`
+              @keyframes orbit-outer {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+              }
+              @keyframes orbit-inner {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(-360deg); }
+              }
+              .animate-orbit-outer {
+                animation: orbit-outer 18s linear infinite;
+              }
+              .animate-orbit-inner {
+                animation: orbit-inner 10s linear infinite;
+              }
+            `}</style>
           </div>
 
           {/* Central Content */}
@@ -235,7 +414,7 @@ export default function TechStackSection() {
                   },
                 },
               }}
-              className="text-[var(--Blue-Color)] font-medium md:text-2xl shadow-slate-500 shadow-sm w-fit mx-auto p-3 rounded-full mb-2"
+              className="text-blue-400 font-medium md:text-2xl w-fit mx-auto p-3 rounded-full mb-2"
             >
               Technologies we work on
             </motion.p>
@@ -246,9 +425,10 @@ export default function TechStackSection() {
             <div className="flex justify-center">
               <Link
                 href="#"
-                className="bg-[var(--Blue-Color)] text-white font-medium py-3 px-6 rounded-md hover:bg-blue-600 transition-colors duration-300 inline-flex items-center"
+                className="cta-btn bg-[var(--Blue-Color)] text-white font-medium py-3 px-6 rounded-md hover:bg-blue-600 transition-colors duration-300 inline-flex items-center group"
               >
                 View all Development Stack
+                <span className="cta-arrow ml-2 text-xl">→</span>
               </Link>
             </div>
           </div>

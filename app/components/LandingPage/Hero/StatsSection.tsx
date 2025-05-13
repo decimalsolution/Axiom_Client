@@ -90,7 +90,7 @@ export default function StatsSection() {
                   </div>
                 </div>
                 <motion.p
-                  className="mt-3 font-medium text-gray-900"
+                  className="mt-3 font-bold text-lg text-gray-900"
                   initial={{ opacity: 0, y: 10 }}
                   animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
                   transition={{ delay: index * 0.2 + 0.7, duration: 0.5 }}
