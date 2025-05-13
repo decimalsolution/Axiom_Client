@@ -36,7 +36,7 @@ async function fetchServicesData(): Promise<Service[]> {
 
 async function fetchSocialMedia(): Promise<SocialMedia> {
   try {
-    const res = await fetch(`${backendUrl}/api/v1/web/about-us`, { cache: "no-store" });
+    const res = await fetch(`${backendUrl}/api/v1/web/aboutus`, { cache: "no-store" });
     const json = await res.json();
     console.log(json);
     return json.data?.socialMedia || {};
