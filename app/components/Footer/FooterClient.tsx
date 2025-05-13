@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { Facebook, Instagram, Linkedin, Youtube, ArrowUp } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
+import Image, { StaticImageData } from "next/image";
 import Button from "../ui/Button/Button";
 
 interface Service {
@@ -35,13 +35,11 @@ interface FooterClientProps {
   servicesData: Service[];
   socialMedia: SocialMedia;
   NavbarMenu: NavbarMenuItem[];
-  logo: any;
+  logo: StaticImageData;
 }
 
 const FooterClient: React.FC<FooterClientProps> = ({ servicesData, socialMedia, NavbarMenu, logo }) => {
   const [showButton, setShowButton] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -132,29 +130,24 @@ const FooterClient: React.FC<FooterClientProps> = ({ servicesData, socialMedia, 
             {/* Services Column */}
             <div className="sm:col-span-2">
               <h3 className="text-xl font-semibold mb-6">Services</h3>
-              {loading ? (
-                <p>Loading services...</p>
-              ) : error ? (
-                <p>Error loading services</p>
-              ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-2">
-                  {servicesData.flatMap(({ parentService, childServices }) => {
-                    if (!parentService) return [];
-                    const items = [
-                      {
-                        _id: parentService._id,
-                        title: parentService.title,
-                      },
-                      ...(childServices || []),
-                    ];
-                    return items.map(({ _id, title }) => (
-                      <Link key={_id} href={`/services/${_id}`} className="hover:text-blue-500 transition-colors block">
-                        {title}
-                      </Link>
-                    ));
-                  })}
-                </div>
-              )}
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-2">
+                {servicesData.flatMap(({ parentService, childServices }) => {
+                  if (!parentService) return [];
+                  const items = [
+                    {
+                      _id: parentService._id,
+                      title: parentService.title,
+                    },
+                    ...(childServices || []),
+                  ];
+                  return items.map(({ _id, title }) => (
+                    <Link key={_id} href={`/services/${_id}`} className="hover:text-blue-500 transition-colors block">
+                      {title}
+                    </Link>
+                  ));
+                })}
+              </div>
             </div>
           </div>
           {/* Bottom Section */}

@@ -87,7 +87,7 @@ const TestimonialSliderClient: React.FC<TestimonialSliderClientProps> = ({ testi
             <span className="text-[var(--Blue-Color)]">Voices</span>
           </h2>
           <p className="text-[#454545] mt-4 max-w-2xl mx-auto">
-            Real stories from people who've successfully transformed their businesses with Axiom.
+            Real stories from people who&apos;ve successfully transformed their businesses with Axiom.
           </p>
         </div>
 

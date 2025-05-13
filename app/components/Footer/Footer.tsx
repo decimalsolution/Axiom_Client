@@ -1,10 +1,6 @@
-import React from "react";
-import Link from "next/link";
-import Image from "next/image";
-import logo from "@/public/Logo/whitetextlogo.png";
-import Button from "@/app/components/ui/Button/Button";
-import { NavbarMenu } from "../Header/NavbarMenu";
 import { backendUrl } from "@/app/constants/constants";
+import logo from "@/public/Logo/whitetextlogo.png";
+import { NavbarMenu } from "../Header/NavbarMenu";
 import FooterClient from "./FooterClient";
 
 interface Service {

@@ -14,7 +14,6 @@ const AxiomPromo: React.FC<AxiomPromoProps> = () => {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isClient, setIsClient] = useState(false);
   const [showControls, setShowControls] = useState(false);
-  const [showSections, setShowSections] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
 
@@ -22,15 +21,6 @@ const AxiomPromo: React.FC<AxiomPromoProps> = () => {
   const bgVideoRef = useRef<HTMLVideoElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
-
-  // Video sections/chapters
-  const sections = [
-    { id: 1, title: "Introduction", time: 0 },
-    { id: 2, title: "Our Services", time: 45 },
-    { id: 3, title: "Success Stories", time: 90 },
-    { id: 4, title: "Technology", time: 135 },
-    { id: 5, title: "Conclusion", time: 180 },
-  ];
 
   useEffect(() => {
     setIsClient(true);
@@ -123,16 +113,6 @@ const AxiomPromo: React.FC<AxiomPromoProps> = () => {
       const clickPosition = e.clientX - progressBar.getBoundingClientRect().left;
       const percentageClicked = clickPosition / progressBar.offsetWidth;
       videoRef.current.currentTime = percentageClicked * videoRef.current.duration;
-    }
-  };
-
-  const jumpToSection = (time: number) => {
-    if (videoRef.current) {
-      videoRef.current.currentTime = time;
-      if (!isPlaying) {
-        videoRef.current.play();
-        setIsPlaying(true);
-      }
     }
   };
 
@@ -334,28 +314,6 @@ const AxiomPromo: React.FC<AxiomPromoProps> = () => {
                 </div>
               </div>
             </div>
-
-            {/* Video sections panel */}
-            {showSections && (
-              <div className="absolute top-0 right-0 bottom-0 w-64 md:w-80 bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
-                <h3 className="text-xl text-white font-bold mb-4 border-b border-blue-500/50 pb-2">Video Sections</h3>
-                <ul className="space-y-2">
-                  {sections.map((section) => (
-                    <li key={section.id}>
-                      <button
-                        onClick={() => jumpToSection(section.time)}
-                        className="flex items-center w-full p-2 rounded hover:bg-blue-500/20 transition text-left"
-                      >
-                        <div className="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center mr-3 flex-shrink-0">
-                          <span className="text-blue-500 font-medium">{section.id}</span>
-                        </div>
-                        <span className="text-white">{section.title}</span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
           </div>
         </div>
 

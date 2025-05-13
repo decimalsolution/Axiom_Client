@@ -9,7 +9,7 @@ interface CoverProps {
   shortDescription: string;
 }
 
-const Cover: React.FC<CoverProps> = ({ coverImage, title, subTitle, shortDescription }) => {
+const Cover: React.FC<CoverProps> = ({ coverImage, subTitle, shortDescription }) => {
   const imageSrc =
     coverImage && (coverImage.startsWith("/") || coverImage.startsWith("http")) ? coverImage : "/about/cover.png";
 

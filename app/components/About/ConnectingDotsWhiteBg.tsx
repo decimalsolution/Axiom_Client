@@ -31,7 +31,7 @@ const ConnectingDotsWhiteBg: React.FC = () => {
     canvas.width = width;
     canvas.height = height;
 
-    let dots: Dot[] = Array.from({ length: DOTS }, () => ({
+    const dots: Dot[] = Array.from({ length: DOTS }, () => ({
       x: random(0, width),
       y: random(0, height),
       vx: random(-DOT_SPEED, DOT_SPEED),

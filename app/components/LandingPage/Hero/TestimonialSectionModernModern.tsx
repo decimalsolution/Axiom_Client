@@ -31,13 +31,24 @@ export default function ClientVoices() {
         if (!response.ok) throw new Error("Failed to fetch testimonials");
         const data = await response.json();
         // Map API fields to local structure
-        const mapped = (data.data || []).map((t: any, idx: number) => ({
-          id: idx + 1,
-          quote: t.testimonial || "",
-          name: t.name || "",
-          title: t.designation || t.title || "",
-          image: t.image || "/placeholder.svg?height=400&width=400",
-        }));
+        const mapped = (data.data || []).map(
+          (
+            t: {
+              testimonial: string;
+              name: string;
+              designation: string;
+              title: string;
+              image: string;
+            },
+            idx: number
+          ) => ({
+            id: idx + 1,
+            quote: t.testimonial || "",
+            name: t.name || "",
+            title: t.designation || t.title || "",
+            image: t.image || "/placeholder.svg?height=400&width=400",
+          })
+        );
         setTestimonials(mapped);
       } catch (error) {
         console.error("Error fetching testimonials:", error);
@@ -84,7 +95,7 @@ export default function ClientVoices() {
           <span className="text-black">Client</span> <span className="text-blue-500">Voices</span>
         </h2>
         <p className="text-gray-600 mt-4 max-w-2xl mx-auto">
-          Real stories from people who've successfully transformed their businesses with Axiom.
+          Real stories from people who&apos;ve successfully transformed their businesses with Axiom.
         </p>
       </div>
 
@@ -167,7 +178,7 @@ export default function ClientVoices() {
         </div>
         <div className="text-center mb-6">
           <blockquote className="text-2xl md:text-3xl max-w-4xl mx-auto">
-            <span className="text-5xl font-serif leading-none inline-block w-full text-start">"</span>
+            <span className="text-5xl font-serif leading-none inline-block w-full text-start">&quot;</span>
             <span className="font-medium">
               <div
                 ref={quoteRef}
@@ -195,7 +206,7 @@ export default function ClientVoices() {
                   {expanded[currentIndex] ? "Show less" : "Read more"}
                 </button>
               )}
-              <span className="text-5xl font-serif leading-none inline-block w-full text-end">"</span>
+              <span className="text-5xl font-serif leading-none inline-block w-full text-end">&quot;</span>
             </span>
           </blockquote>
         </div>
