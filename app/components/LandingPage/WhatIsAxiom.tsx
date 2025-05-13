@@ -207,22 +207,25 @@ const AxiomPromo: React.FC<AxiomPromoProps> = () => {
                 className="absolute inset-0 flex items-center justify-center bg-black/40 cursor-pointer hover:bg-black/30 transition-all duration-300"
                 onClick={togglePlay}
               >
-                <div className="w-20 h-20 sm:w-24 sm:h-24 bg-blue-500/80 rounded-full flex items-center justify-center shadow-lg hover:scale-105 hover:bg-blue-500 transition-all duration-300">
-                  <Play size={40} className="text-white ml-2" />
+                <div className="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 bg-blue-500/80 rounded-full flex items-center justify-center shadow-lg hover:scale-105 hover:bg-blue-500 transition-all duration-300">
+                  <Play className="text-white ml-1 w-5 h-5 sm:w-8 sm:h-8 md:w-10 md:h-10" />
                 </div>
               </div>
             )}
 
             {/* Custom Controls Overlay - visible on hover or paused */}
             <div
-              className={`absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent pt-16 pb-4 px-4 transition-opacity duration-300 ${
-                showControls || !isPlaying ? "opacity-100" : "opacity-0"
+              className={`absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent pt-4 sm:pt-16 pb-4 px-4 transition-opacity duration-300 ${
+                showControls && isPlaying ? "opacity-100" : "opacity-0"
               }`}
             >
               {/* Progress bar */}
-              <div className="w-full h-2 bg-gray-700/60 rounded-full mb-4 cursor-pointer relative" onClick={seekTo}>
+              <div
+                className="w-full h-1 sm:h-2 bg-gray-700/60 rounded-full mb-4 cursor-pointer relative"
+                onClick={seekTo}
+              >
                 <div className="h-full bg-blue-500 rounded-full relative" style={{ width: `${progress}%` }}>
-                  <div className="absolute right-0 top-1/2 transform -translate-y-1/2 w-4 h-4 bg-white rounded-full shadow-md"></div>
+                  <div className="absolute right-0 top-1/2 transform -translate-y-1/2 w-3 h-3 sm:w-4 sm:h-4 bg-white rounded-full shadow-md"></div>
                 </div>
               </div>
 
@@ -235,7 +238,11 @@ const AxiomPromo: React.FC<AxiomPromoProps> = () => {
                     className="text-white hover:text-blue-500 transition"
                     aria-label={isPlaying ? "Pause" : "Play"}
                   >
-                    {isPlaying ? <Pause size={24} /> : <Play size={24} />}
+                    {isPlaying ? (
+                      <Pause className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7" />
+                    ) : (
+                      <Play className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7" />
+                    )}
                   </button>
 
                   {/* Volume control */}
@@ -244,7 +251,11 @@ const AxiomPromo: React.FC<AxiomPromoProps> = () => {
                     className="text-white hover:text-blue-500 transition"
                     aria-label={isMuted ? "Unmute" : "Mute"}
                   >
-                    {isMuted ? <VolumeX size={24} /> : <Volume2 size={24} />}
+                    {isMuted ? (
+                      <VolumeX className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7" />
+                    ) : (
+                      <Volume2 className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7" />
+                    )}
                   </button>
 
                   {/* Video sections toggle */}
@@ -265,7 +276,7 @@ const AxiomPromo: React.FC<AxiomPromoProps> = () => {
                     className="text-white hover:text-blue-500 transition"
                     aria-label="Toggle fullscreen"
                   >
-                    <Maximize size={24} />
+                    <Maximize className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7" />
                   </button>
                 </div>
               </div>
