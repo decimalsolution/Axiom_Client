@@ -312,14 +312,14 @@ const AxiomPromo: React.FC<AxiomPromoProps> = () => {
                   </span>
 
                   {/* Video sections toggle */}
-                  <button
+                  {/* <button
                     onClick={() => setShowSections(!showSections)}
                     className={`text-white hover:text-blue-500 transition px-2 py-1 rounded ${
                       showSections ? "bg-blue-500/30" : ""
                     }`}
                   >
                     Chapters
-                  </button>
+                  </button> */}
                 </div>
 
                 <div className="flex items-center space-x-4">

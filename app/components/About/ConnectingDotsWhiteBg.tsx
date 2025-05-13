@@ -1,0 +1,171 @@
+import React, { useRef, useEffect } from "react";
+
+const DOTS = 300;
+const DOT_RADIUS = 2.2;
+const LINE_DISTANCE = 120;
+const DOT_SPEED = 0.5;
+
+const random = (min: number, max: number) => Math.random() * (max - min) + min;
+
+interface Dot {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  depth: number; // For parallax
+}
+
+const ConnectingDotsWhiteBg: React.FC = () => {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const animationRef = useRef<number>();
+  const mouse = useRef<{ x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    canvas.width = width;
+    canvas.height = height;
+
+    let dots: Dot[] = Array.from({ length: DOTS }, () => ({
+      x: random(0, width),
+      y: random(0, height),
+      vx: random(-DOT_SPEED, DOT_SPEED),
+      vy: random(-DOT_SPEED, DOT_SPEED),
+      depth: random(0.5, 1.5),
+    }));
+
+    const handleResize = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width;
+      canvas.height = height;
+    };
+    window.addEventListener("resize", handleResize);
+
+    const handleMouseMove = (e: MouseEvent) => {
+      mouse.current = { x: e.clientX, y: e.clientY };
+    };
+    const handleMouseLeave = () => {
+      mouse.current = null;
+    };
+    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mouseleave", handleMouseLeave);
+
+    function drawBackground() {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, width, height);
+    }
+
+    function draw() {
+      if (!ctx) return;
+      drawBackground();
+      // Draw dots
+      for (const dot of dots) {
+        ctx.beginPath();
+        ctx.arc(dot.x, dot.y, DOT_RADIUS * dot.depth, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(100, 180, 255, 0.55)";
+        ctx.shadowColor = "rgba(100, 180, 255, 0.3)";
+        ctx.shadowBlur = 6 * dot.depth;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+      // Draw lines
+      for (let i = 0; i < dots.length; i++) {
+        for (let j = i + 1; j < dots.length; j++) {
+          const dx = dots[i].x - dots[j].x;
+          const dy = dots[i].y - dots[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < LINE_DISTANCE) {
+            ctx.beginPath();
+            ctx.moveTo(dots[i].x, dots[i].y);
+            ctx.lineTo(dots[j].x, dots[j].y);
+            // Parallax: fade lines based on average depth
+            const avgDepth = (dots[i].depth + dots[j].depth) / 2;
+            ctx.strokeStyle = `rgba(100,180,255,${0.08 + 0.12 * avgDepth * (1 - dist / LINE_DISTANCE)})`;
+            ctx.lineWidth = 1.1 * avgDepth;
+            ctx.stroke();
+          }
+        }
+      }
+      // Draw lines to mouse
+      if (mouse.current) {
+        for (const dot of dots) {
+          const dx = dot.x - mouse.current.x;
+          const dy = dot.y - mouse.current.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < LINE_DISTANCE * 1.1) {
+            ctx.beginPath();
+            ctx.moveTo(dot.x, dot.y);
+            ctx.lineTo(mouse.current.x, mouse.current.y);
+            ctx.strokeStyle = `rgba(100,180,255,${0.13 + 0.18 * (1 - dist / (LINE_DISTANCE * 1.1))})`;
+            ctx.lineWidth = 1.2 * dot.depth;
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function update() {
+      for (const dot of dots) {
+        // Parallax: speed based on depth
+        dot.x += dot.vx * dot.depth;
+        dot.y += dot.vy * dot.depth;
+        // Bounce off edges
+        if (dot.x < 0 || dot.x > width) dot.vx *= -1;
+        if (dot.y < 0 || dot.y > height) dot.vy *= -1;
+        // Repulsion from mouse
+        if (mouse.current) {
+          const dx = dot.x - mouse.current.x;
+          const dy = dot.y - mouse.current.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 90) {
+            // Repulsion force
+            const force = ((90 - dist) / 90) * 0.7 * dot.depth;
+            dot.vx += (dx / dist) * force;
+            dot.vy += (dy / dist) * force;
+            // Clamp velocity
+            dot.vx = Math.max(Math.min(dot.vx, DOT_SPEED * 2), -DOT_SPEED * 2);
+            dot.vy = Math.max(Math.min(dot.vy, DOT_SPEED * 2), -DOT_SPEED * 2);
+          }
+        }
+      }
+    }
+
+    function animate() {
+      update();
+      draw();
+      animationRef.current = requestAnimationFrame(animate);
+    }
+    animate();
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("mouseleave", handleMouseLeave);
+      if (animationRef.current) cancelAnimationFrame(animationRef.current);
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      style={{
+        position: "absolute",
+        top: 0,
+        left: 0,
+        width: "100vw",
+        height: "100vh",
+        zIndex: 0,
+        pointerEvents: "none",
+      }}
+      aria-hidden="true"
+    />
+  );
+};
+
+export default ConnectingDotsWhiteBg;
