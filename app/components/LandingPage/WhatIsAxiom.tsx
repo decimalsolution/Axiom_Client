@@ -1,6 +1,7 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
 import { Play, Pause, Volume2, VolumeX, Maximize, ChevronRight } from "lucide-react";
+import ConnectingDotsBackground from "./ConnectingDotsBackground";
 
 interface AxiomPromoProps {
   className?: string;
@@ -162,7 +163,8 @@ const AxiomPromo: React.FC<AxiomPromoProps> = () => {
   }
 
   return (
-    <section className="w-full min-h-screen bg-gradient-to-b from-slate-900 to-black flex items-center justify-center overflow-hidden">
+    <section className="w-full min-h-screen bg-gradient-to-b from-slate-900 to-black flex items-center justify-center overflow-hidden relative">
+      {isClient && <ConnectingDotsBackground />}
       <div className="container mx-auto px-4 py-8 md:py-16 relative">
         {/* Heading Section - Only visible when not in fullscreen */}
         {!isFullscreen && (
