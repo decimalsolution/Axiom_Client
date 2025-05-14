@@ -24,6 +24,8 @@ const TestimonialSliderClient: React.FC<TestimonialSliderClientProps> = ({ testi
   const swiperInstanceRef = useRef<Swiper | null>(null);
   const collapseTimeout = useRef<NodeJS.Timeout | null>(null);
   const [isClient, setIsClient] = useState(false);
+  const textRefs = useRef<(HTMLParagraphElement | null)[]>([]);
+  const [isTruncated, setIsTruncated] = useState<boolean[]>([]);
 
   const handleMouseEnter = () => {
     swiperInstanceRef.current?.autoplay?.stop();
@@ -75,6 +77,18 @@ const TestimonialSliderClient: React.FC<TestimonialSliderClientProps> = ({ testi
     };
   }, [testimonials, isClient]);
 
+  useEffect(() => {
+    // Check if each testimonial is truncated
+    if (textRefs.current.length === testimonials.length) {
+      const truncStates = testimonials.map((_, idx) => {
+        const el = textRefs.current[idx];
+        if (!el) return false;
+        return el.scrollHeight > el.clientHeight + 2; // +2 for rounding
+      });
+      setIsTruncated(truncStates);
+    }
+  }, [testimonials, expandedIndex, isClient]);
+
   return (
     <section className="py-24 bg-[#EDF3FF] relative overflow-hidden">
       {/* Decorative blurred background shapes */}
@@ -102,10 +116,10 @@ const TestimonialSliderClient: React.FC<TestimonialSliderClientProps> = ({ testi
                 onMouseEnter={handleMouseEnter}
                 onMouseLeave={handleMouseLeave}
               >
-                <div className="group bg-white/90 backdrop-blur-lg shadow-xl rounded-2xl p-10 transition-all duration-500 flex items-center justify-between w-full mx-auto hover:shadow-2xl max-w-4xl min-h-[240px] relative overflow-hidden">
+                <div className="group bg-white/90 backdrop-blur-lg shadow-xl rounded-2xl p-6 sm:p-8 md:p-10 transition-all duration-500 flex flex-col md:flex-row items-center md:items-center justify-between w-full mx-auto hover:shadow-2xl max-w-4xl min-h-[240px] relative overflow-hidden">
                   {/* Decorative quote icon */}
                   <svg
-                    className="absolute top-6 left-6 w-10 h-10 text-[var(--Blue-Color)] opacity-10 z-0"
+                    className="absolute top-4 left-4 sm:top-6 sm:left-6 w-8 h-8 sm:w-10 sm:h-10 text-[var(--Blue-Color)] opacity-10 z-0"
                     fill="none"
                     viewBox="0 0 48 48"
                     stroke="currentColor"
@@ -117,9 +131,9 @@ const TestimonialSliderClient: React.FC<TestimonialSliderClientProps> = ({ testi
                       strokeLinejoin="round"
                     />
                   </svg>
-                  <div className="flex flex-col items-center gap-4 w-1/3 z-10">
+                  <div className="flex flex-col items-center gap-4 w-full md:w-1/3 z-10 mb-4 md:mb-0">
                     <img
-                      className="rounded-full h-24 w-24 object-cover shadow-lg border-4 border-white group-hover:scale-110 group-hover:shadow-[var(--Blue-Color)]/30 transition-transform duration-500"
+                      className="rounded-full h-20 w-20 sm:h-24 sm:w-24 object-cover shadow-lg border-4 border-white group-hover:scale-110 group-hover:shadow-[var(--Blue-Color)]/30 transition-transform duration-500"
                       src={testimonial.image}
                       alt="avatar"
                       onError={(e) => {
@@ -127,32 +141,35 @@ const TestimonialSliderClient: React.FC<TestimonialSliderClientProps> = ({ testi
                       }}
                     />
                     <div className="text-center">
-                      <h5 className="text-[var(--Dark-Gray-Color)] font-semibold text-xl mb-1 drop-shadow-sm">
+                      <h5 className="text-[var(--Dark-Gray-Color)] font-semibold text-lg sm:text-xl mb-1 drop-shadow-sm">
                         {testimonial.name}
                       </h5>
-                      <span className="text-sm leading-4 text-[var(--Blue-Color)] font-medium">
+                      <span className="text-xs sm:text-sm leading-4 text-[var(--Blue-Color)] font-medium">
                         {testimonial.designation}
                       </span>
                     </div>
                   </div>
 
-                  <div className="w-2/3 flex flex-col justify-center pl-8 py-4 relative z-10">
+                  <div className="w-full md:w-2/3 flex flex-col justify-center md:pl-8 py-2 sm:py-4 relative z-10">
                     <div className="relative">
                       <p
-                        className={`text-lg text-[var(--Dark-Gray-Color)] leading-7 transition-all duration-500 font-medium ${
+                        ref={(el) => {
+                          textRefs.current[index] = el;
+                        }}
+                        className={`text-base sm:text-lg text-[var(--Dark-Gray-Color)] leading-6 sm:leading-7 transition-all duration-500 font-medium ${
                           expandedIndex === index ? "" : "line-clamp-4"
                         }`}
                       >
                         {testimonial.testimonial}
                       </p>
 
-                      {testimonial.testimonial.length > 300 && (
+                      {isTruncated[index] && (
                         <button
                           onClick={() => {
                             setExpandedIndex(expandedIndex === index ? -1 : index);
                             swiperInstanceRef.current?.autoplay?.stop();
                           }}
-                          className="mt-1 text-[var(--Blue-Color)] text-sm font-semibold focus:outline-none underline underline-offset-2 hover:text-[#011633] transition-colors"
+                          className="mt-1 text-[var(--Blue-Color)] text-xs sm:text-sm font-semibold focus:outline-none underline underline-offset-2 hover:text-[#011633] transition-colors"
                         >
                           {expandedIndex === index ? "Show less" : "Read more"}
                         </button>
@@ -160,7 +177,7 @@ const TestimonialSliderClient: React.FC<TestimonialSliderClientProps> = ({ testi
                       {/* Star rating directly below testimonial text, left-aligned */}
                       <div className="mt-2 flex items-center gap-1 text-amber-400">
                         {[...Array(5)].map((_, i) => (
-                          <svg key={i} className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                          <svg key={i} className="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.175c.969 0 1.371 1.24.588 1.81l-3.38 2.455a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.38-2.455a1 1 0 00-1.175 0l-3.38 2.455c-.784.57-1.838-.196-1.54-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.05 9.394c-.783-.57-.38-1.81.588-1.81h4.175a1 1 0 00.95-.69l1.286-3.967z" />
                           </svg>
                         ))}
