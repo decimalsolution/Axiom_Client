@@ -176,8 +176,8 @@ const NavbarClient: React.FC<NavbarClientProps> = ({ servicesData, NavbarMenu })
           top: `${menuPosition.top}px`,
           left: `${menuPosition.left}px`,
         }}
-        className={`shadow-lg transition-all duration-300 z-30 w-[700px] ${
-          ServicesMenu ? "opacity-100 visible py-4" : "opacity-0 invisible h-0 overflow-hidden"
+        className={`transition-all duration-300 z-30 w-[700px] ${
+          ServicesMenu ? "opacity-100 visible bg-transparent" : "opacity-0 invisible h-0 overflow-hidden"
         }`}
       >
         <div className="flex bg-white rounded-2xl border border-gray-200 p-6 space-x-8">
@@ -187,7 +187,6 @@ const NavbarClient: React.FC<NavbarClientProps> = ({ servicesData, NavbarMenu })
               <div
                 key={service.parentService._id}
                 onMouseEnter={() => setHoveredServiceIdx(idx)}
-                onMouseLeave={() => setHoveredServiceIdx(null)}
                 className={`flex items-start p-4 rounded-lg cursor-pointer transition group ${
                   hoveredServiceIdx === idx ? "bg-gray-100" : "hover:bg-gray-50"
                 }`}

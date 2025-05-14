@@ -1,7 +1,9 @@
 import React from "react";
 import { NavbarMenu } from "./NavbarMenu";
 import { backendUrl } from "@/app/constants/constants";
-import NavbarClient from "./NavbarClient";
+// import NavbarClient from "./NavbarClient";
+import NavbarClientNew from "./NavbarClientNew";
+import NavbarClientNewNew from "./NavbarClientNewNew";
 
 interface Service {
   parentService: {
@@ -27,7 +29,7 @@ async function fetchServicesData(): Promise<Service[]> {
 
 const Navbar = async () => {
   const servicesData = await fetchServicesData();
-  return <NavbarClient servicesData={servicesData} NavbarMenu={NavbarMenu} />;
+  return <NavbarClientNewNew servicesData={servicesData} NavbarMenu={NavbarMenu} />;
 };
 
 export default Navbar;
