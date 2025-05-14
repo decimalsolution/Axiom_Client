@@ -2,6 +2,7 @@ import { backendUrl } from "../../constants/constants";
 import { getLink } from "@/app/services/getLink";
 import LearnMore from "../ui/Learn More/LearnMore";
 import Image from "next/image";
+import Link from "next/link";
 interface Service {
   title: string;
   shortDescription: string;
@@ -9,6 +10,7 @@ interface Service {
   homeImage: string;
   coverImage: string;
   link?: string;
+  _id: string;
 }
 
 // CTA Component to fill empty space
@@ -178,7 +180,8 @@ export default async function Services() {
         <div className="services">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[30px]">
             {servicesBeforeLastRow.map((service, index) => (
-              <div
+              <Link
+                href={`/services/${service._id}`}
                 key={index}
                 className={`relative overflow-hidden p-8 text-white rounded-[20px] shadow-lg min-h-[424px] box-gradient group
                                 ${[2, 5, 8].includes(index) ? "md:col-span-2" : ""}
@@ -190,7 +193,7 @@ export default async function Services() {
                   {service.shortDescription}
                 </p>
                 <LearnMore
-                  href={getLink(service.title)}
+                  href={`/services/${service._id}`}
                   value="Learn more"
                   className="lg:hidden mt-6 font-normal text-[18px]"
                   borderClassName="bg-[var(--Blue-Color)]"
@@ -216,7 +219,7 @@ export default async function Services() {
                     />
                   )}
                 </div>
-              </div>
+              </Link>
             ))}
 
             {/* Render the last row with the filler card in the correct position */}
