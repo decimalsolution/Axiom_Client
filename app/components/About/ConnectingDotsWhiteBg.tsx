@@ -19,6 +19,7 @@ const ConnectingDotsWhiteBg: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const animationRef = useRef<number>();
   const mouse = useRef<{ x: number; y: number } | null>(null);
+  const parentSize = useRef<{ width: number; height: number }>({ width: 0, height: 0 });
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -26,12 +27,28 @@ const ConnectingDotsWhiteBg: React.FC = () => {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let width = window.innerWidth;
-    let height = window.innerHeight;
-    canvas.width = width;
-    canvas.height = height;
+    // Get parent element
+    const parent = canvas.parentElement;
+    if (!parent) return;
 
-    const dots: Dot[] = Array.from({ length: DOTS }, () => ({
+    // Helper to set canvas size to parent size
+    const setCanvasSize = () => {
+      const rect = parent.getBoundingClientRect();
+      parentSize.current = { width: rect.width, height: rect.height };
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+    };
+    setCanvasSize();
+
+    // Use ResizeObserver for parent size changes
+    const resizeObserver = new window.ResizeObserver(() => {
+      setCanvasSize();
+    });
+    resizeObserver.observe(parent);
+
+    let width = parentSize.current.width;
+    let height = parentSize.current.height;
+    let dots: Dot[] = Array.from({ length: DOTS }, () => ({
       x: random(0, width),
       y: random(0, height),
       vx: random(-DOT_SPEED, DOT_SPEED),
@@ -39,22 +56,31 @@ const ConnectingDotsWhiteBg: React.FC = () => {
       depth: random(0.5, 1.5),
     }));
 
+    // Recreate dots on parent resize
     const handleResize = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
+      width = parentSize.current.width;
+      height = parentSize.current.height;
       canvas.width = width;
       canvas.height = height;
+      dots = Array.from({ length: DOTS }, () => ({
+        x: random(0, width),
+        y: random(0, height),
+        vx: random(-DOT_SPEED, DOT_SPEED),
+        vy: random(-DOT_SPEED, DOT_SPEED),
+        depth: random(0.5, 1.5),
+      }));
     };
-    window.addEventListener("resize", handleResize);
 
+    // Listen for mouse events
     const handleMouseMove = (e: MouseEvent) => {
-      mouse.current = { x: e.clientX, y: e.clientY };
+      const rect = canvas.getBoundingClientRect();
+      mouse.current = { x: e.clientX - rect.left, y: e.clientY - rect.top };
     };
     const handleMouseLeave = () => {
       mouse.current = null;
     };
-    window.addEventListener("mousemove", handleMouseMove);
-    window.addEventListener("mouseleave", handleMouseLeave);
+    canvas.addEventListener("mousemove", handleMouseMove);
+    canvas.addEventListener("mouseleave", handleMouseLeave);
 
     function drawBackground() {
       if (!ctx) return;
@@ -64,7 +90,6 @@ const ConnectingDotsWhiteBg: React.FC = () => {
     function draw() {
       if (!ctx) return;
       drawBackground();
-      // Draw dots
       for (const dot of dots) {
         ctx.beginPath();
         ctx.arc(dot.x, dot.y, DOT_RADIUS * dot.depth, 0, Math.PI * 2);
@@ -74,7 +99,6 @@ const ConnectingDotsWhiteBg: React.FC = () => {
         ctx.fill();
         ctx.shadowBlur = 0;
       }
-      // Draw lines
       for (let i = 0; i < dots.length; i++) {
         for (let j = i + 1; j < dots.length; j++) {
           const dx = dots[i].x - dots[j].x;
@@ -84,7 +108,6 @@ const ConnectingDotsWhiteBg: React.FC = () => {
             ctx.beginPath();
             ctx.moveTo(dots[i].x, dots[i].y);
             ctx.lineTo(dots[j].x, dots[j].y);
-            // Parallax: fade lines based on average depth
             const avgDepth = (dots[i].depth + dots[j].depth) / 2;
             ctx.strokeStyle = `rgba(100,180,255,${0.08 + 0.12 * avgDepth * (1 - dist / LINE_DISTANCE)})`;
             ctx.lineWidth = 1.1 * avgDepth;
@@ -92,7 +115,6 @@ const ConnectingDotsWhiteBg: React.FC = () => {
           }
         }
       }
-      // Draw lines to mouse
       if (mouse.current) {
         for (const dot of dots) {
           const dx = dot.x - mouse.current.x;
@@ -112,23 +134,18 @@ const ConnectingDotsWhiteBg: React.FC = () => {
 
     function update() {
       for (const dot of dots) {
-        // Parallax: speed based on depth
         dot.x += dot.vx * dot.depth;
         dot.y += dot.vy * dot.depth;
-        // Bounce off edges
         if (dot.x < 0 || dot.x > width) dot.vx *= -1;
         if (dot.y < 0 || dot.y > height) dot.vy *= -1;
-        // Repulsion from mouse
         if (mouse.current) {
           const dx = dot.x - mouse.current.x;
           const dy = dot.y - mouse.current.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < 90) {
-            // Repulsion force
             const force = ((90 - dist) / 90) * 0.7 * dot.depth;
             dot.vx += (dx / dist) * force;
             dot.vy += (dy / dist) * force;
-            // Clamp velocity
             dot.vx = Math.max(Math.min(dot.vx, DOT_SPEED * 2), -DOT_SPEED * 2);
             dot.vy = Math.max(Math.min(dot.vy, DOT_SPEED * 2), -DOT_SPEED * 2);
           }
@@ -137,6 +154,12 @@ const ConnectingDotsWhiteBg: React.FC = () => {
     }
 
     function animate() {
+      width = parentSize.current.width;
+      height = parentSize.current.height;
+      if (canvas) {
+        canvas.width = width;
+        canvas.height = height;
+      }
       update();
       draw();
       animationRef.current = requestAnimationFrame(animate);
@@ -144,9 +167,12 @@ const ConnectingDotsWhiteBg: React.FC = () => {
     animate();
 
     return () => {
-      window.removeEventListener("resize", handleResize);
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("mouseleave", handleMouseLeave);
+      const cleanupCanvas = canvasRef.current;
+      resizeObserver.disconnect();
+      if (cleanupCanvas) {
+        cleanupCanvas.removeEventListener("mousemove", handleMouseMove);
+        cleanupCanvas.removeEventListener("mouseleave", handleMouseLeave);
+      }
       if (animationRef.current) cancelAnimationFrame(animationRef.current);
     };
   }, []);
@@ -158,8 +184,8 @@ const ConnectingDotsWhiteBg: React.FC = () => {
         position: "absolute",
         top: 0,
         left: 0,
-        width: "100vw",
-        height: "100vh",
+        width: "100%",
+        height: "100%",
         zIndex: 0,
         pointerEvents: "none",
       }}
