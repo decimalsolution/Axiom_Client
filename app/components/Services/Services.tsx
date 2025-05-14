@@ -27,7 +27,7 @@ const ContactCTA = ({ colSpan = 1, placeAtStart = false }: { colSpan?: number; p
         Let&apos;s discuss how we can create tailored software solutions to address your specific business challenges.
       </p>
       <div className={`absolute bottom-6 ${colSpan === 1 ? "hidden" : ""}`}>
-        <LearnMore href="/contact" value="Contact us" borderClassName="bg-[var(--Blue-Color)]" />
+        <LearnMore href="/contact" value="Contact us" borderClassName="bg-[var(--Blue-Color)]" showLink={false} />
       </div>
       <div className="absolute bottom-6 right-6 flex justify-end items-end">
         <Image
@@ -197,6 +197,7 @@ export default async function Services() {
                   value="Learn more"
                   className="lg:hidden mt-6 font-normal text-[18px]"
                   borderClassName="bg-[var(--Blue-Color)]"
+                  showLink={false}
                 />
 
                 <div className="absolute bottom-6 right-6 flex justify-end items-end">
@@ -216,6 +217,7 @@ export default async function Services() {
                       href={getLink(service.title)}
                       value="Learn more"
                       borderClassName="bg-[var(--Blue-Color)]"
+                      showLink={false}
                     />
                   )}
                 </div>
@@ -246,6 +248,7 @@ export default async function Services() {
                         value="Learn more"
                         className="lg:hidden mt-6 font-normal text-[18px]"
                         borderClassName="bg-[var(--Blue-Color)]"
+                        showLink={false}
                       />
 
                       <div className="absolute bottom-6 right-6 flex justify-end items-end">
@@ -265,6 +268,7 @@ export default async function Services() {
                             href={getLink(service.title)}
                             value="Learn more"
                             borderClassName="bg-[var(--Blue-Color)]"
+                            showLink={false}
                           />
                         )}
                       </div>
@@ -294,6 +298,7 @@ export default async function Services() {
                         value="Learn more"
                         className="lg:hidden mt-6 font-normal text-[18px]"
                         borderClassName="bg-[var(--Blue-Color)]"
+                        showLink={false}
                       />
 
                       <div className="absolute bottom-6 right-6 flex justify-end items-end">
@@ -313,6 +318,7 @@ export default async function Services() {
                             href={getLink(service.title)}
                             value="Learn more"
                             borderClassName="bg-[var(--Blue-Color)]"
+                            showLink={false}
                           />
                         )}
                       </div>
