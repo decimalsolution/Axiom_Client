@@ -18,6 +18,7 @@ async function fetchServicesData(): Promise<Service[]> {
   try {
     const res = await fetch(`${backendUrl}/api/v1/web/services/all`, { cache: "no-store" });
     const json = await res.json();
+    console.log(json.data);
     return json.data;
   } catch {
     return [];
