@@ -11,6 +11,8 @@ interface Testimonial {
   name: string;
   designation: string;
   testimonial: string;
+  project?: string;
+  projectLink?: string;
 }
 
 interface TestimonialSliderClientProps {
@@ -147,6 +149,25 @@ const TestimonialSliderClient: React.FC<TestimonialSliderClientProps> = ({ testi
                       <span className="text-xs sm:text-sm leading-4 text-[var(--Blue-Color)] font-medium">
                         {testimonial.designation}
                       </span>
+                      {/* Project and Project Link - prominent badge below designation */}
+                      {testimonial.project && (
+                        <div className="mt-2 mb-1 flex justify-center">
+                          {testimonial.projectLink ? (
+                            <a
+                              href={testimonial.projectLink}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-block bg-[var(--Blue-Color)] text-white text-xs sm:text-sm font-semibold px-3 py-1 rounded-full shadow hover:bg-[#011633] transition-colors border border-[var(--Blue-Color)]"
+                            >
+                              {testimonial.project}
+                            </a>
+                          ) : (
+                            <span className="inline-block bg-[var(--Blue-Color)] text-white text-xs sm:text-sm font-semibold px-3 py-1 rounded-full shadow border border-[var(--Blue-Color)]">
+                              {testimonial.project}
+                            </span>
+                          )}
+                        </div>
+                      )}
                     </div>
                   </div>
 

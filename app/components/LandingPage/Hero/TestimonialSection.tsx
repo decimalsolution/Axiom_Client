@@ -8,6 +8,8 @@ interface Testimonial {
   name: string;
   designation: string;
   testimonial: string;
+  project?: string;
+  projectLink?: string;
 }
 
 const fetchTestimonials = async (): Promise<Testimonial[]> => {
