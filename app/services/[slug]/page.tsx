@@ -1,7 +1,6 @@
 import SpecificServiceClient from "./page.client";
 import { backendUrl } from "../../constants/constants";
-
-
+import TestimonialSlider from "@/app/components/LandingPage/Hero/TestimonialSection";
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   try {
@@ -35,7 +34,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         advantagesData={advantageData.data}
         processSteps={processData.data.steps}
         faqs={faqData.data}
-      />
+      >
+        <TestimonialSlider />
+      </SpecificServiceClient>
     );
   } catch (error) {
     console.error("Error fetching data:", error);

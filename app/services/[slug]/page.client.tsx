@@ -6,7 +6,6 @@ import Cover from "@/app/components/ui/Cover";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useRouter } from "next/navigation";
 import TechStackSection from "@/app/components/LandingPage/Hero/TechStackSection";
-import TestimonialSlider from "@/app/components/LandingPage/Hero/TestimonialSection";
 import HeroSection from "@/app/components/LandingPage/Hero/FutureContact";
 
 interface Service {
@@ -65,6 +64,7 @@ interface SpecificServiceClientProps {
   processSteps?: ProcessStep[];
   faqs?: Faq[];
   error?: string;
+  children?: React.ReactNode;
 }
 
 export default function SpecificServiceClient({
@@ -73,6 +73,7 @@ export default function SpecificServiceClient({
   processSteps,
   faqs,
   error,
+  children,
 }: SpecificServiceClientProps) {
   const router = useRouter();
 
@@ -219,7 +220,7 @@ export default function SpecificServiceClient({
           </div>
         </div>
       </section>
-      <TestimonialSlider />
+      {children}
       <TechStackSection />
       {/* <FAQs /> */}
       <section className="custom-container grid lg:grid-cols-2 py-14 gap-x-5">
