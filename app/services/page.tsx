@@ -15,7 +15,7 @@ interface Service {
 export default async function Page() {
   let services: Service[] | null = null;
   try {
-    const response = await fetch(`${backendUrl}/api/v1/web/services`, {
+    const response = await fetch(`${backendUrl}/api/v1/web/services?parentOnly=true`, {
       next: {
         revalidate: 60 * 5,
       },
