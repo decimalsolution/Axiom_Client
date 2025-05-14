@@ -50,29 +50,13 @@ const ConnectingDotsBackground: React.FC = () => {
     let width = parentSize.current.width;
     let height = parentSize.current.height;
     // Dots array must be recreated on resize
-    let dots: Dot[] = Array.from({ length: DOTS }, () => ({
+    const dots: Dot[] = Array.from({ length: DOTS }, () => ({
       x: random(0, width),
       y: random(0, height),
       vx: random(-DOT_SPEED, DOT_SPEED),
       vy: random(-DOT_SPEED, DOT_SPEED),
       depth: random(0.5, 1.5),
     }));
-
-    // Recreate dots on parent resize
-    const handleResize = () => {
-      width = parentSize.current.width;
-      height = parentSize.current.height;
-      canvas.width = width;
-      canvas.height = height;
-      // Optionally, reposition dots to fit new size
-      dots = Array.from({ length: DOTS }, () => ({
-        x: random(0, width),
-        y: random(0, height),
-        vx: random(-DOT_SPEED, DOT_SPEED),
-        vy: random(-DOT_SPEED, DOT_SPEED),
-        depth: random(0.5, 1.5),
-      }));
-    };
 
     // Listen for mouse events
     const handleMouseMove = (e: MouseEvent) => {

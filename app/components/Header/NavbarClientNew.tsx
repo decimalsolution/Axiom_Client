@@ -6,7 +6,6 @@ import { Menu, X, ChevronDown } from "lucide-react";
 import { usePathname } from "next/navigation";
 import servicespic from "@/public/services/services.jpg";
 import LearnMore from "@/app/components/ui/Learn More/LearnMore";
-import { getLink } from "@/app/services/getLink";
 
 interface Service {
   parentService: {
@@ -50,6 +49,7 @@ const NavbarClient: React.FC<NavbarClientProps> = ({ servicesData, NavbarMenu })
     if (ServicesMenu && ServicesMenuLiRef.current) {
       const rect = ServicesMenuLiRef.current.getBoundingClientRect();
       setMenuPosition({ top: rect.bottom, left: rect.left });
+      console.log(menuPosition);
     }
   }, [ServicesMenu]);
 
