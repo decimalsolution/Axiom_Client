@@ -157,6 +157,12 @@ export default function TechStackSection() {
     }),
   };
 
+  // Combine all icons for mobile view
+  const allIcons: TechIcon[] = [...leftIcons, ...rightIcons];
+  // Decide how many icons per orbit (outer: 7, inner: 5)
+  const outerOrbitIcons = allIcons.slice(0, 7);
+  const innerOrbitIcons = allIcons.slice(7);
+
   return (
     // <div className="container mx-auto px-4 relative md:px-[50px] lg:px-0">
     <section className="pt-12 relative bg-gradient lg:py-24 sm:px-6 h-fit overflow-hidden">
@@ -296,21 +302,21 @@ export default function TechStackSection() {
           {/* Mobile View - Nested Concentric Orbits */}
           <div className="lg:hidden flex flex-col items-center mb-10 gap-10">
             <h4 className="text-lg font-semibold text-white mb-4">Technologies We Use</h4>
-            <div className="relative w-72 h-72 flex items-center justify-center">
+            <div className="relative w-80 h-80 flex items-center justify-center">
               {/* Outer Orbit Border */}
               <div
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[272px] h-[272px] rounded-full border-2 border-blue-300/40"
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] rounded-full border-2 border-blue-300/40"
                 style={{ zIndex: 1 }}
               />
               {/* Outer Orbit */}
               {mounted && (
                 <div className="absolute inset-0 animate-orbit-outer">
-                  {rightIcons.slice(0, 6).map((tech, i, arr) => {
+                  {outerOrbitIcons.map((tech, i, arr) => {
                     const angle = (360 / arr.length) * i;
                     const rad = (angle * Math.PI) / 180;
-                    const r = 136; // outer radius in px
-                    const x = 144 + r * Math.cos(rad) - 32; // center + radius - half icon
-                    const y = 144 + r * Math.sin(rad) - 32;
+                    const r = 160; // outer radius in px
+                    const x = 160 + r * Math.cos(rad) - 38; // center + radius - half icon
+                    const y = 160 + r * Math.sin(rad) - 38;
                     return (
                       <div
                         key={tech.alt}
@@ -318,8 +324,8 @@ export default function TechStackSection() {
                           position: "absolute",
                           left: x,
                           top: y,
-                          width: 64,
-                          height: 64,
+                          width: 76,
+                          height: 76,
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
@@ -328,10 +334,10 @@ export default function TechStackSection() {
                       >
                         <span className="absolute inset-0 rounded-full  blur-[2px] opacity-40 animate-gradient-spin"></span>
                         <div
-                          className="relative bg-white border border-blue-100 rounded-full p-3 shadow-md w-14 h-14 flex items-center justify-center icon-glow transition-all duration-300"
+                          className="relative bg-white border border-blue-100 rounded-full p-4 shadow-md w-16 h-16 flex items-center justify-center icon-glow transition-all duration-300"
                           style={{ zIndex: 10 }}
                         >
-                          <Image src={tech.icon} alt={tech.alt} width={40} height={40} className="object-contain" />
+                          <Image src={tech.icon} alt={tech.alt} width={48} height={48} className="object-contain" />
                         </div>
                       </div>
                     );
@@ -340,18 +346,18 @@ export default function TechStackSection() {
               )}
               {/* Inner Orbit Border */}
               <div
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[152px] h-[152px] rounded-full border-2 border-cyan-300/40"
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[190px] h-[190px] rounded-full border-2 border-cyan-300/40"
                 style={{ zIndex: 1 }}
               />
               {/* Inner Orbit */}
               {mounted && (
                 <div className="absolute inset-0 animate-orbit-inner">
-                  {leftIcons.slice(0, 3).map((tech, i, arr) => {
+                  {innerOrbitIcons.map((tech, i, arr) => {
                     const angle = (360 / arr.length) * i;
                     const rad = (angle * Math.PI) / 180;
-                    const r = 76; // inner radius in px
-                    const x = 144 + r * Math.cos(rad) - 26; // center + radius - half icon
-                    const y = 144 + r * Math.sin(rad) - 26;
+                    const r = 95; // inner radius in px
+                    const x = 160 + r * Math.cos(rad) - 31; // center + radius - half icon
+                    const y = 160 + r * Math.sin(rad) - 31;
                     return (
                       <div
                         key={tech.alt}
@@ -359,8 +365,8 @@ export default function TechStackSection() {
                           position: "absolute",
                           left: x,
                           top: y,
-                          width: 52,
-                          height: 52,
+                          width: 62,
+                          height: 62,
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
@@ -369,10 +375,10 @@ export default function TechStackSection() {
                       >
                         <span className="absolute inset-0 rounded-full blur-[2px] opacity-40 animate-gradient-spin"></span>
                         <div
-                          className="relative bg-white border border-blue-100 rounded-full p-2.5 shadow-md w-10 h-10 flex items-center justify-center icon-glow transition-all duration-300"
+                          className="relative bg-white border border-blue-100 rounded-full p-3 shadow-md w-12 h-12 flex items-center justify-center icon-glow transition-all duration-300"
                           style={{ zIndex: 10 }}
                         >
-                          <Image src={tech.icon} alt={tech.alt} width={28} height={28} className="object-contain" />
+                          <Image src={tech.icon} alt={tech.alt} width={36} height={36} className="object-contain" />
                         </div>
                       </div>
                     );
