@@ -42,7 +42,7 @@ export default function TechStackSection() {
     },
     {
       icon: flutterIcon,
-      alt: "Laravel",
+      alt: "Flutter",
       position: { top: "32%", left: "8%" },
       size: "64px",
     },
@@ -54,7 +54,7 @@ export default function TechStackSection() {
     },
     {
       icon: expressIcon,
-      alt: "Vue",
+      alt: "Express.js",
       position: { top: "68%", left: "12%" },
       size: "64px",
     },
