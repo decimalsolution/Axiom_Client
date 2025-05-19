@@ -3,7 +3,12 @@ import { Faq } from "../services/[slug]/FAQs";
 import FAQList from "../components/FAQList";
 
 async function getFaqs(): Promise<Faq[]> {
-  const res = await fetch(`${backendUrl}/api/v1/web/faq`, { cache: "no-store" });
+  const res = await fetch(`${backendUrl}/api/v1/web/faq`, {
+    cache: "no-store",
+    next: {
+      revalidate: 0,
+    },
+  });
   if (!res.ok) throw new Error("Failed to fetch FAQs");
   const data = await res.json();
   return data.data;

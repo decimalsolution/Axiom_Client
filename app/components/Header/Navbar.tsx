@@ -16,7 +16,12 @@ interface Service {
 
 async function fetchServicesData(): Promise<Service[]> {
   try {
-    const res = await fetch(`${backendUrl}/api/v1/web/services/all`, { cache: "no-store" });
+    const res = await fetch(`${backendUrl}/api/v1/web/services/all`, {
+      cache: "no-store",
+      next: {
+        revalidate: 0,
+      },
+    });
     const json = await res.json();
     return json.data;
   } catch {

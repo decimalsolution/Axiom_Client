@@ -16,6 +16,9 @@ const fetchTestimonials = async (): Promise<Testimonial[]> => {
   try {
     const response = await fetch(`${backendUrl}/api/v1/web/testimonial`, {
       cache: "no-store",
+      next: {
+        revalidate: 0,
+      },
     });
     if (!response.ok) throw new Error("Failed to fetch testimonials");
     const data = await response.json();

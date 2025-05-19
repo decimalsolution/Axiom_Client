@@ -27,6 +27,9 @@ export default async function Page() {
   try {
     const res = await fetch(`${backendUrl}/api/v1/web/projects`, {
       cache: "no-store",
+      next: {
+        revalidate: 0,
+      },
     });
 
     if (!res.ok) throw new Error("Failed to fetch");
