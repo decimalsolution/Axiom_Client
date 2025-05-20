@@ -27,9 +27,8 @@ interface SocialMedia {
 async function fetchServicesData(): Promise<Service[]> {
   try {
     const res = await fetch(`${backendUrl}/api/v1/web/services/all`, {
-      cache: "no-store",
       next: {
-        revalidate: 0,
+        revalidate: 60,
       },
     });
     const json = await res.json();
@@ -42,9 +41,8 @@ async function fetchServicesData(): Promise<Service[]> {
 async function fetchSocialMedia(): Promise<SocialMedia> {
   try {
     const res = await fetch(`${backendUrl}/api/v1/web/aboutus`, {
-      cache: "no-store",
       next: {
-        revalidate: 0,
+        revalidate: 60,
       },
     });
     const json = await res.json();

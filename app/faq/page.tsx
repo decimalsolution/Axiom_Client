@@ -6,7 +6,7 @@ async function getFaqs(): Promise<Faq[]> {
   const res = await fetch(`${backendUrl}/api/v1/web/faq`, {
     cache: "no-store",
     next: {
-      revalidate: 0,
+      revalidate: 60,
     },
   });
   if (!res.ok) throw new Error("Failed to fetch FAQs");

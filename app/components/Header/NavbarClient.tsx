@@ -27,7 +27,7 @@ interface NavbarClientProps {
   NavbarMenu: NavbarMenuItem[];
 }
 
-const NavbarClient: React.FC<NavbarClientProps> = ({ servicesData, NavbarMenu }) => {
+const NavbarClient: React.FC<NavbarClientProps> = ({ servicesData = [], NavbarMenu }) => {
   const navRef = useRef<HTMLDivElement>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [ServicesMenu, setServicesMenu] = useState<boolean>(false);

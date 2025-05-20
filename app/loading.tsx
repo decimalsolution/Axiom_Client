@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export default function Loading() {
   return (
-    <div className="min-h-screen flex items-center justify-center relative overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center relative overflow-hidden bg-black">
       {/* Background Image */}
       <Image src="/about/cover.png" alt="Loading Background" fill className="object-cover z-0" priority />
       {/* Overlay */}
