@@ -15,12 +15,14 @@ interface Testimonial {
 const fetchTestimonials = async (): Promise<Testimonial[]> => {
   try {
     const response = await fetch(`${backendUrl}/api/v1/web/testimonial`, {
-      cache: "no-store",
       next: {
-        revalidate: 0,
+        revalidate: 60,
       },
     });
-    if (!response.ok) throw new Error("Failed to fetch testimonials");
+    if (!response.ok) {
+      console.log(response);
+      throw new Error("Failed to fetch testimonials");
+    }
     const data = await response.json();
     return data.data;
   } catch (error) {
@@ -32,7 +34,7 @@ const fetchTestimonials = async (): Promise<Testimonial[]> => {
 const TestimonialSection = async () => {
   const testimonials = await fetchTestimonials();
 
-  if (!testimonials || testimonials.length === 0) {
+  if (!testimonials) {
     return (
       <div className="text-center text-gray-500 text-xl py-10">
         <Loading />

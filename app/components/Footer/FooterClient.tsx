@@ -38,7 +38,7 @@ interface FooterClientProps {
   logo: StaticImageData;
 }
 
-const FooterClient: React.FC<FooterClientProps> = ({ servicesData, socialMedia, NavbarMenu, logo }) => {
+const FooterClient: React.FC<FooterClientProps> = ({ servicesData = [], socialMedia, NavbarMenu, logo }) => {
   const [showButton, setShowButton] = useState(false);
 
   useEffect(() => {

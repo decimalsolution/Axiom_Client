@@ -29,7 +29,7 @@ interface NavbarClientProps {
   NavbarMenu: NavbarMenuItem[];
 }
 
-const NavbarClient: React.FC<NavbarClientProps> = ({ servicesData, NavbarMenu }) => {
+const NavbarClient: React.FC<NavbarClientProps> = ({ servicesData = [], NavbarMenu }) => {
   const navRef = useRef<HTMLDivElement>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [ServicesMenu, setServicesMenu] = useState<boolean>(false);
@@ -48,8 +48,11 @@ const NavbarClient: React.FC<NavbarClientProps> = ({ servicesData, NavbarMenu })
   useEffect(() => {
     if (ServicesMenu && ServicesMenuLiRef.current) {
       const rect = ServicesMenuLiRef.current.getBoundingClientRect();
-      setMenuPosition({ top: rect.bottom, left: rect.left });
-      console.log(menuPosition);
+      setMenuPosition({
+        ...menuPosition,
+        top: rect.bottom,
+        left: rect.left,
+      });
     }
   }, [ServicesMenu]);
 
@@ -80,17 +83,35 @@ const NavbarClient: React.FC<NavbarClientProps> = ({ servicesData, NavbarMenu })
     setOpenSubMenuIndex(openSubMenuIndex === index ? null : index);
   };
 
-  // Add state for open parent index in the desktop dropdown
-  const [openParentIndex, setOpenParentIndex] = useState<number | null>(null);
+  // Replace:
+  // const [openParentIndex, setOpenParentIndex] = useState<number | null>(null);
+  //
+  // With:
+  const [openParentIndexes, setOpenParentIndexes] = useState<boolean[]>(() => servicesData.map(() => true));
 
+  // Update openParentIndexes if servicesData changes (e.g., on first load)
+  useEffect(() => {
+    setOpenParentIndexes((prev) => {
+      if (prev.length !== servicesData.length) {
+        return servicesData.map(() => true);
+      }
+      return prev;
+    });
+  }, [servicesData.length]);
+
+  // Replace handleParentClick:
   const handleParentClick = (index: number) => {
-    setOpenParentIndex(openParentIndex === index ? null : index);
+    setOpenParentIndexes((prev) => {
+      const updated = [...prev];
+      updated[index] = !updated[index];
+      return updated;
+    });
   };
 
   return (
     <>
       {/* Desktop Navbar */}
-      <nav className="absolute top-0 left-0 right-0 bg-transparent text-white z-10">
+      <nav className="absolute z-50 top-0 left-0 right-0 bg-transparent text-white">
         <div className="flex items-center justify-between container px-5 mx-auto h-20">
           <Link href="/" className="text-2xl font-bold">
             <Image
@@ -264,9 +285,7 @@ const NavbarClient: React.FC<NavbarClientProps> = ({ servicesData, NavbarMenu })
                     <button
                       type="button"
                       aria-label={
-                        openParentIndex === index
-                          ? `Collapse ${parentService?.title}`
-                          : `Expand ${parentService?.title}`
+                        openParentIndexes[index] ? `Collapse ${parentService?.title}` : `Expand ${parentService?.title}`
                       }
                       onClick={(e) => {
                         e.preventDefault();
@@ -277,7 +296,7 @@ const NavbarClient: React.FC<NavbarClientProps> = ({ servicesData, NavbarMenu })
                     >
                       <ChevronDown
                         className={`w-4 h-4 transition-transform duration-300 ${
-                          openParentIndex === index ? "rotate-180" : ""
+                          openParentIndexes[index] ? "rotate-180" : ""
                         }`}
                       />
                     </button>
@@ -287,7 +306,7 @@ const NavbarClient: React.FC<NavbarClientProps> = ({ servicesData, NavbarMenu })
                 {childServices && childServices.length > 0 && (
                   <ul
                     className={`space-y-2 transition-all duration-300 overflow-hidden ${
-                      openParentIndex === index ? "max-h-96 opacity-100 visible" : "max-h-0 opacity-0 invisible"
+                      openParentIndexes[index] ? "max-h-96 opacity-100 visible" : "max-h-0 opacity-0 invisible"
                     }`}
                   >
                     {childServices.map((child) => (

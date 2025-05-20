@@ -26,9 +26,8 @@ export default async function Page() {
 
   try {
     const res = await fetch(`${backendUrl}/api/v1/web/projects`, {
-      cache: "no-store",
       next: {
-        revalidate: 0,
+        revalidate: 60,
       },
     });
 
