@@ -30,6 +30,7 @@ interface Webdata {
   subTitle: string;
   description: string;
   aboutSlogan: string;
+  aboutSloganPartTwo?: string;
   aboutTitle: string;
   aboutDescription: string;
   serviceIcon: string;
@@ -104,7 +105,10 @@ export default function SpecificServiceClient({
         <div className="grid md:grid-cols-2 py-20 gap-y-5 text-center md:text-start">
           <div className="left mb-5">
             <h3 className="mb-[50px] text-black text-2xl md:text-3xl !leading-tight font-semibold lg:max-w-lg">
-              {data.aboutSlogan}
+              {data.aboutSlogan} <br />
+              {data.aboutSloganPartTwo && data.aboutSloganPartTwo.length > 0 && (
+                <span className="text-3xl md:text-4xl font-bold">{data.aboutSloganPartTwo}</span>
+              )}
               {/* <span className="text-3xl md:text-4xl font-bold">{data.title.toUpperCase()} Together</span> */}
             </h3>
             <Link
