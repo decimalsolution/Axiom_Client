@@ -104,8 +104,8 @@ export default function SpecificServiceClient({
         <div className="grid md:grid-cols-2 py-20 gap-y-5 text-center md:text-start">
           <div className="left mb-5">
             <h3 className="mb-[50px] text-black text-2xl md:text-3xl !leading-tight font-semibold lg:max-w-lg">
-              {data.aboutSlogan} <br />
-              <span className="text-3xl md:text-4xl font-bold">{data.title.toUpperCase()} Together</span>
+              {data.aboutSlogan}
+              {/* <span className="text-3xl md:text-4xl font-bold">{data.title.toUpperCase()} Together</span> */}
             </h3>
             <Link
               href="#"
@@ -169,22 +169,43 @@ export default function SpecificServiceClient({
             goals, designed to scale, and built to foster innovation.
           </p>
           <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
-            {advantagesData.map((benefit) => (
-              <div
-                key={benefit._id || benefit.title}
-                className="px-5 py-6 md:p-6 bg-white rounded-[20px] border border-[#E7EAF2] hover:shadow-2xl duration-200 transition-shadow"
-              >
-                <div className="flex gap-4 flex-col justify-center lg:justify-start lg:items-start items-center text-center lg:text-start">
-                  <div className="flex-shrink-0 w-[70px] h-[70px] relative">
-                    <Image src={benefit.image} alt={benefit.title} fill className="object-contain" />
+            {advantagesData.map((benefit, idx) => {
+              const isOdd = advantagesData.length % 2 === 1;
+              const isLast = idx === advantagesData.length - 1;
+              if (isOdd && isLast) {
+                return (
+                  <div key={benefit._id || benefit.title} className="md:col-span-2 flex justify-center">
+                    <div className="px-5 py-6 md:p-6 bg-white rounded-[20px] border border-[#E7EAF2] hover:shadow-2xl duration-200 transition-shadow w-full md:w-1/2">
+                      <div className="flex gap-4 flex-col justify-center lg:justify-start lg:items-start items-center text-center lg:text-start">
+                        <div className="flex-shrink-0 w-[70px] h-[70px] relative">
+                          <Image src={benefit.image} alt={benefit.title} fill className="object-contain" />
+                        </div>
+                        <div>
+                          <h3 className="text-2xl text-[#1C2539] font-semibold mb-5">{benefit.title}</h3>
+                          <p className="text-[#304874] text-lg">{benefit.description}</p>
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="text-2xl text-[#1C2539] font-semibold mb-5">{benefit.title}</h3>
-                    <p className="text-[#304874] text-lg">{benefit.description}</p>
+                );
+              }
+              return (
+                <div
+                  key={benefit._id || benefit.title}
+                  className="px-5 py-6 md:p-6 bg-white rounded-[20px] border border-[#E7EAF2] hover:shadow-2xl duration-200 transition-shadow"
+                >
+                  <div className="flex gap-4 flex-col justify-center lg:justify-start lg:items-start items-center text-center lg:text-start">
+                    <div className="flex-shrink-0 w-[70px] h-[70px] relative">
+                      <Image src={benefit.image} alt={benefit.title} fill className="object-contain" />
+                    </div>
+                    <div>
+                      <h3 className="text-2xl text-[#1C2539] font-semibold mb-5">{benefit.title}</h3>
+                      <p className="text-[#304874] text-lg">{benefit.description}</p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
