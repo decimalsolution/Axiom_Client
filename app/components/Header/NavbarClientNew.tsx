@@ -242,7 +242,7 @@ const NavbarClient: React.FC<NavbarClientProps> = ({ servicesData = [], NavbarMe
         ref={ServicesMenuRef}
         onMouseEnter={() => setServicesMenu(true)}
         onMouseLeave={() => setServicesMenu(false)}
-        className={`absolute top-20 left-0 right-0 bg-white overflow-hidden transition-all duration-300 ease-in-out z-20 ${
+        className={`absolute top-20 left-0 right-0 bg-white overflow-hidden transition-all duration-300 ease-in-out z-20 border border-gray-200 shadow-xl ${
           ServicesMenu ? "max-h-screen opacity-100 visible" : "max-h-0 opacity-0 invisible"
         }`}
       >
