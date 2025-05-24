@@ -190,28 +190,30 @@ export default function ProjectGrid({ projects }: { projects: Projects[] }) {
           {/* Main Content Area */}
           <div className="flex w-[90vw] h-[80vh] gap-6">
             {/* Image Area */}
-            <div
-              className="relative overflow-hidden w-full h-full flex items-center justify-center"
-              onMouseDown={handleMouseDown}
-              onMouseMove={handleMouseMove}
-              onWheel={handleWheel}
-              ref={imageRef}
-              style={{ cursor: zoomLevel > 1 ? (isDragging ? "grabbing" : "grab") : "default" }}
-            >
+            {/* Image Area */}
+            <div className="w-1/2 h-full flex items-center justify-center overflow-auto">
               <div
-                style={{
-                  transform: `scale(${zoomLevel}) translate(${position.x}px, ${position.y}px)`,
-                  transition: isDragging ? "none" : "transform 0.2s ease",
-                }}
+                className="relative flex items-start justify-center"
+                onMouseDown={handleMouseDown}
+                onMouseMove={handleMouseMove}
+                onWheel={handleWheel}
+                ref={imageRef}
+                style={{ cursor: zoomLevel > 1 ? (isDragging ? "grabbing" : "grab") : "default" }}
               >
-                <Image
-                  src={filtered[activeIndex].coverImage}
-                  alt={filtered[activeIndex].title}
-                  width={1000}
-                  height={800}
-                  className="max-w-[90vw] max-h-[80vh] object-contain"
-
-                />
+                <div
+                  style={{
+                    transform: `scale(${zoomLevel}) translate(${position.x}px, ${position.y}px)`,
+                    transition: isDragging ? "none" : "transform 0.2s ease",
+                  }}
+                >
+                  <Image
+                    src={filtered[activeIndex].coverImage}
+                    alt={filtered[activeIndex].title}
+                    width={1000}
+                    height={800}
+                    className="max-w-[90vw] max-h-[80vh] object-contain"
+                  />
+                </div>
               </div>
             </div>
 
