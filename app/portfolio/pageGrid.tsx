@@ -218,14 +218,20 @@ export default function ProjectGrid({ projects }: { projects: Projects[] }) {
             </div>
 
             {/* Details Area */}
+            <div className="flex-1 flex items-center justify-center p-6">
+              <div className="bg-gradient-to-br from-purple-900 via-indigo-900 to-blue-900/90 rounded-xl p-8 max-h-full overflow-y-auto w-full space-y-6 text-white shadow-lg backdrop-blur-md">
+                <h1 className="text-7xl font-extrabold text-center bg-gradient-to-r from-purple-400 via-blue-500 to-red-500 bg-clip-text text-transparent border-b border-white/20 pb-2">
+                  {filtered[activeIndex].title}
+                </h1>
 
-            <div className="flex-1 flex items-center justify-center rounded p-6">
-              <div className="text-white max-h-full overflow-y-auto space-y-4 text-lg leading-relaxed">
-                <h1 className="text-4xl font-bold">{filtered[activeIndex].title}</h1>
-                <p className="text-2xl content-center">{filtered[activeIndex].shortDescription}</p>
-                <p>{filtered[activeIndex].description}</p>
-                <p>
-                  <strong>Link:</strong>{" "}
+                <p className="text-2xl text-center text-gray-200">{filtered[activeIndex].shortDescription}</p>
+
+                <p className="text-base text-gray-300 leading-relaxed whitespace-pre-line">
+                  {filtered[activeIndex].description}
+                </p>
+
+                <div className="text-base text-gray-300">
+                  <strong className="text-white">Link:</strong>{" "}
                   <a
                     href={filtered[activeIndex].link}
                     target="_blank"
@@ -234,7 +240,7 @@ export default function ProjectGrid({ projects }: { projects: Projects[] }) {
                   >
                     {filtered[activeIndex].link}
                   </a>
-                </p>
+                </div>
               </div>
             </div>
           </div>
