@@ -127,27 +127,63 @@ export default function SpecificServiceClient({ data, error, children }: Specifi
           </div>
 
           <div className="grid md:grid-cols-2 gap-[30px]">
-            {data.childServices?.map((service) => (
-              <div
-                key={service._id}
-                className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow text-center lg:text-start"
-              >
-                <div className="mb-[30px] flex justify-center items-center lg:justify-start lg:items-start">
-                  <div className="relative w-20 h-20">
-                    <Image src={service.serviceIcon} alt={service.serviceTitle} fill className="object-contain" />
+            {data.childServices?.map((service, idx, arr) => {
+              const isOdd = arr.length % 2 === 1;
+              const isLast = idx === arr.length - 1;
+
+              if (isOdd && isLast) {
+                // Center last odd item by spanning two columns and using flexbox
+                return (
+                  <div key={service._id} className="md:col-span-2 flex justify-center">
+                    <div className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow text-center lg:text-start w-full max-w-[700px]">
+                      <div className="mb-[30px] flex justify-center items-center lg:justify-start lg:items-start">
+                        <div className="relative w-20 h-20">
+                          <Image src={service.serviceIcon} alt={service.serviceTitle} fill className="object-contain" />
+                        </div>
+                      </div>
+                      <h3 className="text-2xl md:text-[32px] font-semibold mb-[20px] text-black">
+                        {service.serviceTitle}
+                      </h3>
+                      <p className="text-lg mb-[40px] text-[#454545]">{service.serviceDescription}</p>
+                      <Link
+                        href="#"
+                        className="inline-flex items-center text-blue-500 hover:text-blue-600 transition-colors"
+                      >
+                        Read More
+                        <ArrowRight className="ml-2 w-4 h-4" />
+                      </Link>
+                    </div>
                   </div>
+                );
+              }
+
+              // Normal cards without changes
+              return (
+                <div
+                  key={service._id}
+                  className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow text-center lg:text-start"
+                >
+                  <div className="mb-[30px] flex justify-center items-center lg:justify-start lg:items-start">
+                    <div className="relative w-20 h-20">
+                      <Image src={service.serviceIcon} alt={service.serviceTitle} fill className="object-contain" />
+                    </div>
+                  </div>
+                  <h3 className="text-2xl md:text-[32px] font-semibold mb-[20px] text-black">{service.serviceTitle}</h3>
+                  <p className="text-lg mb-[40px] text-[#454545]">{service.serviceDescription}</p>
+                  <Link
+                    href="#"
+                    className="inline-flex items-center text-blue-500 hover:text-blue-600 transition-colors"
+                  >
+                    Read More
+                    <ArrowRight className="ml-2 w-4 h-4" />
+                  </Link>
                 </div>
-                <h3 className="text-2xl md:text-[32px] font-semibold mb-[20px] text-black">{service.serviceTitle}</h3>
-                <p className="text-lg mb-[40px] text-[#454545]">{service.serviceDescription}</p>
-                <Link href="#" className="inline-flex items-center text-blue-500 hover:text-blue-600 transition-colors">
-                  Read More
-                  <ArrowRight className="ml-2 w-4 h-4" />
-                </Link>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
+
       <HeroSection />
       <section className="py-16 lg:py-[100px] px-4">
         <div className="custom-container mx-auto">
