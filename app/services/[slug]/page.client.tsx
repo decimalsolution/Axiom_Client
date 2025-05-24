@@ -2,11 +2,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import Cover from "@/app/components/ui/Cover";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useRouter } from "next/navigation";
 import TechStackSection from "@/app/components/LandingPage/Hero/TechStackSection";
 import HeroSection from "@/app/components/LandingPage/Hero/FutureContact";
+import ServicesCover from "@/app/components/ui/ServicesCover";
 
 interface Service {
   _id: string;
@@ -78,7 +78,7 @@ export default function SpecificServiceClient({ data, error, children }: Specifi
 
   return (
     <>
-      <Cover
+      <ServicesCover
         coverImage="/about/cover.png"
         title={data.title}
         subTitle={data.subTitle}
