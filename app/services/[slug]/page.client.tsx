@@ -14,9 +14,19 @@ interface Service {
   serviceTitle: string;
   serviceDescription: string;
 }
+interface ServiceAdvantage {
+  image: string;
+  title: string;
+  description: string;
+}
 
-interface Faq {
-  _id: string;
+interface ServiceStep {
+  stepNo: number;
+  title: string;
+  description: string;
+}
+
+interface ServiceFaq {
   question: string;
   answer: string;
 }
@@ -39,46 +49,17 @@ interface Webdata {
   isParent?: boolean;
   parentService?: string;
   childServices?: Service[];
-  serviceSpecificAdvantages?: string[];
-  serviceSpecificSteps?: string[];
-  serviceSpecificFaqs?: string[];
+  serviceSpecificAdvantages?: ServiceAdvantage[];
+  serviceSpecificSteps?: ServiceStep[];
+  serviceSpecificFaqs?: ServiceFaq[];
 }
-
-// interface AxiomAdvantageData {
-//   _id?: string;
-//   blocked?: boolean;
-//   image: string;
-//   title: string;
-//   description: string;
-//   createdAt?: string;
-//   updatedAt?: string;
-//   __v?: number;
-// }
-
-// interface ProcessStep {
-//   stepNo: number;
-//   title: string;
-//   description: string;
-//   _id: string;
-// }
-
 interface SpecificServiceClientProps {
   data: Webdata;
-  // advantagesData: AxiomAdvantageData[];
-  // processSteps?: ProcessStep[];
-  // faqs?: Faq[];
   error?: string;
   children?: React.ReactNode;
 }
 
-export default function SpecificServiceClient({
-  data,
-  // advantagesData,
-  // processSteps,
-  // faqs,
-  error,
-  children,
-}: SpecificServiceClientProps) {
+export default function SpecificServiceClient({ data, error, children }: SpecificServiceClientProps) {
   const router = useRouter();
 
   if (error) {
