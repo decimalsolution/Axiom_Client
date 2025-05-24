@@ -33,11 +33,11 @@ export default function ProjectGrid({ projects }: { projects: Projects[] }) {
   const handleCategoryClick = (category: string) => setSelectedCategory(category);
 
   const handleZoomIn = () => {
-    setZoomLevel(prev => Math.min(prev + 0.5, 3));
+    setZoomLevel((prev) => Math.min(prev + 0.5, 3));
   };
 
   const handleZoomOut = () => {
-    setZoomLevel(prev => Math.max(prev - 0.5, 1));
+    setZoomLevel((prev) => Math.max(prev - 0.5, 1));
   };
 
   const handleResetZoom = () => {
@@ -54,7 +54,7 @@ export default function ProjectGrid({ projects }: { projects: Projects[] }) {
 
   const handleMouseMove = (e: React.MouseEvent) => {
     if (!isDragging) return;
-    
+
     const x = e.clientX - startPos.x;
     const y = e.clientY - startPos.y;
     setPosition({ x, y });
@@ -68,7 +68,7 @@ export default function ProjectGrid({ projects }: { projects: Projects[] }) {
     if (e.ctrlKey) {
       e.preventDefault();
       const delta = e.deltaY > 0 ? -0.1 : 0.1;
-      setZoomLevel(prev => Math.min(Math.max(prev + delta, 1), 3));
+      setZoomLevel((prev) => Math.min(Math.max(prev + delta, 1), 3));
     }
   };
 
@@ -136,13 +136,13 @@ export default function ProjectGrid({ projects }: { projects: Projects[] }) {
 
       {/* Modal View */}
       {isModalOpen && activeIndex !== null && (
-        <div 
+        <div
           className="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50"
           onMouseUp={handleMouseUp}
           onMouseLeave={handleMouseUp}
         >
           {/* Close Button */}
-          <button 
+          <button
             className="absolute top-4 right-4 text-white text-3xl z-50 bg-black/50 rounded-full w-10 h-10 flex items-center justify-center"
             onClick={() => setIsModalOpen(false)}
           >
@@ -151,21 +151,21 @@ export default function ProjectGrid({ projects }: { projects: Projects[] }) {
 
           {/* Zoom Controls */}
           <div className="absolute top-4 left-4 flex space-x-2 z-50">
-            <button 
+            <button
               className="bg-black/50 text-white rounded-full w-10 h-10 flex items-center justify-center"
               onClick={handleZoomIn}
               disabled={zoomLevel >= 3}
             >
               +
             </button>
-            <button 
+            <button
               className="bg-black/50 text-white rounded-full w-10 h-10 flex items-center justify-center"
               onClick={handleZoomOut}
               disabled={zoomLevel <= 1}
             >
               -
             </button>
-            <button 
+            <button
               className="bg-black/50 text-white rounded-full px-3 h-10 flex items-center justify-center text-sm"
               onClick={handleResetZoom}
               disabled={zoomLevel === 1}
@@ -187,29 +187,53 @@ export default function ProjectGrid({ projects }: { projects: Projects[] }) {
             &#8592;
           </button>
 
-          {/* Image Container */}
-          <div 
-            className="relative overflow-hidden w-full h-full flex items-center justify-center"
-            onMouseDown={handleMouseDown}
-            onMouseMove={handleMouseMove}
-            onWheel={handleWheel}
-            ref={imageRef}
-            style={{ cursor: zoomLevel > 1 ? (isDragging ? 'grabbing' : 'grab') : 'default' }}
-          >
+          {/* Main Content Area */}
+          <div className="flex w-[90vw] h-[80vh] gap-6">
+            {/* Image Area */}
             <div
-              style={{
-                transform: `scale(${zoomLevel}) translate(${position.x}px, ${position.y}px)`,
-                transition: isDragging ? 'none' : 'transform 0.2s ease',
-              }}
+              className="relative overflow-hidden w-full h-full flex items-center justify-center"
+              onMouseDown={handleMouseDown}
+              onMouseMove={handleMouseMove}
+              onWheel={handleWheel}
+              ref={imageRef}
+              style={{ cursor: zoomLevel > 1 ? (isDragging ? "grabbing" : "grab") : "default" }}
             >
-              <Image
-                src={filtered[activeIndex].coverImage}
-                alt={filtered[activeIndex].title}
-                width={1000}
-                height={800}
-                className="max-w-[90vw] max-h-[80vh] object-contain"
-                sizes="90vw"
-              />
+              <div
+                style={{
+                  transform: `scale(${zoomLevel}) translate(${position.x}px, ${position.y}px)`,
+                  transition: isDragging ? "none" : "transform 0.2s ease",
+                }}
+              >
+                <Image
+                  src={filtered[activeIndex].coverImage}
+                  alt={filtered[activeIndex].title}
+                  width={1000}
+                  height={800}
+                  className="max-w-[90vw] max-h-[80vh] object-contain"
+
+                />
+              </div>
+            </div>
+
+            {/* Details Area */}
+
+            <div className="flex-1 flex items-center justify-center rounded p-6">
+              <div className="text-white max-h-full overflow-y-auto space-y-4 text-lg leading-relaxed">
+                <h1 className="text-4xl font-bold">{filtered[activeIndex].title}</h1>
+                <p className="text-2xl content-center">{filtered[activeIndex].shortDescription}</p>
+                <p>{filtered[activeIndex].description}</p>
+                <p>
+                  <strong>Link:</strong>{" "}
+                  <a
+                    href={filtered[activeIndex].link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-400 underline break-words"
+                  >
+                    {filtered[activeIndex].link}
+                  </a>
+                </p>
+              </div>
             </div>
           </div>
 
@@ -225,12 +249,6 @@ export default function ProjectGrid({ projects }: { projects: Projects[] }) {
           >
             &#8594;
           </button>
-
-          {/* Project Info */}
-          <div className="absolute bottom-4 left-0 right-0 text-center text-white bg-black/50 p-2">
-            <h3 className="text-xl font-bold">{filtered[activeIndex].title}</h3>
-            <p className="text-sm">{filtered[activeIndex].shortDescription}</p>
-          </div>
         </div>
       )}
     </>
