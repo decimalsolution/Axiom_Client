@@ -148,7 +148,7 @@ export default function Page({ services }: PageProps) {
               </p>
 
               <Link
-                href="/insights"
+                href="/blogs"
                 className="bg-[var(--Blue-Color)] text-lg text-white font-medium py-3 px-6 rounded-md hover:bg-white hover:text-black hover:border-red-500 transition-colors duration-300"
               >
                 Load More

@@ -39,7 +39,7 @@ const NavbarClient: React.FC<NavbarClientProps> = ({ servicesData = [], NavbarMe
   const pathname = usePathname();
 
   // Define allowed routes, including the '/services' base route
-  const allowedRoutes = ["/about", "/careers", "/insights", "/portfolio", "/", "/contact", "/"];
+  const allowedRoutes = ["/about", "/careers", "/blogs", "/portfolio", "/", "/contact", "/"];
 
   // Check if the current route is allowed or starts with '/services'
   const Light = allowedRoutes.includes(pathname) || pathname.startsWith("/services");

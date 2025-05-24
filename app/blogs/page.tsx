@@ -1,5 +1,5 @@
 import { backendUrl } from "../constants/constants";
-import BlogPosts from "../insights/BlogPost";
+import BlogPosts from "../blogs/BlogPost";
 import Loading from "../loading";
 import Cover from "../components/ui/Cover";
 
@@ -51,7 +51,7 @@ export default async function Page() {
       {/* Hero Section */}
       <Cover
         coverImage="/about/cover.png"
-        title="Insights"
+        title="Blogs"
         subTitle="Updates, Insights and Tips"
         shortDescription="Stay ahead with Axiom as we bring you the latest updates, insightful perspectives, and practical tips."
       />
