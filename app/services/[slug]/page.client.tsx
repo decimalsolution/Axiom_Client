@@ -2,11 +2,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import Cover from "@/app/components/ui/Cover";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useRouter } from "next/navigation";
 import TechStackSection from "@/app/components/LandingPage/Hero/TechStackSection";
 import HeroSection from "@/app/components/LandingPage/Hero/FutureContact";
+import ServicesCover from "@/app/components/ui/ServicesCover";
 
 interface Service {
   _id: string;
@@ -14,9 +14,19 @@ interface Service {
   serviceTitle: string;
   serviceDescription: string;
 }
+interface ServiceAdvantage {
+  image: string;
+  title: string;
+  description: string;
+}
 
-interface Faq {
-  _id: string;
+interface ServiceStep {
+  stepNo: number;
+  title: string;
+  description: string;
+}
+
+interface ServiceFaq {
   question: string;
   answer: string;
 }
@@ -39,43 +49,17 @@ interface Webdata {
   isParent?: boolean;
   parentService?: string;
   childServices?: Service[];
+  serviceSpecificAdvantages?: ServiceAdvantage[];
+  serviceSpecificSteps?: ServiceStep[];
+  serviceSpecificFaqs?: ServiceFaq[];
 }
-
-interface AxiomAdvantageData {
-  _id?: string;
-  blocked?: boolean;
-  image: string;
-  title: string;
-  description: string;
-  createdAt?: string;
-  updatedAt?: string;
-  __v?: number;
-}
-
-interface ProcessStep {
-  stepNo: number;
-  title: string;
-  description: string;
-  _id: string;
-}
-
 interface SpecificServiceClientProps {
   data: Webdata;
-  advantagesData: AxiomAdvantageData[];
-  processSteps?: ProcessStep[];
-  faqs?: Faq[];
   error?: string;
   children?: React.ReactNode;
 }
 
-export default function SpecificServiceClient({
-  data,
-  advantagesData,
-  processSteps,
-  faqs,
-  error,
-  children,
-}: SpecificServiceClientProps) {
+export default function SpecificServiceClient({ data, error, children }: SpecificServiceClientProps) {
   const router = useRouter();
 
   if (error) {
@@ -94,7 +78,7 @@ export default function SpecificServiceClient({
 
   return (
     <>
-      <Cover
+      <ServicesCover
         coverImage="/about/cover.png"
         title={data.title}
         subTitle={data.subTitle}
@@ -143,27 +127,63 @@ export default function SpecificServiceClient({
           </div>
 
           <div className="grid md:grid-cols-2 gap-[30px]">
-            {data.childServices?.map((service) => (
-              <div
-                key={service._id}
-                className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow text-center lg:text-start"
-              >
-                <div className="mb-[30px] flex justify-center items-center lg:justify-start lg:items-start">
-                  <div className="relative w-20 h-20">
-                    <Image src={service.serviceIcon} alt={service.serviceTitle} fill className="object-contain" />
+            {data.childServices?.map((service, idx, arr) => {
+              const isOdd = arr.length % 2 === 1;
+              const isLast = idx === arr.length - 1;
+
+              if (isOdd && isLast) {
+                // Center last odd item by spanning two columns and using flexbox
+                return (
+                  <div key={service._id} className="md:col-span-2 flex justify-center">
+                    <div className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow text-center lg:text-start w-full max-w-[700px]">
+                      <div className="mb-[30px] flex justify-center items-center lg:justify-start lg:items-start">
+                        <div className="relative w-20 h-20">
+                          <Image src={service.serviceIcon} alt={service.serviceTitle} fill className="object-contain" />
+                        </div>
+                      </div>
+                      <h3 className="text-2xl md:text-[32px] font-semibold mb-[20px] text-black">
+                        {service.serviceTitle}
+                      </h3>
+                      <p className="text-lg mb-[40px] text-[#454545]">{service.serviceDescription}</p>
+                      <Link
+                        href="#"
+                        className="inline-flex items-center text-blue-500 hover:text-blue-600 transition-colors"
+                      >
+                        Read More
+                        <ArrowRight className="ml-2 w-4 h-4" />
+                      </Link>
+                    </div>
                   </div>
+                );
+              }
+
+              // Normal cards without changes
+              return (
+                <div
+                  key={service._id}
+                  className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow text-center lg:text-start"
+                >
+                  <div className="mb-[30px] flex justify-center items-center lg:justify-start lg:items-start">
+                    <div className="relative w-20 h-20">
+                      <Image src={service.serviceIcon} alt={service.serviceTitle} fill className="object-contain" />
+                    </div>
+                  </div>
+                  <h3 className="text-2xl md:text-[32px] font-semibold mb-[20px] text-black">{service.serviceTitle}</h3>
+                  <p className="text-lg mb-[40px] text-[#454545]">{service.serviceDescription}</p>
+                  <Link
+                    href="#"
+                    className="inline-flex items-center text-blue-500 hover:text-blue-600 transition-colors"
+                  >
+                    Read More
+                    <ArrowRight className="ml-2 w-4 h-4" />
+                  </Link>
                 </div>
-                <h3 className="text-2xl md:text-[32px] font-semibold mb-[20px] text-black">{service.serviceTitle}</h3>
-                <p className="text-lg mb-[40px] text-[#454545]">{service.serviceDescription}</p>
-                <Link href="#" className="inline-flex items-center text-blue-500 hover:text-blue-600 transition-colors">
-                  Read More
-                  <ArrowRight className="ml-2 w-4 h-4" />
-                </Link>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
+
       <HeroSection />
       <section className="py-16 lg:py-[100px] px-4">
         <div className="custom-container mx-auto">
@@ -173,38 +193,40 @@ export default function SpecificServiceClient({
             goals, designed to scale, and built to foster innovation.
           </p>
           <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
-            {advantagesData.map((benefit, idx) => {
-              const isOdd = advantagesData.length % 2 === 1;
-              const isLast = idx === advantagesData.length - 1;
+            {(data.serviceSpecificAdvantages || []).map((adv, idx, arr) => {
+              const isOdd = arr.length % 2 === 1;
+              const isLast = idx === arr.length - 1;
+
               if (isOdd && isLast) {
                 return (
-                  <div key={benefit._id || benefit.title} className="md:col-span-2 flex justify-center">
+                  <div key={idx} className="md:col-span-2 flex justify-center">
                     <div className="px-5 py-6 md:p-6 bg-white rounded-[20px] border border-[#E7EAF2] hover:shadow-2xl duration-200 transition-shadow w-full md:w-1/2">
                       <div className="flex gap-4 flex-col justify-center lg:justify-start lg:items-start items-center text-center lg:text-start">
                         <div className="flex-shrink-0 w-[70px] h-[70px] relative">
-                          <Image src={benefit.image} alt={benefit.title} fill className="object-contain" />
+                          <Image src={adv.image} alt={adv.title} fill className="object-contain" />
                         </div>
                         <div>
-                          <h3 className="text-2xl text-[#1C2539] font-semibold mb-5">{benefit.title}</h3>
-                          <p className="text-[#304874] text-lg">{benefit.description}</p>
+                          <h3 className="text-2xl text-[#1C2539] font-semibold mb-5">{adv.title}</h3>
+                          <p className="text-[#304874] text-lg">{adv.description}</p>
                         </div>
                       </div>
                     </div>
                   </div>
                 );
               }
+
               return (
                 <div
-                  key={benefit._id || benefit.title}
+                  key={idx}
                   className="px-5 py-6 md:p-6 bg-white rounded-[20px] border border-[#E7EAF2] hover:shadow-2xl duration-200 transition-shadow"
                 >
                   <div className="flex gap-4 flex-col justify-center lg:justify-start lg:items-start items-center text-center lg:text-start">
                     <div className="flex-shrink-0 w-[70px] h-[70px] relative">
-                      <Image src={benefit.image} alt={benefit.title} fill className="object-contain" />
+                      <Image src={adv.image} alt={adv.title} fill className="object-contain" />
                     </div>
                     <div>
-                      <h3 className="text-2xl text-[#1C2539] font-semibold mb-5">{benefit.title}</h3>
-                      <p className="text-[#304874] text-lg">{benefit.description}</p>
+                      <h3 className="text-2xl text-[#1C2539] font-semibold mb-5">{adv.title}</h3>
+                      <p className="text-[#304874] text-lg">{adv.description}</p>
                     </div>
                   </div>
                 </div>
@@ -226,9 +248,9 @@ export default function SpecificServiceClient({
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 relative">
-            {processSteps?.map((step) => (
+            {(data.serviceSpecificSteps || []).map((step, idx) => (
               <div
-                key={step._id}
+                key={idx}
                 className="relative z-50 text-center lg:text-start flex flex-col justify-center items-center
                 lg:justify-start lg:items-start"
               >
@@ -241,6 +263,7 @@ export default function SpecificServiceClient({
                 <p className="text-gray-400">{step.description}</p>
               </div>
             ))}
+
             <div className="hidden lg:block absolute border border-[#1D3F6D] w-full top-5"></div>
           </div>
         </div>
@@ -266,9 +289,9 @@ export default function SpecificServiceClient({
           </Link>
         </div>
         <Accordion type="single" collapsible className="w-full space-y-4">
-          {(faqs || []).map((faq, index) => (
+          {(data.serviceSpecificFaqs || []).map((faq, index) => (
             <AccordionItem
-              key={faq._id}
+              key={index}
               value={`item-${index}`}
               className="border rounded-[8px] px-7 hover:border-[#002FF5] hover:shadow-faq-shadow text-start"
             >

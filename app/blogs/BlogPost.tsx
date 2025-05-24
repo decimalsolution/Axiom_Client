@@ -36,9 +36,7 @@ const BlogPosts = ({ post, category }: BlogPostsProps) => {
 
   // Combined filtering for both search query and category
   const filteredPosts = post.filter((p) => {
-    const matchesSearch = p.blogTitle
-      .toLowerCase()
-      .includes(searchQuery.toLowerCase());
+    const matchesSearch = p.blogTitle.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesCategory =
       selectedCategory === "All Categories" ||
       p.blogCategory === selectedCategory ||
@@ -87,9 +85,7 @@ const BlogPosts = ({ post, category }: BlogPostsProps) => {
           >
             <span className="text-gray-700">{selectedCategory}</span>
             <ChevronDown
-              className={`w-5 h-5 text-gray-400 transition-transform ${
-                isDropdownOpen ? "rotate-180" : ""
-              }`}
+              className={`w-5 h-5 text-gray-400 transition-transform ${isDropdownOpen ? "rotate-180" : ""}`}
             />
           </button>
 
@@ -117,22 +113,19 @@ const BlogPosts = ({ post, category }: BlogPostsProps) => {
       </div>
 
       {/* Featured Post */}
-      {!searchQuery &&
-        selectedCategory === "All Categories" &&
-        currentPage === 1 &&
-        currentPosts.length > 0 && (
-          <Link href={`insights/${currentPosts[0].slug}`}>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-5 py-8">
-              <div className="left rounded-3xl overflow-hidden relative">
-                <Image
-                  src={currentPosts[0].blogImage}
-                  alt={currentPosts[0].blogTitle}
-                  width={682}
-                  height={431}
-                  className="max-h-[400px] object-cover"
-                />
+      {!searchQuery && selectedCategory === "All Categories" && currentPage === 1 && currentPosts.length > 0 && (
+        <Link href={`blogs/${currentPosts[0].slug}`}>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-5 py-8">
+            <div className="left rounded-3xl overflow-hidden relative">
+              <Image
+                src={currentPosts[0].blogImage}
+                alt={currentPosts[0].blogTitle}
+                width={682}
+                height={431}
+                className="max-h-[400px] object-cover"
+              />
 
-                {/* <Image
+              {/* <Image
                   src={currentPosts[0].blogImage}
                   alt={currentPosts[0].blogTitle}
                   width={682}
@@ -143,50 +136,39 @@ const BlogPosts = ({ post, category }: BlogPostsProps) => {
                   loading="lazy"
                 /> */}
 
-                <span className="absolute top-6 left-6 bg-white py-[10px] px-[16px] rounded-[8px]">
-                  FEATURED
-                </span>
-              </div>
-              <div className="right flex flex-col justify-center">
-                <p className="text-sm text-black font-semibold">
-                  {currentPosts[0].categoryID?.categoryTitle}
-                </p>
-                <h3 className="text-[#1E1E1E] text-xl md:text-2xl lg:text-4xl font-semibold mt-3">
-                  {currentPosts[0].blogTitle}
-                </h3>
-                {/* <p className="text-[#454545] text-lg mt-5">
+              <span className="absolute top-6 left-6 bg-white py-[10px] px-[16px] rounded-[8px]">FEATURED</span>
+            </div>
+            <div className="right flex flex-col justify-center">
+              <p className="text-sm text-black font-semibold">{currentPosts[0].categoryID?.categoryTitle}</p>
+              <h3 className="text-[#1E1E1E] text-xl md:text-2xl lg:text-4xl font-semibold mt-3">
+                {currentPosts[0].blogTitle}
+              </h3>
+              {/* <p className="text-[#454545] text-lg mt-5">
                   {currentPosts[0].blogTitle}
                 </p> */}
 
-                <div className="flex items-center text-[var(--Blue-Color)] gap-x-1 py-1 mt-10">
-                  <p className="Readmore font-semibold w-fit text-lg text-[var(--Blue-Color)] inline-block group">
-                    Read More
-                    <span className="block max-w-0 group-hover:max-w-full transition-all duration-500 h-0.5 bg-[var(--Blue-Color)]"></span>
-                  </p>
-                  <span className="">
-                    <ArrowRight size={15} />
-                  </span>
-                </div>
+              <div className="flex items-center text-[var(--Blue-Color)] gap-x-1 py-1 mt-10">
+                <p className="Readmore font-semibold w-fit text-lg text-[var(--Blue-Color)] inline-block group">
+                  Read More
+                  <span className="block max-w-0 group-hover:max-w-full transition-all duration-500 h-0.5 bg-[var(--Blue-Color)]"></span>
+                </p>
+                <span className="">
+                  <ArrowRight size={15} />
+                </span>
               </div>
             </div>
-          </Link>
-        )}
+          </div>
+        </Link>
+      )}
 
       {/* Post List */}
-      {!searchQuery &&
-      selectedCategory === "All Categories" &&
-      currentPage === 1 &&
-      currentPosts.length > 0 ? (
+      {!searchQuery && selectedCategory === "All Categories" && currentPage === 1 && currentPosts.length > 0 ? (
         <div className="posts grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 mt-8">
           {currentPosts.slice(1).map((items, index) => (
             <PostCard
               key={index}
               title={items.blogTitle}
-              category={
-                items.blogCategory ||
-                items.categoryID?.categoryTitle ||
-                "No Category"
-              }
+              category={items.blogCategory || items.categoryID?.categoryTitle || "No Category"}
               imageURL={items.blogImage}
               slug={items.slug}
               authorName={items.authorName}
@@ -199,11 +181,7 @@ const BlogPosts = ({ post, category }: BlogPostsProps) => {
             <PostCard
               key={index}
               title={items.blogTitle}
-              category={
-                items.blogCategory ||
-                items.categoryID?.categoryTitle ||
-                "No Category"
-              }
+              category={items.blogCategory || items.categoryID?.categoryTitle || "No Category"}
               imageURL={items.blogImage}
               slug={items.slug}
               authorName={items.authorName}
@@ -223,9 +201,7 @@ const BlogPosts = ({ post, category }: BlogPostsProps) => {
                   e.preventDefault();
                   setCurrentPage((prev) => Math.max(prev - 1, 1));
                 }}
-                className={
-                  currentPage === 1 ? "pointer-events-none opacity-50" : ""
-                }
+                className={currentPage === 1 ? "pointer-events-none opacity-50" : ""}
               />
             </PaginationItem>
             {[...Array(totalPages)].map((_, i) => (
@@ -249,11 +225,7 @@ const BlogPosts = ({ post, category }: BlogPostsProps) => {
                   e.preventDefault();
                   setCurrentPage((prev) => Math.min(prev + 1, totalPages));
                 }}
-                className={
-                  currentPage === totalPages
-                    ? "pointer-events-none opacity-50"
-                    : ""
-                }
+                className={currentPage === totalPages ? "pointer-events-none opacity-50" : ""}
               />
             </PaginationItem>
           </PaginationContent>
@@ -261,9 +233,7 @@ const BlogPosts = ({ post, category }: BlogPostsProps) => {
       )}
       {filteredPosts.length === 0 && (
         <div className="text-center py-20">
-          <h3 className="text-2xl font-semibold text-gray-700 mb-4">
-            No posts found
-          </h3>
+          <h3 className="text-2xl font-semibold text-gray-700 mb-4">No posts found</h3>
           <p className="text-gray-500">
             {searchQuery
               ? `No posts match your search for "${searchQuery}"`

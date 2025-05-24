@@ -42,7 +42,7 @@ const NavbarOld = () => {
     // "/services",
     "/about",
     "/careers",
-    "/insights",
+    "/blogs",
     "/portfolio",
     "/",
     "/contact",

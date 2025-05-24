@@ -15,7 +15,7 @@ const PostCard: React.FC<PostCardProps> = (props) => {
   return (
     <>
       <div className="relative overflow-hidden">
-        <Link href={`/insights/${props.slug}`}>
+        <Link href={`/blogs/${props.slug}`}>
           {/* Post Card */}
           <div className=" hover:shadow-lg duration-300 ">
             {/* Thumbnail Picture + Category */}

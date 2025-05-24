@@ -78,7 +78,7 @@ const PostView = async ({ params }: Params) => {
         {/* Content */}
         <div className="max-w-[950px] mx-auto">
           {/* Back Button */}
-          <Link href="/insights" className="text-[var(--Blue-Color)] text-lg flex items-center gap-x-2">
+          <Link href="/blogs" className="text-[var(--Blue-Color)] text-lg flex items-center gap-x-2">
             <span className="">
               <svg width="9" height="16" viewBox="0 0 9 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path

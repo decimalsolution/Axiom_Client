@@ -195,56 +195,56 @@
 //             {/* map web view */}
 //             <div className="lg:space-y-2 w-full hidden lg:inline-block">
 //               <h3 className="text-3xl font-bold text-gray-900 py-6">Where to Find Us?</h3>
-              // <div className="rounded-lg overflow-hidden bg-gray-100 border border-gray-300 h-64 w-full">
-              //   {/* Embedded Google Map */}
-              //   {/* <iframe
-              //     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3309.9335074874345!2d-117.8491615!3d33.6814852!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80dcde8dfbdf5d1b%3A0x83c90b8312321f84!2s2372%20Morse%20Ave%20%23968%2C%20Irvine%2C%20CA%2092614%2C%20USA!5e0!3m2!1sen!2sus!4v1698931200000!5m2!1sen!2sus"
-              //     width="100%"
-              //     height="100%"
-              //     loading="lazy"
-              //     style={{ border: 0 }}
-              //     allowFullScreen
-              //     aria-hidden="false"
-              //   ></iframe> */}
-              //   <iframe
-              //     src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d1657.3099513948675!2d-118.3325475!3d33.8221207!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80dd4ac32f07b35f%3A0x980ebae9a215cf0f!2s2768%20Sepulveda%20Blvd%20%231062%2C%20Torrance%2C%20CA%2090505%2C%20USA!5e0!3m2!1sen!2s!4v1739365269247!5m2!1sen!2s"
-              //     width="100%"
-              //     height="100%"
-              //     loading="lazy"
-              //     style={{ border: 0 }}
-              //     allowFullScreen
-              //     aria-hidden="false"
-              //   />
-              // </div>
+// <div className="rounded-lg overflow-hidden bg-gray-100 border border-gray-300 h-64 w-full">
+//   {/* Embedded Google Map */}
+//   {/* <iframe
+//     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3309.9335074874345!2d-117.8491615!3d33.6814852!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80dcde8dfbdf5d1b%3A0x83c90b8312321f84!2s2372%20Morse%20Ave%20%23968%2C%20Irvine%2C%20CA%2092614%2C%20USA!5e0!3m2!1sen!2sus!4v1698931200000!5m2!1sen!2sus"
+//     width="100%"
+//     height="100%"
+//     loading="lazy"
+//     style={{ border: 0 }}
+//     allowFullScreen
+//     aria-hidden="false"
+//   ></iframe> */}
+//   <iframe
+//     src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d1657.3099513948675!2d-118.3325475!3d33.8221207!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80dd4ac32f07b35f%3A0x980ebae9a215cf0f!2s2768%20Sepulveda%20Blvd%20%231062%2C%20Torrance%2C%20CA%2090505%2C%20USA!5e0!3m2!1sen!2s!4v1739365269247!5m2!1sen!2s"
+//     width="100%"
+//     height="100%"
+//     loading="lazy"
+//     style={{ border: 0 }}
+//     allowFullScreen
+//     aria-hidden="false"
+//   />
+// </div>
 //             </div>
 //           </div>
 
 //           {/* ####### calendly Book a call ########### */}
 //           {/* <div className="calendly-inline-widget flex flex-row" data-url="https://calendly.com/annibaba009/start-your-project-with-axiom" style={{ minWidth: "320px", height: "700px" }}></div> */}
-          // <div
-          //   id="calendly"
-          //   className="calendly-inline-widget flex flex-row w-[70%] py-0 min-w-[320px] lg:h-[700px] h-[800px] border text-center lg:border-none"
-          //   data-url="https://calendly.com/connect-axiomsolinc/30min"
-          // />
+// <div
+//   id="calendly"
+//   className="calendly-inline-widget flex flex-row w-[70%] py-0 min-w-[320px] lg:h-[700px] h-[800px] border text-center lg:border-none"
+//   data-url="https://calendly.com/connect-axiomsolinc/30min"
+// />
 
-          // {/* ######  map mobile view ######## */}
-          // <div className="lg:space-y-2 w-full inline-block lg:hidden">
-          //   <h3 className="text-3xl font-bold text-gray-900 py-10 px-3 md:px-0 text-center lg:text-start">
-          //     Where to Find Us?
-          //   </h3>
-          //   <div className="rounded-lg overflow-hidden bg-gray-100 border border-gray-300 h-64 w-full">
-          //     {/* Embedded Google Map */}
-          //     <iframe
-          //       src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3309.9335074874345!2d-117.8491615!3d33.6814852!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80dcde8dfbdf5d1b%3A0x83c90b8312321f84!2s2372%20Morse%20Ave%20%23968%2C%20Irvine%2C%20CA%2092614%2C%20USA!5e0!3m2!1sen!2sus!4v1698931200000!5m2!1sen!2sus"
-          //       width="100%"
-          //       height="100%"
-          //       loading="lazy"
-          //       style={{ border: 0 }}
-          //       allowFullScreen
-          //       aria-hidden="false"
-          //     />
-          //   </div>
-          // </div>
+// {/* ######  map mobile view ######## */}
+// <div className="lg:space-y-2 w-full inline-block lg:hidden">
+//   <h3 className="text-3xl font-bold text-gray-900 py-10 px-3 md:px-0 text-center lg:text-start">
+//     Where to Find Us?
+//   </h3>
+//   <div className="rounded-lg overflow-hidden bg-gray-100 border border-gray-300 h-64 w-full">
+//     {/* Embedded Google Map */}
+//     <iframe
+//       src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3309.9335074874345!2d-117.8491615!3d33.6814852!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80dcde8dfbdf5d1b%3A0x83c90b8312321f84!2s2372%20Morse%20Ave%20%23968%2C%20Irvine%2C%20CA%2092614%2C%20USA!5e0!3m2!1sen!2sus!4v1698931200000!5m2!1sen!2sus"
+//       width="100%"
+//       height="100%"
+//       loading="lazy"
+//       style={{ border: 0 }}
+//       allowFullScreen
+//       aria-hidden="false"
+//     />
+//   </div>
+// </div>
 //         </div>
 //       </section>
 //     </>
@@ -259,15 +259,15 @@ import { Facebook, Instagram, Linkedin, Twitter } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import Form from "./form";
-import { getSocialMedia } from "@/lib/socialMedia";
-
+// import { getSocialMedia } from "@/lib/socialMedia";
+import { fetchSocialMedia } from "../components/Footer/Footer";
 
 import Email from "@/public/contact/Email.svg";
 import Phone from "@/public/contact/phone.svg";
 import Location from "@/public/contact/location.svg";
 
 const ContactPage = async () => {
-  const socialMedia = await getSocialMedia();
+  const socialMedia = await fetchSocialMedia();
 
   return (
     <>
@@ -281,9 +281,7 @@ const ContactPage = async () => {
             </h2>
 
             <div>
-              <p className="text-[#7B8CA3] md:text-xl font-semibold mb-5">
-                Meanwhile you can contact us at:
-              </p>
+              <p className="text-[#7B8CA3] md:text-xl font-semibold mb-5">Meanwhile you can contact us at:</p>
 
               <div className="space-y-10">
                 <div className="flex items-center gap-x-[20px] text-xl font-medium text-white hover:text-blue-300">
@@ -337,47 +335,25 @@ const ContactPage = async () => {
             </div>
 
             <div className="space-y-4 mt-20 text-center lg:text-start">
-              <p className="text-[#7B8CA3] font-semibold text-xl">
-                Follow us on:
-              </p>
+              <p className="text-[#7B8CA3] font-semibold text-xl">Follow us on:</p>
               <div className="flex space-x-4 justify-center lg:justify-start">
                 {socialMedia.facebook && (
-                  <Link
-                    href={socialMedia.facebook}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Facebook"
-                  >
+                  <Link href={socialMedia.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
                     <Facebook className="hover:text-[#1877F2] cursor-pointer" />
                   </Link>
                 )}
                 {socialMedia.twitter && (
-                  <Link
-                    href={socialMedia.twitter}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Twitter"
-                  >
+                  <Link href={socialMedia.twitter} target="_blank" rel="noopener noreferrer" aria-label="Twitter">
                     <Twitter className="hover:text-[#1C9BE9] cursor-pointer" />
                   </Link>
                 )}
                 {socialMedia.instagram && (
-                  <Link
-                    href={socialMedia.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Instagram"
-                  >
+                  <Link href={socialMedia.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
                     <Instagram className="hover:text-[#B430D7] cursor-pointer" />
                   </Link>
                 )}
                 {socialMedia.linkedIn && (
-                  <Link
-                    href={socialMedia.linkedIn}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="LinkedIn"
-                  >
+                  <Link href={socialMedia.linkedIn} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                     <Linkedin className="hover:text-[#0270AD] cursor-pointer" />
                   </Link>
                 )}
@@ -399,21 +375,17 @@ const ContactPage = async () => {
           <div className="lg:w-[30%] py-20 lg:pl-10 px-5 lg:px-0">
             <div className="space-y-6">
               <h2 className="text-2xl md:text-4xl font-semibold leading-tight text-center lg:text-start">
-                Book Your Discovery <br className="hidden lg:inline-block" />{" "}
-                Call Today
+                Book Your Discovery <br className="hidden lg:inline-block" /> Call Today
               </h2>
               <p className="text-gray-700 text-base md:text-lg text-center lg:text-start md:px-20 lg:px-0">
-                Take the first step toward innovative, tailored tech solutions
-                with Axiom. Schedule a discovery call with our team to discuss
-                your business needs, goals, and challenges.
+                Take the first step toward innovative, tailored tech solutions with Axiom. Schedule a discovery call
+                with our team to discuss your business needs, goals, and challenges.
               </p>
             </div>
 
             {/* Map - Desktop */}
             <div className="hidden lg:block mt-10">
-              <h3 className="text-3xl font-bold text-gray-900 py-6">
-                Where to Find Us?
-              </h3>
+              <h3 className="text-3xl font-bold text-gray-900 py-6">Where to Find Us?</h3>
               {/* <div className="rounded-lg overflow-hidden bg-gray-100 border border-gray-300 h-64 w-full">
                 <iframe
                   src={`https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d${encodeURIComponent(
@@ -475,7 +447,6 @@ const ContactPage = async () => {
                 aria-hidden="false"
               />
             </div>
-
           </div>
         </div>
       </section>

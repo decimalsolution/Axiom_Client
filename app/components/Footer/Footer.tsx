@@ -18,6 +18,7 @@ interface SocialMedia {
   facebook?: string;
   instagram?: string;
   linkedIn?: string;
+  twitter?: string;
   youtube?: string;
   primaryEmail?: string;
   primaryContact?: string;
@@ -38,7 +39,7 @@ async function fetchServicesData(): Promise<Service[]> {
   }
 }
 
-async function fetchSocialMedia(): Promise<SocialMedia> {
+export async function fetchSocialMedia(): Promise<SocialMedia> {
   try {
     const res = await fetch(`${backendUrl}/api/v1/web/aboutus`, {
       next: {
