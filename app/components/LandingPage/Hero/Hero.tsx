@@ -32,7 +32,7 @@ const Hero = () => {
             transition={{ duration: 0.6, ease: "easeInOut" }}
             className="text-4xl sm:text-5xl md:text-6xl lg:text-[66px] xl:text-[72px] 2xl:text-[80px] leading-tight sm:leading-snug md:leading-[72px] lg:leading-[92px] font-extrabold text-white mb-10"
           >
-            AI For Every Team
+            AI For Every Team{' '}
             <br className="md:inline-block hidden" />
             Every Task, Every Day!
           </motion.h1>
