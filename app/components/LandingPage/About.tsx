@@ -57,7 +57,8 @@ const About = () => {
         </h2> */}
 
         <h2 className="bg-red text-[26px] leading-[38px] md:text-3xl lg:text-[44px] lg:leading-[58px] font-medium text-center">
-          AXIOM Always Builds The Technology {/* <br className="block md:hidden" /> */}
+          Your Work, Your Way, Smarter with AXIOM!
+          {/* <br className="block md:hidden" /> */}
           {/* <span className="inline-flex mr-4 ml-3  w-[90] h-[35px]"> */}
           {/* <span className="inline-flex mr-4 ml-3  w-auto h-[35px]"> */}
           {/* <span className="inline-flex mr-6 ml-3  w-auto h-[35px]">
@@ -65,7 +66,7 @@ const About = () => {
           </span> */}
           {/* <br className="hidden md:hidden" /> */}
           <br />
-          That Defines Tomorrow’s Leaders!
+          {/* That Defines Tomorrow’s Leaders! */}
           {/* innovators, committed to revolutionizing industries <br className="md:hidden lg:inline-block" />
           through cutting-edge (advanced) software solutions */}
           {/* <span className="absolute top-[100px] hidden lg:inline-block">
@@ -106,7 +107,7 @@ const About = () => {
             <div className="absolute bottom-4 left-4 w-full max-w-xs sm:max-w-sm lg:max-w-md bg-white/80 border border-gray-300 backdrop-blur-sm p-4 sm:p-6 rounded-2xl shadow-lg text-black">
               <h3 className="text-base sm:text-lg lg:text-xl font-semibold flex items-center gap-2">
                 <span className="w-3 h-3 bg-blue-600 rounded-full"></span>
-                Smarter Solutions, Faster Growth
+                If It Repeats, AXIOM Can Automate It
               </h3>
               {/* <p className="mt-2 text-xs sm:text-sm lg:text-base">
                 We leverage firsthand, insider experience <br /> for efficient,
@@ -114,7 +115,7 @@ const About = () => {
               </p> */}
 
               <p className="mt-2 text-xs sm:text-sm lg:text-base">
-                We turn real-world insights into scalable growth, no theory, just execution.
+                Trusted by growing teams to eliminate repetitive work and improve operational focus every day.
               </p>
             </div>
           </motion.div>

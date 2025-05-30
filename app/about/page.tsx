@@ -43,10 +43,12 @@ export default async function Page() {
     <>
       {/* Hero Section */}
       <Cover
-        coverImage="/about/cover.png"
+        coverImage="/about/another.png"
         title="About Us"
-        subTitle="Your Partner in Technology and Innovation"
-        shortDescription="We are more than just a tech solutions provider&mdash;we are your strategic partner in driving innovation."
+        subTitle="Your Partner in AI-Powered Innovation"
+        // subTitle="Your Partner in Technology and Innovation"
+        shortDescription="We are more than just a tech solutions provider&mdash;we are your strategic partner in driving AI innovation to your business."
+        // shortDescription="We are more than just a tech solutions provider&mdash;we are your strategic partner in driving innovation."
       />
 
       {/* Our Story */}

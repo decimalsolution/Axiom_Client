@@ -24,13 +24,16 @@ export default function AxiomValues() {
         <p className="text-[32px] md:text-3xl lg:text-[44px] leading-[42px] lg:leading-[48px]  text-center mb-4 max-w-4xl mx-auto text-black">
           <strong>
             {" "}
-            Software That Works, <br /> Partnership That Last{" "}
+            {/* Software That Works, */}
+            Automation That Works,
+            <br /> Partnership That Last{" "}
           </strong>
         </p>
         {/* <h3 className="text-3xl sm:text-[44px] sm:leading-[60px] font-semibold text-center mb-4 max-w-4xl mx-auto text-black">Delivering Custom Software Solutions for Enhanced Efficiency, Innovation, and Growth.</h3> */}
         <p className="text-[#454545] text-[18px] leading-[30px] font-normal text-center mb-12 max-w-4xl mx-auto text-lg">
-          We develop and deliver bespoke software solutions that optimize workflows, foster innovation, and support
-          long-term growth, backed by deep technical expertise, strategic insight, and a commitment to client success
+          We develop and deliver custom AI automation solutions that optimize workflows, streamline processes, and
+          support long-term growth, backed by deep technical expertise, strategic insight, and a commitment to client
+          success.
         </p>
         {/* <p className="text-gray-600 text-center mb-12 max-w-4xl mx-auto text-lg leading-[30px]">At the core of our mission is an unwavering commitment to excellence, integrity, and
 collaboration. We uphold the highest standards in every endeavor, cultivating a culture rooted in
@@ -143,11 +146,12 @@ within our organization and with our valued clients.</p> */}
 
               <h3 className="text-4xl font-bold mt-[89px] translate-y-32 group-hover:translate-y-0 transition duration-300">
                 Axiom&apos;s Mission
+                 {/* Solution-obsessed! */}
               </h3>
 
               {/* Subheading */}
               <p className="font-semibold text-[22px] leading-[34px] mt-5 mb-10 translate-y-32 group-hover:translate-y-0 transition duration-300">
-                Client-first. Solution-obsessed.
+                Client-first. Solution-obsessed!
               </p>
 
               {/* Description */}

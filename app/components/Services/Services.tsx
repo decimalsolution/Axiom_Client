@@ -175,7 +175,8 @@ export default async function Services() {
           className="text-[28px] leading-[42px] lg:text-[44px] lg:leading-[60px] mb-12 font-semibold
          text-white text-center mx-0"
         >
-          Custom Software Solutions <br className="" /> To Solve Your Business Challenges
+          Let’s Automate Without Limits
+           {/* <br className="" /> To Solve Your Business Challenges */}
         </p>
         <div className="services">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[30px]">

@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import Image from "next/image";
 import Link from "next/link";
 import ServicesSrollBar from "../components/Services/ServicesSrollBar";
@@ -58,55 +58,49 @@ interface Service {
 }
 
 interface PageProps {
-    services: Service[];
-  }
-
+  services: Service[];
+}
 
 export default function Page({ services }: PageProps) {
-
-
   return (
     <>
       {/* Hero Section */}
       <div className="relative w-full min-h-screen md:min-h-[650px]">
-  <div className="absolute inset-0 w-full h-full">
-    {/* Background Image */}
-    <Image
-      src={cover}
-      alt="About Picture"
-      fill
-      className="object-cover object-center"
-      quality={100}
-      priority
-      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 100vw"
-    />
-    {/* Dark overlay for better text contrast */}
-    <div className="absolute inset-0 bg-black/30"></div>
-  </div>
+        <div className="absolute inset-0 w-full h-full">
+          {/* Background Image */}
+          <Image
+            src={cover}
+            alt="About Picture"
+            fill
+            className="object-cover object-center"
+            quality={100}
+            priority
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 100vw"
+          />
+          {/* Dark overlay for better text contrast */}
+          <div className="absolute inset-0 bg-black/30"></div>
+        </div>
 
-  {/* Content */}
-  <div className="relative z-9 h-full min-h-screen md:min-h-[550px]  flex flex-col justify-center gap-y-3 md:gap-y-5 items-center text-white px-4 sm:px-6">
-    <h1 className="text-base font-medium text-center uppercase text-[var(--Blue-Color)]">
-      SERVICES
-    </h1>
-    <p className="text-center text-3xl md:text-5xl xl:text-6xl xl:leading-[80px] font-medium max-w-[824px]">
-      A One Stop Shop for Your Digital Products
-    </p>
-    <p className="text-center text-lg md:text-xl md:leading-[32px] max-w-2xl">
-      Through our tailored solutions, we harness the power of technology to drive efficiency, innovation, and
-      lasting success for your enterprise.
-    </p>
-    <div className="mt-2 md:mt-5 flex justify-center">
-      <Link
-        href="/contact"
-        className="bg-[var(--Blue-Color)] text-lg text-white font-medium py-3 px-6 rounded-md
+        {/* Content */}
+        <div className="relative z-9 h-full min-h-screen md:min-h-[550px]  flex flex-col justify-center gap-y-3 md:gap-y-5 items-center text-white px-4 sm:px-6">
+          <h1 className="text-base font-medium text-center uppercase text-[var(--Blue-Color)]">SERVICES</h1>
+          <p className="text-center text-3xl md:text-5xl xl:text-6xl xl:leading-[80px] font-medium max-w-[824px]">
+            Automate Everything That Holds You Back!
+          </p>
+          <p className="text-center text-lg md:text-xl md:leading-[32px] max-w-2xl">
+            Our ML and automation systems help you act on data faster—with fewer bottlenecks and no guesswork.
+          </p>
+          <div className="mt-2 md:mt-5 flex justify-center">
+            <Link
+              href="/contact"
+              className="bg-[var(--Blue-Color)] text-lg text-white font-medium py-3 px-6 rounded-md
          hover:bg-white hover:text-black transition-colors duration-300"
-      >
-        Work With Us
-      </Link>
-    </div>
-  </div>
-</div>
+            >
+              Work With Us
+            </Link>
+          </div>
+        </div>
+      </div>
 
       {/* pt-40  md:pt-32 */}
       <section className="relative  pb-16  ">

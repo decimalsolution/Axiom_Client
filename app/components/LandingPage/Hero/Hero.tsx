@@ -9,11 +9,11 @@ import { motion } from "framer-motion";
 const Hero = () => {
   return (
     <>
-      <section className="relative min-h-[650px] h-svh flex items-center justify-center overflow-hidden ">
+      <section className="relative min-h-[650px] h-svh flex  items-center justify-start pl-20 overflow-hidden ">
         {/* Particle effect background */}
         <div className="absolute top-0 left-0 w-full h-full">
           <video
-            src="/Hero/animation.webm"
+            src="/Hero/Axiom-Video.mp4"
             loop
             autoPlay
             muted
@@ -25,44 +25,36 @@ const Hero = () => {
         </div>
         <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-black to-transparent opacity-85"></div>
         {/* Content */}
-        <div className="relative z-10 text-center px-4 pb-28 lg:pb-32">
+        {/* <div className="relative z-10 text-left px-4 pb-28 lg:pb-32"> */}
+        <div className="relative z-10 mt-44 text-left px-10 pb-28 lg:pb-32">
           <motion.h1
-            // initial={{ y: 100, opacity: 0 }}
-            // whileInView={{ y: 0, opacity: 1 }}
-            // transition={{ duration: 0.8, ease: "easeInOut" }}
-
             initial={{ y: 0, opacity: 1 }}
             whileInView={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.6, ease: "easeInOut" }}
-            className="text-4xl sm:text-5xl md:text-[66px] md:leading-[92px] font-semibold text-white mb-10 "
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-[66px] xl:text-[72px] 2xl:text-[80px] leading-tight sm:leading-snug md:leading-[72px] lg:leading-[92px] font-extrabold text-white mb-10"
           >
-            Your Anytime, Anywhere
+            AI For Every Team
             <br className="md:inline-block hidden" />
-            Digital Transformation Partner
+            Every Task, Every Day!
           </motion.h1>
+
           <motion.p
             initial={{ y: 100, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8, ease: "easeInOut", delay: 0.2 }}
-            className=" md:text-[22px] leading-[36px] text-white max-w-3xl mb-10  mx-auto px-5"
+            className="md:text-[22px] leading-[36px] text-white max-w-3xl mb-10 px-0"
+            // Remove mx-auto here to avoid centering
           >
-            {/* Axiom is your strategic partner, delivering tailored tech solutions
-            to boost efficiency, foster innovation, and drive long-term success. */}
-            You can rely on Axiom as a strategic development partner since they provide customized technology solutions
-            that increase productivity, foster innovation, and propel long-term success.
+            Don&apos;t just automate, outpace. We build intelligent AI solutions and seamless integrations that propel SMEs
+            and enterprises forward.
           </motion.p>
 
           <motion.div
             initial={{ y: 100, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             transition={{ duration: 1, ease: "easeInOut", delay: 0.4 }}
-            className=""
           >
-            <Button
-              href="/contact#calendly"
-              value="Book a Call"
-              // className="mt-5"
-            />
+            <Button href="/contact#calendly" className="font-extrabold" value="Let's Talk" />
           </motion.div>
         </div>
 
