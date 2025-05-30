@@ -206,7 +206,7 @@ export default function TechStackSection() {
         }
       `}</style>
       <h2 className="text-center text-[32px] leading-[42px] font-semibold md:text-3xl lg:text-4xl lg:font-bold text-white mb-4 md:pr-5">
-        Our Tech Stack Behind Every Scalable Solution
+        Technology We Use To Build Superhuman For You
       </h2>
       <div ref={ref} className=" mx-auto  ">
         {/* Tech Stack Showcase */}

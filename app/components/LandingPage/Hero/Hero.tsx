@@ -31,7 +31,7 @@ const Hero = () => {
             initial={{ y: 0, opacity: 1 }}
             whileInView={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.6, ease: "easeInOut" }}
-            className="text-8xl sm:text-5xl md:text-[66px] md:leading-[92px] font-extrabold text-white mb-10"
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-[66px] xl:text-[72px] 2xl:text-[80px] leading-tight sm:leading-snug md:leading-[72px] lg:leading-[92px] font-extrabold text-white mb-10"
           >
             AI For Every Team
             <br className="md:inline-block hidden" />
@@ -45,7 +45,7 @@ const Hero = () => {
             className="md:text-[22px] leading-[36px] text-white max-w-3xl mb-10 px-0"
             // Remove mx-auto here to avoid centering
           >
-            Don't just automate, outpace. We build intelligent AI solutions and seamless integrations that propel SMEs
+            Don&apos;t just automate, outpace. We build intelligent AI solutions and seamless integrations that propel SMEs
             and enterprises forward.
           </motion.p>
 

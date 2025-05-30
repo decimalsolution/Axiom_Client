@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import Button from "@/app/components/ui/Button/Button";
 import { useState, useEffect } from "react";
 // import Head from "next/head";
@@ -45,17 +45,16 @@ export default function HeroSection() {
         {/* Content */}
         <div className="relative z-10  flex h-full flex-col items-center justify-center px-4 text-center">
           <h3 className="text-4xl p-3 font-semibold text-white sm:text-5xl md:text-7xl ">
-            Shape The Future
+            Get AI Working
             <br />
-            With Axiom
+            In Your Business
           </h3>
           <p className="mx-auto max-w-2xl  md:text-lg text-white mt-[16px]">
-            We&apos;re not just building software—we&apos;re shaping the future
-            of industries through cutting-edge technology and innovative
-            problem-solving
+            We&apos;re not just building software—we&apos;re shaping the future of industries through cutting-edge
+            technology and innovative problem-solving
           </p>
 
-          <Button href="/about" value="Learn More" className="my-5 " />
+          <Button href="/about" value="Automate Your Process Today!" className="my-5 " />
         </div>
       </section>
     </>

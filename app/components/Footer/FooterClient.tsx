@@ -62,14 +62,15 @@ const FooterClient: React.FC<FooterClientProps> = ({ servicesData = [], socialMe
         <div className=" flex flex-col justify-center itc md:flex-row gap-y-5 flex-wrap py-[120px] px-4 ">
           <div className="flex flex-col md:items-center md:justify-center">
             <h2 className="text-[36px] leading-[44px] sm:text-3xl md:text-4xl lg:text-[56px] lg:leading-[84px] font-bold  text-white">
-              Ready To Work, <br className="md:hidden" />
-              <span className="border-b-4 italic">Let&apos;s Talk</span>
+              Ready To Automate, <br className="md:hidden" />
+              <span className="border-b-4 ">Let&apos;s Talk</span>
             </h2>
             <p className="text-gray-300 mt-[20px] md:mb-6 text-[20px] font-normal lg:mb-6">
-              Let&apos;s see how we may assist you and let your project soar.
+              {/* Let&apos;s see how we may assist you and let your project soar. */}
+              We&apos;re ready when you are. Let&apos;s take the first step together and automate your process entirely.
             </p>
             <div className="mt-6">
-              <Button href="/contact#contact" value="Book a Call" />
+              <Button href="/contact#contact" value="Book a Free Consultation" />
             </div>
           </div>
         </div>

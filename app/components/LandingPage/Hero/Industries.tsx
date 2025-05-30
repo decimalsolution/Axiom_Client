@@ -40,7 +40,11 @@ export default function Industries() {
     <div className="bg-[#EDF1FA] ">
       <div className="custom-container mx-auto px-4 py-16 md:py-24 border-b border-[#BDCEF2] space-y-10">
         <h2 className="text-2xl font-semibold text-center text-[var(--Dark-Gray-Color)] ">
-          Trusted Partner Across the Industries We’ve Successfully Served
+          {/* Trusted Partner Across the Industries We’ve Successfully Served
+           */}
+
+            Agentic Automation: Built to Automate Your Business Needs
+
         </h2>
         <div className="relative overflow-hidden  flex items-center  ">
           {/* Fade Effect on both Sides */}

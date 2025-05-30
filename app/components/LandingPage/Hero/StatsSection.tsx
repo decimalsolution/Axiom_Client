@@ -104,12 +104,14 @@ export default function StatsSection() {
 
         <div className="flex flex-col justify-start px-3 items-start md:justify-normal lg:justify-normal xl:justify-normal lg:items-start xl:items-start md:text-start lg:text-start xl:text-start lg:space-y-6 md:px-5">
           <h2 className="text-[32px] leading-[42px] md:text-3xl lg:text-4xl font-bold text-gray-900 mb-4 md:pr-5 lg:text-start">
-            Axiom: Excellence Across Every Solution
+            With AXIOM Nothing You Can’t Automate
           </h2>
           <p className="text-gray-600 text-[18px] leading-[30px] pb-10 lg:pb-4 lg:text-start">
-            Axiom offers exceptional services backed by proven expertise: Digital Solutions (87%), Web & App Development
+            {/* Axiom offers exceptional services backed by proven expertise: Digital Solutions (87%), Web & App Development
             (91%), DevOps (90%), Cybersecurity (89%), and Business Process Outsourcing (95%). We simplify complexities
-            and empower growth at every step.
+            and empower growth at every step. */}
+            We build AI automation and Agentic AI systems that work for you, designed to solve, scale, and simplify your
+            everyday operations. From workflows to decisions, we automate what slows you down.
           </p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -120,7 +122,7 @@ export default function StatsSection() {
               href="/services"
               className="bg-transparent border-2 border-blue-500 text-blue-500 hover:bg-blue-500 hover:text-white font-medium transition-all duration-300 py-3 px-6 rounded-md inline-flex items-center"
             >
-              Explore Our Services
+              Get Your Agentic AI Now
             </Link>
           </motion.div>
         </div>
