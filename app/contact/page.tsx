@@ -265,6 +265,7 @@ import { fetchSocialMedia } from "../components/Footer/Footer";
 import Email from "@/public/contact/Email.svg";
 import Phone from "@/public/contact/phone.svg";
 import Location from "@/public/contact/location.svg";
+import CalendlyWidget from "../components/CalendlyWidget";
 
 const ContactPage = async () => {
   const socialMedia = await fetchSocialMedia();
@@ -424,12 +425,12 @@ const ContactPage = async () => {
           </div>
 
           {/* Calendly Widget - This will need a client component wrapper */}
-          <div
+          {/* <div
             id="calendly"
             className="calendly-inline-widget flex flex-row w-[70%] py-0 min-w-[320px] lg:h-[700px] h-[800px] border text-center lg:border-none"
             data-url="https://calendly.com/connect-axiomsolinc/30min"
-          />
-
+          /> */}
+          <CalendlyWidget />
           {/* ######  map mobile view ######## */}
           <div className="lg:space-y-2 w-full inline-block lg:hidden">
             <h3 className="text-3xl font-bold text-gray-900 py-10 px-3 md:px-0 text-center lg:text-start">
