@@ -9,7 +9,7 @@ import { motion } from "framer-motion";
 const Hero = () => {
   return (
     <>
-      <section className="relative min-h-[650px] h-svh flex  items-center justify-start pl-20 overflow-hidden ">
+      <section className="relative min-h-[650px] h-svh flex items-center justify-start pl-4 sm:pl-6 md:pl-20 overflow-hidden">
         {/* Particle effect background */}
         <div className="absolute top-0 left-0 w-full h-full">
           <video
@@ -25,15 +25,14 @@ const Hero = () => {
         </div>
         <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-black to-transparent opacity-85"></div>
         {/* Content */}
-        {/* <div className="relative z-10 text-left px-4 pb-28 lg:pb-32"> */}
-        <div className="relative z-10 mt-44 text-left px-10 pb-28 lg:pb-32">
+        <div className="relative z-10 mt-44 text-left px-4 sm:px-6 md:px-10 pb-28 lg:pb-32">
           <motion.h1
             initial={{ y: 0, opacity: 1 }}
             whileInView={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.6, ease: "easeInOut" }}
             className="text-4xl sm:text-5xl md:text-6xl lg:text-[66px] xl:text-[72px] 2xl:text-[80px] leading-tight sm:leading-snug md:leading-[72px] lg:leading-[92px] font-extrabold text-white mb-10"
           >
-            AI For Every Team
+            AI For Every Team{' '}
             <br className="md:inline-block hidden" />
             Every Task, Every Day!
           </motion.h1>
@@ -43,10 +42,9 @@ const Hero = () => {
             whileInView={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8, ease: "easeInOut", delay: 0.2 }}
             className="md:text-[22px] leading-[36px] text-white max-w-3xl mb-10 px-0"
-            // Remove mx-auto here to avoid centering
           >
-            Don&apos;t just automate, outpace. We build intelligent AI solutions and seamless integrations that propel SMEs
-            and enterprises forward.
+            Don&apos;t just automate, outpace. We build intelligent AI solutions and seamless integrations that propel
+            SMEs and enterprises forward.
           </motion.p>
 
           <motion.div
@@ -69,7 +67,6 @@ const Hero = () => {
               alt="Axiom Logo"
               className="mx-auto animate-slowBounce"
               style={{ width: "auto", height: "auto" }}
-              // loading="lazy"
               priority
             />
           </Link>
