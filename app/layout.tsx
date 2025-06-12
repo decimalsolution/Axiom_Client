@@ -2,20 +2,15 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
-// Extend the Window interface to include trackingFunctions
-declare global {
-  interface Window {
-    trackingFunctions: {
-      onLoad: (options: { appId: string }) => void;
-    };
-  }
-}
 import { Red_Hat_Display } from "next/font/google";
 import dynamic from "next/dynamic";
-import Script from "next/script"; // Import Script component
+import Script from "next/script";
 
 const Header = dynamic(() => import("./components/Header/Header"));
 const Footer = dynamic(() => import("./components/Footer/Footer"));
+
+// Import the client-side TrackingScript component
+import TrackingScript from "./components/LandingPage/Hero/TrackingScript";
 
 export const Red = Red_Hat_Display({
   subsets: ["latin"],
@@ -73,19 +68,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           }}
         />
 
-        {/* Apollo Tracking Script */}
-        <Script
-          id="apollo-tracker"
-          src="https://assets.apollo.io/micro/website-tracker/tracker.iife.js"
-          async
-          defer
-          onLoad={() => window.trackingFunctions.onLoad({ appId: "67d327c92209390015bdd7af" })}
-        />
-
         {/* Google Analytics 4 (GA4) */}
         <Script async src="https://www.googletagmanager.com/gtag/js?id=G-WN5CTSTLQV" />
         <Script
           id="gtag"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];
@@ -99,7 +86,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* Microsoft Clarity */}
         <Script
           id="clarity-script"
-          type="text/javascript"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `
               (function(c,l,a,r,i,t,y){
@@ -114,19 +101,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* LinkedIn Insight Tag */}
         <Script
           id="linkedin-insight-tag"
-          type="text/javascript"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `
               _linkedin_partner_id = "8416649";
               window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
               window._linkedin_data_partner_ids.push(_linkedin_partner_id);
-            `,
-          }}
-        />
-        <Script
-          type="text/javascript"
-          dangerouslySetInnerHTML={{
-            __html: `
+
               (function(l) {
                 if (!l){window.lintrk = function(a,b){window.lintrk.q.push([a,b])};
                 window.lintrk.q=[]}
@@ -208,6 +189,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Header />
         {children}
         <Footer />
+
+        {/* Include TrackingScript for client-side tracking */}
+        <TrackingScript />
       </body>
     </html>
   );
