@@ -1,9 +1,18 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+
+// Extend the Window interface to include trackingFunctions
+declare global {
+  interface Window {
+    trackingFunctions: {
+      onLoad: (options: { appId: string }) => void;
+    };
+  }
+}
 import { Red_Hat_Display } from "next/font/google";
 import dynamic from "next/dynamic";
-import Script from "next/script";
+import Script from "next/script"; // Import Script component
 
 const Header = dynamic(() => import("./components/Header/Header"));
 const Footer = dynamic(() => import("./components/Footer/Footer"));
@@ -62,6 +71,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               })(window,document,'script','dataLayer','GTM-PN7Z37K8');
             `,
           }}
+        />
+
+        {/* Apollo Tracking Script */}
+        <Script
+          id="apollo-tracker"
+          src="https://assets.apollo.io/micro/website-tracker/tracker.iife.js"
+          async
+          defer
+          onLoad={() => window.trackingFunctions.onLoad({ appId: "67d327c92209390015bdd7af" })}
         />
 
         {/* JSON-LD Schema */}
