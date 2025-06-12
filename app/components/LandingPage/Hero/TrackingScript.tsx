@@ -31,7 +31,7 @@ export default function TrackingScript() {
       }
     };
 
-    // Load Apollo script dynamically
+    // Load Apollo script dynamically with cache busting (matching document version)
     const loadApolloScript = () => {
       // Check if script is already loaded
       if (document.querySelector("#apollo-tracker-script")) {
@@ -39,9 +39,11 @@ export default function TrackingScript() {
         return;
       }
 
+      // Use cache-busting approach as specified in document
+      const randomString = Math.random().toString(36).substring(7);
       const script = document.createElement("script");
       script.id = "apollo-tracker-script";
-      script.src = "https://assets.apollo.io/micro/website-tracker/tracker.iife.js";
+      script.src = `https://assets.apollo.io/micro/website-tracker/tracker.iife.js?nocache=${randomString}`;
       script.async = true;
       script.defer = true;
 
