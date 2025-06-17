@@ -5,11 +5,11 @@ import FooterClient from "./FooterClient";
 
 interface Service {
   parentService: {
-    _id: string;
+    slug: string;
     title: string;
   };
   childServices: {
-    _id: string;
+    slug: string;
     title: string;
   }[];
 }

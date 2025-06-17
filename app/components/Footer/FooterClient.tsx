@@ -7,11 +7,11 @@ import Button from "../ui/Button/Button";
 
 interface Service {
   parentService: {
-    _id: string;
+    slug: string;
     title: string;
   };
   childServices: {
-    _id: string;
+    slug: string;
     title: string;
   }[];
 }
@@ -137,13 +137,13 @@ const FooterClient: React.FC<FooterClientProps> = ({ servicesData = [], socialMe
                   if (!parentService) return [];
                   const items = [
                     {
-                      _id: parentService._id,
+                      slug: parentService.slug,
                       title: parentService.title,
                     },
                     ...(childServices || []),
                   ];
-                  return items.map(({ _id, title }) => (
-                    <Link key={_id} href={`/services/${_id}`} className="hover:text-blue-500 transition-colors block">
+                  return items.map(({ slug, title }) => (
+                    <Link key={slug} href={`/services/${slug}`} className="hover:text-blue-500 transition-colors block">
                       {title}
                     </Link>
                   ));

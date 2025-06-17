@@ -9,7 +9,7 @@ import HeroSection from "@/app/components/LandingPage/Hero/FutureContact";
 import ServicesCover from "@/app/components/ui/ServicesCover";
 
 interface Service {
-  _id: string;
+  slug: string;
   serviceIcon: string;
   serviceTitle: string;
   serviceDescription: string;
@@ -134,7 +134,7 @@ export default function SpecificServiceClient({ data, error, children }: Specifi
               if (isOdd && isLast) {
                 // Center last odd item by spanning two columns and using flexbox
                 return (
-                  <div key={service._id} className="md:col-span-2 flex justify-center">
+                  <div key={service.slug} className="md:col-span-2 flex justify-center">
                     <div className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow text-center lg:text-start w-full max-w-[700px]">
                       <div className="mb-[30px] flex justify-center items-center lg:justify-start lg:items-start">
                         <div className="relative w-20 h-20">
@@ -146,7 +146,7 @@ export default function SpecificServiceClient({ data, error, children }: Specifi
                       </h3>
                       <p className="text-lg mb-[40px] text-[#454545]">{service.serviceDescription}</p>
                       <Link
-                        href="#"
+                        href={`/services/${service.slug}`}
                         className="inline-flex items-center text-blue-500 hover:text-blue-600 transition-colors"
                       >
                         Read More
@@ -160,7 +160,7 @@ export default function SpecificServiceClient({ data, error, children }: Specifi
               // Normal cards without changes
               return (
                 <div
-                  key={service._id}
+                  key={service.slug}
                   className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow text-center lg:text-start"
                 >
                   <div className="mb-[30px] flex justify-center items-center lg:justify-start lg:items-start">
@@ -171,7 +171,7 @@ export default function SpecificServiceClient({ data, error, children }: Specifi
                   <h3 className="text-2xl md:text-[32px] font-semibold mb-[20px] text-black">{service.serviceTitle}</h3>
                   <p className="text-lg mb-[40px] text-[#454545]">{service.serviceDescription}</p>
                   <Link
-                    href="#"
+                    href={`/services/${service.slug}`}
                     className="inline-flex items-center text-blue-500 hover:text-blue-600 transition-colors"
                   >
                     Read More
