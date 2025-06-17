@@ -252,7 +252,7 @@ const FooterClient: React.FC<FooterClientProps> = ({ servicesData = [], socialMe
               ))}
             </div>
             <div className="flex flex-col-reverse text-[14px] leading-[24px] font-normal">
-              <p className="mt-4 lg:mt-0 text-center">Agency Partner Interactive | Web Design & Development Agency</p>
+              <p className="mt-4 lg:mt-0 text-center">Axiom Consulting | Empowering Businesses with AI & Technology</p>
               <p className="mt-4 lg:mt-0 inline-block lg:hidden text-center">
                 Copyright© 2024 Axiom, All Rights Reserved
               </p>
