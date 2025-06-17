@@ -13,7 +13,7 @@ interface Job {
   experience: string;
   location: string;
   description: string;
-  _id: string;
+  slug: string;
 }
 
 const JobCareer = async () => {
@@ -77,7 +77,7 @@ const JobCareer = async () => {
           {/* div className=" lg:px-[124px] mt-14 divide-y-[1px] border-2"> */}
           {jobs ? (
             jobs.map((job) => (
-              <div key={job._id} className=" hover:bg-white transition-colors duration-100 px-6 py-8 ">
+              <div key={job.slug} className=" hover:bg-white transition-colors duration-100 px-6 py-8 ">
                 {/* grid grid-cols-1 lg:grid-cols-3 */}
                 {/* flex justify-between gap-6 lg:gap-8 flex-wrap */}
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-y-6">
@@ -101,7 +101,7 @@ const JobCareer = async () => {
 
                   {/* Apply Now Button */}
                   <Link
-                    href={`/careers/${job._id}`}
+                    href={`/careers/${job.slug}`}
                     className=" order-2 md:order-3 flex items-center gap-1 text-[var(--Blue-Color)] font-semibold text-lg underline underline-offset-4 hover:text-blue-600 transition-colors justify-self-end"
                   >
                     Apply Now
@@ -147,7 +147,7 @@ const JobCareer = async () => {
                       </div>
                       <div className="mt-10">
                         <Link
-                          href={`/careers/${job._id}`}
+                          href={`/careers/${job.slug}`}
                           className="flex items-center gap-1 text-[var(--Blue-Color)] font-semibold text-lg underline
                 underline-offset-4 hover:text-blue-600 transition-colors"
                         >

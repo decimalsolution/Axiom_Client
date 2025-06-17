@@ -13,7 +13,7 @@ interface Job {
   experience: string;
   location: string;
   description: string;
-  _id: string;
+  slug: string;
 }
 
 const Jobs = async () => {
@@ -94,9 +94,8 @@ const Jobs = async () => {
         {/* web view for jobs section */}
         <div className=" lg:px-[124px] mt-14 divide-y-[1px] hidden lg:inline-block items-center w-full justify-center">
           {jobs ? (
-            jobs.slice(0,3).map((job, index) => (
+            jobs.slice(0, 3).map((job, index) => (
               <div key={index} className=" hover:bg-white transition-colors duration-100 px-6 py-8">
-           
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-y-6 ">
                   <h3 className="text-2xl font-semibold text-[#000915] order-1 ">{job.title}</h3>
 
@@ -115,7 +114,7 @@ const Jobs = async () => {
                   </div>
 
                   <Link
-                    href={`/careers/${job._id}`}
+                    href={`/careers/${job.slug}`}
                     className=" order-2 md:order-3 flex items-center gap-1 text-[var(--Blue-Color)] font-semibold text-lg underline underline-offset-4 hover:text-blue-600 transition-colors justify-self-end"
                   >
                     Apply Now
@@ -158,7 +157,7 @@ const Jobs = async () => {
                       </div>
                       <div className="mt-10">
                         <Link
-                          href={`/careers/${job._id}`}
+                          href={`/careers/${job.slug}`}
                           className="flex items-center gap-1 text-[var(--Blue-Color)] font-semibold text-lg underline
                 underline-offset-4 hover:text-blue-600 transition-colors"
                         >
