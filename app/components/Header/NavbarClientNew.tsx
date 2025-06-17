@@ -9,11 +9,11 @@ import LearnMore from "@/app/components/ui/Learn More/LearnMore";
 
 interface Service {
   parentService: {
-    _id: string;
+    slug: string;
     title: string;
   };
   childServices: {
-    _id: string;
+    slug: string;
     title: string;
   }[];
 }
@@ -272,10 +272,10 @@ const NavbarClient: React.FC<NavbarClientProps> = ({ servicesData = [], NavbarMe
           {/* Column 2: Dynamically render categories and child services from servicesData */}
           <div className="grid grid-cols-3 gap-8 col-span-7">
             {servicesData.map(({ parentService, childServices }, index) => (
-              <div key={parentService?._id}>
+              <div key={parentService?.slug}>
                 <div className="flex items-center mb-2">
                   <Link
-                    href={`/services/${parentService?._id}`}
+                    href={`/services/${parentService?.slug}`}
                     onClick={() => setServicesMenu(false)}
                     className="text-xl font-bold hover:text-[var(--Blue-Color)] cursor-pointer select-none"
                   >
@@ -310,9 +310,9 @@ const NavbarClient: React.FC<NavbarClientProps> = ({ servicesData = [], NavbarMe
                     }`}
                   >
                     {childServices.map((child) => (
-                      <li key={child._id}>
+                      <li key={child.slug}>
                         <Link
-                          href={`/services/${child._id}`}
+                          href={`/services/${child.slug}`}
                           onClick={() => setServicesMenu(false)}
                           className="hover:text-[var(--Blue-Color)]"
                         >
@@ -358,10 +358,10 @@ const NavbarClient: React.FC<NavbarClientProps> = ({ servicesData = [], NavbarMe
                       const hasChildren = childServices && childServices.length > 0;
 
                       return (
-                        <li key={parentService._id} className="relative">
+                        <li key={parentService.slug} className="relative">
                           <div className="flex flex-col">
                             <Link
-                              href={`/services/${parentService._id}`}
+                              href={`/services/${parentService.slug}`}
                               onClick={() => setIsMobileMenuOpen(false)}
                               className="inline-block w-full pl-8 pr-4 py-2 text-left hover:bg-gray-100 text-gray-700"
                             >
@@ -370,9 +370,9 @@ const NavbarClient: React.FC<NavbarClientProps> = ({ servicesData = [], NavbarMe
                             {hasChildren && (
                               <ul className="pl-8">
                                 {childServices.map((child) => (
-                                  <li key={child._id}>
+                                  <li key={child.slug}>
                                     <Link
-                                      href={`/services/${child._id}`}
+                                      href={`/services/${child.slug}`}
                                       onClick={() => setIsMobileMenuOpen(false)}
                                       className="inline-block w-full pl-4 pr-4 py-2 text-left hover:bg-gray-100 text-gray-700 text-sm"
                                     >

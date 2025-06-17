@@ -48,7 +48,7 @@ const stats = [
 ];
 
 interface Service {
-  _id: string;
+  slug: string;
   title: string;
   shortDescription: string;
   description: string;
@@ -178,7 +178,7 @@ export default function Page({ services }: PageProps) {
                 <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white">{service.title}</h2>
                 <p className="leading-relaxed text-[#D1D1D1] mt-5">{service.description}</p>
                 <Link
-                  href={`/services/${service._id}`}
+                  href={`/services/${service.slug}`}
                   className="inline-flex items-center text-white gap-x-2 hover:text-blue-300 transition-colors mt-10"
                 >
                   Learn more

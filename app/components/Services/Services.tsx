@@ -10,7 +10,7 @@ interface Service {
   homeImage: string;
   coverImage: string;
   link?: string;
-  _id: string;
+  slug: string;
 }
 
 // CTA Component to fill empty space
@@ -176,13 +176,13 @@ export default async function Services() {
          text-white text-center mx-0"
         >
           Let’s Automate Without Limits
-           {/* <br className="" /> To Solve Your Business Challenges */}
+          {/* <br className="" /> To Solve Your Business Challenges */}
         </p>
         <div className="services">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[30px]">
             {servicesBeforeLastRow.map((service, index) => (
               <Link
-                href={`/services/${service._id}`}
+                href={`/services/${service.slug}`}
                 key={index}
                 className={`relative overflow-hidden p-8 text-white rounded-[20px] shadow-lg min-h-[424px] box-gradient group
                                 ${[2, 5, 8].includes(index) ? "md:col-span-2" : ""}
@@ -194,7 +194,7 @@ export default async function Services() {
                   {service.shortDescription}
                 </p>
                 <LearnMore
-                  href={`/services/${service._id}`}
+                  href={`/services/${service.slug}`}
                   value="Learn more"
                   className="lg:hidden mt-6 font-normal text-[18px]"
                   borderClassName="bg-[var(--Blue-Color)]"

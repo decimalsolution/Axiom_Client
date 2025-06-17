@@ -17,7 +17,7 @@ import Link from "next/link";
 // ];
 interface Service {
   title: string;
-  _id: string;
+  slug: string;
 }
 
 interface ServicesScrollBarProps {
@@ -62,7 +62,7 @@ const ServicesSrollBar = ({ services }: ServicesScrollBarProps) => {
               {services?.map((service, index: number) => (
                 <Link
                   key={index}
-                  href={`/services/${service._id}`}
+                  href={`/services/${service.slug}`}
                   className={`text-white text-lg font-semibold  whitespace-nowrap px-4 py-2 rounded-md transition-colors `}
                 >
                   {service.title}

@@ -7,11 +7,11 @@ import { usePathname } from "next/navigation";
 
 interface Service {
   parentService: {
-    _id: string;
+    slug: string;
     title: string;
   };
   childServices: {
-    _id: string;
+    slug: string;
     title: string;
   }[];
 }
@@ -172,9 +172,9 @@ const NavbarClient: React.FC<NavbarClientProps> = ({ servicesData = [], NavbarMe
               const hasChildren = childServices && childServices.length > 0;
 
               return (
-                <li key={parentService._id} className="relative group flex items-center justify-between">
+                <li key={parentService.slug} className="relative group flex items-center justify-between">
                   <Link
-                    href={`/services/${parentService._id}`}
+                    href={`/services/${parentService.slug}`}
                     className="px-4 py-2 text-base font-medium text-white hover:text-[var(--Blue-Color)] hover:bg-blue-900/0 flex justify-between items-center w-full"
                   >
                     <span>{parentService.title}</span>
@@ -189,9 +189,9 @@ const NavbarClient: React.FC<NavbarClientProps> = ({ servicesData = [], NavbarMe
                   {hasChildren && (
                     <ul className="absolute top-0 left-full w-64 bg-black backdrop-blur-md border border-blue-900/20 text-white shadow-md rounded-xl invisible group-hover:visible group-hover:block transition-all duration-300 z-40">
                       {childServices.map((child) => (
-                        <li key={child._id}>
+                        <li key={child.slug}>
                           <Link
-                            href={`/services/${child._id}`}
+                            href={`/services/${child.slug}`}
                             className="block px-4 py-2 text-sm text-white hover:text-[var(--Blue-Color)]"
                           >
                             {child.title}
@@ -237,10 +237,10 @@ const NavbarClient: React.FC<NavbarClientProps> = ({ servicesData = [], NavbarMe
                       const hasChildren = childServices && childServices.length > 0;
 
                       return (
-                        <li key={parentService._id} className="relative">
+                        <li key={parentService.slug} className="relative">
                           <div className="flex flex-col">
                             <Link
-                              href={`/services/${parentService._id}`}
+                              href={`/services/${parentService.slug}`}
                               onClick={() => setIsMobileMenuOpen(false)}
                               className="inline-block w-full pl-8 pr-4 py-2 text-left hover:bg-gray-100 text-gray-700"
                             >
@@ -249,9 +249,9 @@ const NavbarClient: React.FC<NavbarClientProps> = ({ servicesData = [], NavbarMe
                             {hasChildren && (
                               <ul className="pl-8">
                                 {childServices.map((child) => (
-                                  <li key={child._id}>
+                                  <li key={child.slug}>
                                     <Link
-                                      href={`/services/${child._id}`}
+                                      href={`/services/${child.slug}`}
                                       onClick={() => setIsMobileMenuOpen(false)}
                                       className="inline-block w-full pl-4 pr-4 py-2 text-left hover:bg-gray-100 text-gray-700 text-sm"
                                     >

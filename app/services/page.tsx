@@ -3,7 +3,7 @@ import { backendUrl } from "../constants/constants";
 import Loading from "../loading";
 
 interface Service {
-  _id: string;
+  slug: string;
   title: string;
   shortDescription: string;
   description: string;
