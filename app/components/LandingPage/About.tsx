@@ -34,47 +34,10 @@ const About = () => {
   return (
     <section id="About" className=" flex items-center py-[60px] xl:py-[120px]">
       <div className="container mx-auto px-4 relative md:px-[50px] lg:px-0">
-        {/* Top title Desciption */}
-        {/* <h2 className="bg-red text-xl md:text-3xl lg:text-[44px] lg:leading-[58px] font-medium leading-relaxed text-center">
-          At Axiom, we are a team
-          <br className="block md:hidden" />
-          <span className="inline-flex mr-7 ml-3  items-center">
-            <AnimatedTooltip items={people} />
-          </span>
-          <br className="block md:hidden" />
-          of passionate <br />
-          innovators, dedicated to revolutionizing industries <br />
-          through cutting-edge software solutions
-          <span>
-            <Image
-              src={bulb}
-              alt="lightbulb"
-              width={70}
-              height={70}
-              className="inline"
-            />
-          </span>
-        </h2> */}
+       
 
         <h2 className="bg-red text-[26px] leading-[38px] md:text-3xl lg:text-[44px] lg:leading-[58px] font-medium text-center">
           Your Work, Your Way, Smarter with AXIOM!
-          {/* <br className="block md:hidden" /> */}
-          {/* <span className="inline-flex mr-4 ml-3  w-[90] h-[35px]"> */}
-          {/* <span className="inline-flex mr-4 ml-3  w-auto h-[35px]"> */}
-          {/* <span className="inline-flex mr-6 ml-3  w-auto h-[35px]">
-            <AnimatedTooltip items={people} />
-          </span> */}
-          {/* <br className="hidden md:hidden" /> */}
-          <br />
-          {/* That Defines Tomorrow’s Leaders! */}
-          {/* innovators, committed to revolutionizing industries <br className="md:hidden lg:inline-block" />
-          through cutting-edge (advanced) software solutions */}
-          {/* <span className="absolute top-[100px] hidden lg:inline-block">
-            <Image src={bulb} alt="lightbulb" width={80} height={80} />
-          </span>
-          <span className="absolute top-1097 left-310 lg:hidden">
-            <Image src={bulb} alt="lightbulb" width={30} height={30} className="inline" />
-          </span> */}
         </h2>
 
         {/* Picture + Stats */}
@@ -115,7 +78,7 @@ const About = () => {
               </p> */}
 
               <p className="mt-2 text-xs sm:text-sm lg:text-base">
-                Trusted by growing teams to eliminate repetitive work and improve operational focus every day.
+                AXIOM consults with confidence and is trusted by growing teams to eliminate repetitive work and improve operational focus every day
               </p>
             </div>
           </motion.div>
