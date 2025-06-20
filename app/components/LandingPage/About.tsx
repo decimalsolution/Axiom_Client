@@ -78,7 +78,7 @@ const About = () => {
               </p> */}
 
               <p className="mt-2 text-xs sm:text-sm lg:text-base">
-                AXIOM consults with confidence and is trusted by growing teams to eliminate repetitive work and improve operational focus every day
+                AXIOM consults with confidence and is trusted by growing teams to eliminate repetitive work and improve operational focus every day.
               </p>
             </div>
           </motion.div>
