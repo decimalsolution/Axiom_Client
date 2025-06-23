@@ -103,9 +103,9 @@ function getFillerRowIndex(count: number): number {
 export default async function Services() {
   let services: Service[] | null = null;
   try {
-    const response = await fetch(`${backendUrl}/api/v1/web/services`, {
+    const response = await fetch(`${backendUrl}/api/v1/web/services?showInCard=true`, {
       next: {
-        revalidate: 300,
+        revalidate: 10,
       },
     });
 
@@ -113,7 +113,8 @@ export default async function Services() {
       throw new Error(`Failed to fetch services data: ${response.statusText}`);
     }
     const data = await response.json();
-    services = data.data;
+    
+    services = data.data
   } catch (error) {
     if (error instanceof Error) {
       console.error("Error fetching Services Data:", error.message);
