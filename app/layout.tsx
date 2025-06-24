@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-
+import 'flowbite';
 import { Red_Hat_Display } from "next/font/google";
 import dynamic from "next/dynamic";
 import Script from "next/script";

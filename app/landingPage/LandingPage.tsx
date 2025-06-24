@@ -3,7 +3,7 @@ import dynamic from "next/dynamic";
 
 const Hero = dynamic(() => import("../components/LandingPage/Hero/Hero"));
 const About = dynamic(() => import("../components/LandingPage/About"));
-const Services = dynamic(() => import("../components/Services/Services"));
+const ServicesWrapper = dynamic(() => import("../components/Services/ServicesWrapper"));
 const Industries = dynamic(() => import("../components/LandingPage/Hero/Industries"));
 const AxiomValues = dynamic(() => import("../components/LandingPage/Hero/AxiomValues"));
 const AxiomCTASection = dynamic(() => import("../components/LandingPage/Hero/CTASection"));
@@ -17,7 +17,7 @@ const LandingPage = () => {
     <>
       <Hero />
       <About />
-      <Services />
+      <ServicesWrapper />
       <Industries />
       <AxiomValues />
       <WhatIsAxiom />
