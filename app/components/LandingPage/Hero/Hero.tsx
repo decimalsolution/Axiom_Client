@@ -43,8 +43,10 @@ const Hero = () => {
             transition={{ duration: 0.8, ease: "easeInOut", delay: 0.2 }}
             className="md:text-[22px] leading-[36px] text-white max-w-3xl mb-10 px-0"
           >
-            Don&apos;t just automate, outpace. We build intelligent AI solutions and seamless integrations that propel
-            SMEs and enterprises forward.
+            Don't just automate, outpace. We build intelligent AI solutions and seamless integrations that propel SMEs and enterprises forward.
+            From streamlining operations to cutting manual workload, AXIOM Sol helps you solve real problems with real AI.
+            Smarter workflows, faster decisions, and better user experiences; our AI models are designed to match how your business actually works.
+
           </motion.p>
 
           <motion.div

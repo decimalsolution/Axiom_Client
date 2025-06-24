@@ -20,13 +20,16 @@ export default function AxiomCTASection() {
               Why AXIOM?
             </h2>
             <p className="text-[18px] leading-[30px] text-[#454545] mb-10 md:pr-7">
-              Axiom doesn&apos;t just deliver code; we deliver confidence. Here&apos;s what makes us the right partner
-              for your vision; <br />
+             Axiom doesn’t just deliver AI; we deliver automation with confidence. Here’s what makes us the right partner for your vision;
+              <br />
               &#8594; <b> Transparent Pricing, </b> No Hidden Fees <br />
               &#8594; Ongoing Support, <b>Always Here </b> <br />
               &#8594; <b>Built to Scale </b> Effortlessly <br />
               &#8594; Direct <b>Client-Team Communication </b> <br />
             </p>
+            <p className="text-[18px] leading-[30px] text-[#454545] mb-10 md:pr-7">You bring the challenge, we design the intelligent system that fits.
+Our team integrates automation and machine learning into your existing workflows without slowing you down. At AXIOM IT Solutions Inc., every AI solution is developed for practical impact, free of unnecessary complexity. We will continue to support your progress post-deployment to ensure your models learn, adapt, and continue to drive results. 
+</p>
             <Link
               href="/contact#calendly"
               className="bg-blue-500 text-white font-semibold py-4 px-8 rounded-md hover:bg-black hover:text-white transition-colors duration-300"

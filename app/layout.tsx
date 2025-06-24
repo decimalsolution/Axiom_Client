@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-
+import 'flowbite';
 import { Red_Hat_Display } from "next/font/google";
 import dynamic from "next/dynamic";
 import Script from "next/script";
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     icon: "/favicon.ico",
   },
   alternates: {
-    canonical: "https://axiom.com",
+    canonical: "https://www.axiomsolinc.com/",
   },
 };
 
@@ -140,7 +140,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               "@context": "https://schema.org",
               "@type": "Organization",
               name: "Axiom",
-              url: "https://Axiom.com",
+              url: "https://www.axiomsolinc.com",
               logo: "https://res.cloudinary.com/ddmanxpsb/image/upload/v1728063186/Axiom_Logo_copy_n4y5vv.png",
               description: "Axiom provides full-stack development, QA engineering, and Unity expertise.",
               founders: [

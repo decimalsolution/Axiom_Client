@@ -11,11 +11,11 @@ export default function StatsSection() {
   }
 
   const stats: Stat[] = [
-    { name: "Digital Solutions", percentage: 87, color: "#3B82F6" }, // blue-500
-    { name: "Web & App Development", percentage: 91, color: "#2563EB" }, // blue-600
-    { name: "DevOps Solutions", percentage: 90, color: "#1D4ED8" }, // blue-700
-    { name: "Cyber Security Solutions", percentage: 89, color: "#1E40AF" }, // blue-800
-    { name: "Business Process Outsourcing", percentage: 95, color: "#1E3A8A" }, // blue-900
+    { name: "Generative AI Development", percentage: 87, color: "#3B82F6" }, // blue-500
+    { name: "RPA With AI Enhancement", percentage: 91, color: "#2563EB" }, // blue-600
+    { name: "AI Workflow Automation", percentage: 90, color: "#1D4ED8" }, // blue-700
+    { name: "AI Model Integration & Deployment", percentage: 89, color: "#1E40AF" }, // blue-800
+    { name: "Custom Software Development with AI", percentage: 95, color: "#1E3A8A" }, // blue-900
   ];
 
   const ref = useRef(null);
@@ -110,8 +110,13 @@ export default function StatsSection() {
             {/* Axiom offers exceptional services backed by proven expertise: Digital Solutions (87%), Web & App Development
             (91%), DevOps (90%), Cybersecurity (89%), and Business Process Outsourcing (95%). We simplify complexities
             and empower growth at every step. */}
-            We build AI automation and Agentic AI systems that work for you, designed to solve, scale, and simplify your
-            everyday operations. From workflows to decisions, we automate what slows you down.
+            We build AI automation and Agentic AI systems that work for you, designed to solve, scale, and simplify your everyday operations. From workflows to decisions, we automate what slows you down. With AXIOM consultants, your team can leave the repetitive work behind and focus on what truly matters.
+            <br />
+
+            No matter if it's lead handling, financial reporting, sorting data, or sending updates, our AI solution can handle it seamlessly. You’ll see fewer mistakes, faster results, and time back in your day.
+            <br />
+            And when you’re ready to grow, your automation is ready too!
+
           </p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
