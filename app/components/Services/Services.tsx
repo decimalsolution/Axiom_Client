@@ -34,14 +34,18 @@ export default async function Services() {
 
   return (
     <section className="service-gradient">
-      <div className="container mx-auto px-4 py-24 flex flex-col justify-center items-center">
-        <h2 className="text-[var(--Blue-Color)] text-xl font-semibold tracking-wide uppercase mb-4">SERVICES</h2>
-        <p className="text-[28px] leading-[42px] lg:text-[44px] lg:leading-[60px] mb-12 font-semibold text-white text-center">
+      <div className="container mx-auto px-4 py-12 sm:px-6 md:px-8 lg:px-16">
+        <h2 className="text-[var(--Blue-Color)] text-2xl sm:text-3xl font-semibold tracking-wide uppercase mb-4 text-center">
+          SERVICES
+        </h2>
+        <p className="text-[24px] sm:text-[28px] lg:text-[32px] font-semibold text-white text-center mb-8 leading-tight sm:leading-snug">
           Let’s Automate Without Limits
         </p>
 
-        
-        <ServicesSlider services={services} />
+        {/* Adjust ServicesSlider for responsiveness */}
+        <div className="w-full">
+          <ServicesSlider services={services} />
+        </div>
       </div>
     </section>
   );
