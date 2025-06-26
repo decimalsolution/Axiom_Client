@@ -24,7 +24,7 @@ export default function ServicesSlider({ services }: { services: Service[] }) {
           slidesPerView={1}
           spaceBetween={16}
           pagination={{ clickable: true }}
-          autoplay={{ delay: 500, disableOnInteraction: false }}
+          autoplay={{ delay: 1500, disableOnInteraction: false }}
           loop={true}
           speed={800}
           breakpoints={{
@@ -52,35 +52,57 @@ export default function ServicesSlider({ services }: { services: Service[] }) {
         >
           {services.map((service, index) => (
             <SwiperSlide key={index}>
-              <Link
-                href={`/services/${service.slug}`}
-                className="relative block overflow-hidden p-5 sm:p-6 md:p-8 text-white rounded-2xl shadow-md min-h-[320px] sm:min-h-[360px] md:min-h-[380px] box-gradient group transition-all duration-300 hover:shadow-2xl"
-              >
-                <h3 className="text-lg sm:text-xl md:text-2xl leading-tight font-bold mb-2 sm:mb-3">
-                  {service.title}
-                </h3>
-                <p className="text-[var(--Gray-Color)] text-sm md:text-base leading-relaxed line-clamp-4">
-                  {service.shortDescription}
-                </p>
+              <div className="group perspective h-[380px]">
+                <div className="card-inner relative w-full h-full rounded-2xl shadow-md">
+                  {/* Front */}
+                  <div className="card-front absolute inset-0 bg-white box-gradient p-6 rounded-2xl text-white">
+                    <h3 className="text-xl font-bold mb-2">{service.title}</h3>
+                    <p className="text-sm text-[var(--Gray-Color)] line-clamp-4">
+                      {service.shortDescription}
+                    </p>
+                    <LearnMore
+                      href={`/services/${service.slug}`}
+                      value="Learn more"
+                      className="mt-4"
+                      borderClassName="bg-[var(--Blue-Color)]"
+                      showLink={false}
+                    />
+                    <div className="absolute bottom-4 right-4">
+                      <Image
+                        src={service.coverImage}
+                        alt={service.title}
+                        width={140}
+                        height={80}
+                        className="object-contain w-[120px] group-hover:scale-110 transition-transform duration-300"
+                      />
+                    </div>
+                  </div>
 
-                <LearnMore
-                  href={`/services/${service.slug}`}
-                  value="Learn more"
-                  className="mt-4 sm:mt-6"
-                  borderClassName="bg-[var(--Blue-Color)]"
-                  showLink={false}
-                />
-
-                <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6">
-                  <Image
-                    src={service.coverImage}
-                    alt={service.title}
-                    width={200}
-                    height={120}
-                    className="w-[140px] sm:w-[180px] max-w-full h-auto object-contain group-hover:scale-110 transition-transform duration-300"
-                  />
+                  {/* Back */}
+                  <div className="card-back absolute inset-0 bg-white box-gradient p-6 rounded-2xl text-white">
+                    <h3 className="text-xl font-bold mb-2">{service.title}</h3>
+                    <p className="text-sm text-[var(--Gray-Color)] line-clamp-4">
+                      {service.shortDescription}
+                    </p>
+                    <LearnMore
+                      href={`/services/${service.slug}`}
+                      value="Learn more"
+                      className="mt-4"
+                      borderClassName="bg-[var(--Blue-Color)]"
+                      showLink={false}
+                    />
+                    <div className="absolute bottom-4 right-4">
+                      <Image
+                        src={service.coverImage}
+                        alt={service.title}
+                        width={140}
+                        height={80}
+                        className="object-contain w-[120px] group-hover:scale-110 transition-transform duration-300"
+                      />
+                    </div>
+                  </div>
                 </div>
-              </Link>
+              </div>
             </SwiperSlide>
           ))}
         </Swiper>
@@ -102,6 +124,27 @@ export default function ServicesSlider({ services }: { services: Service[] }) {
           .swiper-pagination-bullet-active {
             background: var(--Blue-Color);
             transform: scale(1.25);
+          }
+          .perspective {
+            perspective: 1000px;
+          }
+
+          .card-inner {
+            transform-style: preserve-3d;
+            transition: transform 0.7s;
+          }
+
+          .group:hover .card-inner {
+            transform: rotateY(180deg);
+          }
+
+          .card-front,
+          .card-back {
+            backface-visibility: hidden;
+          }
+
+          .card-back {
+            transform: rotateY(180deg);
           }
         `}</style>
       </div>
