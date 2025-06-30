@@ -10,4 +10,6 @@ export const NavbarMenu = [
   { name: "Blogs", link: "/blogs" },
   { name: "FAQs", link: "/faq" },
   { name: "Contact Us", link: "/contact" },
+  { name: "Contact new", link:"/contactnew"}
+
 ];
