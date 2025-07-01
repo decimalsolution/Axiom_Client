@@ -25,16 +25,18 @@ interface Post {
 interface BlogPostsProps {
   post: Post[];
   category: string[];
+  ctaTopHtml?: string;
+  ctaBottomHtml?: string;
+  newsletterHtml?: string;
 }
 
-const BlogPosts = ({ post, category }: BlogPostsProps) => {
+const BlogPosts = ({ post, category, ctaTopHtml, ctaBottomHtml, newsletterHtml }: BlogPostsProps) => {
   const [currentPage, setCurrentPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState("");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState("All Categories");
   const POSTS_PER_PAGE = 6;
 
-  // Combined filtering for both search query and category
   const filteredPosts = post.filter((p) => {
     const matchesSearch = p.blogTitle.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesCategory =
@@ -45,13 +47,11 @@ const BlogPosts = ({ post, category }: BlogPostsProps) => {
     return matchesSearch && matchesCategory;
   });
 
-  // Calculate total pages for pagination
   const totalPages = Math.ceil(filteredPosts.length / POSTS_PER_PAGE);
   const indexOfLastPost = currentPage * POSTS_PER_PAGE;
   const indexOfFirstPost = indexOfLastPost - POSTS_PER_PAGE;
   const currentPosts = filteredPosts.slice(indexOfFirstPost, indexOfLastPost);
 
-  // Reset to first page when filters change
   const handleCategoryChange = (newCategory: string) => {
     setSelectedCategory(newCategory);
     setIsDropdownOpen(false);
@@ -64,7 +64,12 @@ const BlogPosts = ({ post, category }: BlogPostsProps) => {
   };
 
   return (
-    <section className="custom-container mx-auto py-20">
+    <section className="custom-container mx-auto py-20 space-y-16">
+      {/* CTA Top */}
+      {ctaTopHtml && (
+        <div dangerouslySetInnerHTML={{ __html: ctaTopHtml }} className="mb-10" />
+      )}
+
       {/* Search and Filter Bar */}
       <div className="flex flex-col sm:flex-row gap-4 mb-8">
         <div className="relative flex-1">
@@ -84,9 +89,7 @@ const BlogPosts = ({ post, category }: BlogPostsProps) => {
             className="w-full sm:w-fit px-4 py-3 rounded-lg border border-gray-200 bg-white flex items-center justify-between"
           >
             <span className="text-gray-700">{selectedCategory}</span>
-            <ChevronDown
-              className={`w-5 h-5 text-gray-400 transition-transform ${isDropdownOpen ? "rotate-180" : ""}`}
-            />
+            <ChevronDown className={`w-5 h-5 text-gray-400 transition-transform ${isDropdownOpen ? "rotate-180" : ""}`} />
           </button>
 
           {isDropdownOpen && (
@@ -124,18 +127,6 @@ const BlogPosts = ({ post, category }: BlogPostsProps) => {
                 height={431}
                 className="max-h-[400px] object-cover"
               />
-
-              {/* <Image
-                  src={currentPosts[0].blogImage}
-                  alt={currentPosts[0].blogTitle}
-                  width={682}
-                  height={431}
-                  fill
-                  // className="max-h-[431px] object-cover"
-                  style={{ width: 'auto', height: 'auto',  }}
-                  loading="lazy"
-                /> */}
-
               <span className="absolute top-6 left-6 bg-white py-[10px] px-[16px] rounded-[8px]">FEATURED</span>
             </div>
             <div className="right flex flex-col justify-center">
@@ -143,18 +134,12 @@ const BlogPosts = ({ post, category }: BlogPostsProps) => {
               <h3 className="text-[#1E1E1E] text-xl md:text-2xl lg:text-4xl font-semibold mt-3">
                 {currentPosts[0].blogTitle}
               </h3>
-              {/* <p className="text-[#454545] text-lg mt-5">
-                  {currentPosts[0].blogTitle}
-                </p> */}
-
               <div className="flex items-center text-[var(--Blue-Color)] gap-x-1 py-1 mt-10">
                 <p className="Readmore font-semibold w-fit text-lg text-[var(--Blue-Color)] inline-block group">
                   Read More
                   <span className="block max-w-0 group-hover:max-w-full transition-all duration-500 h-0.5 bg-[var(--Blue-Color)]"></span>
                 </p>
-                <span className="">
-                  <ArrowRight size={15} />
-                </span>
+                <ArrowRight size={15} />
               </div>
             </div>
           </div>
@@ -162,33 +147,21 @@ const BlogPosts = ({ post, category }: BlogPostsProps) => {
       )}
 
       {/* Post List */}
-      {!searchQuery && selectedCategory === "All Categories" && currentPage === 1 && currentPosts.length > 0 ? (
-        <div className="posts grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 mt-8">
-          {currentPosts.slice(1).map((items, index) => (
-            <PostCard
-              key={index}
-              title={items.blogTitle}
-              category={items.blogCategory || items.categoryID?.categoryTitle || "No Category"}
-              imageURL={items.blogImage}
-              slug={items.slug}
-              authorName={items.authorName}
-            />
-          ))}
-        </div>
-      ) : (
-        <div className="posts grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
-          {currentPosts.map((items, index) => (
-            <PostCard
-              key={index}
-              title={items.blogTitle}
-              category={items.blogCategory || items.categoryID?.categoryTitle || "No Category"}
-              imageURL={items.blogImage}
-              slug={items.slug}
-              authorName={items.authorName}
-            />
-          ))}
-        </div>
-      )}
+      <div className="posts grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
+        {(!searchQuery && selectedCategory === "All Categories" && currentPage === 1 && currentPosts.length > 1
+          ? currentPosts.slice(1)
+          : currentPosts
+        ).map((items, index) => (
+          <PostCard
+            key={index}
+            title={items.blogTitle}
+            category={items.blogCategory || items.categoryID?.categoryTitle || "No Category"}
+            imageURL={items.blogImage}
+            slug={items.slug}
+            authorName={items.authorName}
+          />
+        ))}
+      </div>
 
       {/* Pagination */}
       {filteredPosts.length > POSTS_PER_PAGE && (
@@ -231,6 +204,8 @@ const BlogPosts = ({ post, category }: BlogPostsProps) => {
           </PaginationContent>
         </Pagination>
       )}
+
+      {/* No Results */}
       {filteredPosts.length === 0 && (
         <div className="text-center py-20">
           <h3 className="text-2xl font-semibold text-gray-700 mb-4">No posts found</h3>
@@ -240,6 +215,16 @@ const BlogPosts = ({ post, category }: BlogPostsProps) => {
               : `No posts found in the "${selectedCategory}" category`}
           </p>
         </div>
+      )}
+
+      {/* CTA Bottom */}
+      {ctaBottomHtml && (
+        <div dangerouslySetInnerHTML={{ __html: ctaBottomHtml }} className="mt-20" />
+      )}
+
+      {/* Newsletter */}
+      {newsletterHtml && (
+        <div dangerouslySetInnerHTML={{ __html: newsletterHtml }} className="mt-20" />
       )}
     </section>
   );
